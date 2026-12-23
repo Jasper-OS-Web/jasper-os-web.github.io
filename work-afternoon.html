@@ -422,6 +422,9 @@ html:lang(en) .af h3:not(#af-sound-title),html:lang(en) .af h4{line-height:1.04;
 .af-cels figcaption{border-top:1px solid var(--line);margin-top:18px;padding-top:10px}
 .af .af-caption{font-size:var(--detail);max-width:none;margin-top:26px}
 .af-board{--head:clamp(72px,10svh,105px);--base:clamp(14px,1.8vw,32px);--available:calc(100svh - var(--head) - 58px - var(--base));background:radial-gradient(ellipse at 50% 12%,#f9f6ed,transparent 75%),linear-gradient(125deg,#e9dfcc,#dadbd2)}
+/* A shared link to the artwork clears the sticky header, even in landscape. */
+:root:has(#layers:target){scroll-behavior:auto}
+#layers{scroll-margin-block-start:calc(var(--head) + 7px)}
 [data-theme=dark] .af-board{background:radial-gradient(ellipse at 50% 15%,#484039,#24211e)}
 .af-planes{width:min(100%,var(--available) * 2.34);margin-inline:auto;--apart:0;--labels:0;--drift:109%;--depth:0%;--tilt:-14deg;--scale:1.18;--scaled:-.18;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;aspect-ratio:2.34}
 .af-planes>div{
@@ -593,7 +596,7 @@ main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--
 }
 </style>
 </head>
-<body data-revision="7dbff0043f2d" data-page="work-afternoon">
+<body data-revision="2f361bc60e3c" data-page="work-afternoon">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -722,7 +725,7 @@ restoreTheme()
 <p>画到全景，我最在意的反倒是莎莉那副小得快看不清的墨镜。布朗的杯子已经放下了，可妮的书也翻了页，莎莉的墨镜当然还得挂在眼睛底下。</p>
 </div>
 <figure aria-label="最后一个镜头">
-<div class="af-board">
+<div class="af-board" id="layers">
 <div class="af-planes" role="img" aria-label="窗外的海湾、沙发上的可妮、风扇、桌前的布朗，还有从地毯上经过的莎莉。">
 <div style="--plane:-2"><img width="1080" height="1920" src="cases/afternoon/room.webp" alt="" loading="lazy" decoding="async"><span>客厅 <i>10</i></span></div>
 <div style="--plane:-1"><img width="1080" height="1920" src="cases/afternoon/cony.webp" alt="" loading="lazy" decoding="async"><span>可妮 <i>07</i></span></div>
@@ -1427,7 +1430,7 @@ bar.hidden=false
 // Pass reading position and the visitor's choices only to the adjacent page.
 ;(()=>{
  const link=$('.language'),key='tj.languageSwitch'
- const blocks=()=>all('#work .piece, #film, #notes>section, #jasper-os>section, #lab, #about')
+ const blocks=()=>all('#work .piece, #film, #notes>section:not(.af-stack), .af-stack>.af-copy, #layers, #jasper-os>section, #lab, #about')
  // A pinned scene is measured by the distance travelled while the artwork
  // stays put. This survives a change in the surrounding paragraph lengths.
  function span(el){
