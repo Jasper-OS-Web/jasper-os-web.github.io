@@ -315,7 +315,7 @@ main>#about{padding-bottom:clamp(32px,4.5vw,94px)}
 }
 </style>
 </head>
-<body data-page="about">
+<body data-revision="cfff36f27c22" data-page="about">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -374,6 +374,45 @@ restoreTheme()
 </main>
 <script>
 const assets={"fragment":"#version 300 es\nprecision highp float;\nuniform highp sampler2D plaster, silver, visibility;\nuniform vec2 resolution;\nuniform float seam, night;\nuniform mat3x2 leftPlane, rightPlane, fillPlane;\n// Coordinates in the room / metal atlas, the second lamp intensity and side.\nuniform vec3 lighting;\n// Lamp-space silhouette, main and return shadow strengths.\nuniform vec3 occlusion;\nout vec4 color;\n\nvec2 tile(float index, float columns, vec2 uv) {\n    return (vec2(mod(index, columns), floor(index / columns)) + uv) / columns;\n}\n\n// Only the incident light is interpolated in camera space. The solid and\n// camera stay fixed and the projected contour is positioned in lamp space.\nvec4 response(highp sampler2D atlas, vec2 uv) {\n    float i = min(22., floor(lighting.x));\n    vec4 a = texture(atlas, tile(i, 5., uv));\n    vec4 b = texture(atlas, tile(i + 1., 5., uv));\n    vec4 pair = texture(atlas, tile(24., 5., uv));\n    return mix(mix(a, b, lighting.x - i), pair, lighting.y);\n}\nfloat shade(float pose, vec2 lampUV) {\n    vec2 uv = clamp(lampUV, .012, .988);\n    float i = min(62., floor(pose));\n    float a = textureLod(visibility, tile(i, 8., uv), 0.).r;\n    float b = textureLod(visibility, tile(i + 1., 8., uv), 0.).r;\n    return 1. - mix(a, b, pose - i);\n}\nvoid main() {\n    vec2 uv = gl_FragCoord.xy / resolution;\n    uv.y = 1. - uv.y;\n    vec3 p = vec3(uv, 1.);\n    bool right = uv.x > seam;\n    vec2 point = right ? rightPlane * p : leftPlane * p;\n    float shadow = occlusion.y * shade(occlusion.x, point);\n    if (occlusion.z > .0001 && right == (lighting.z > .5))\n        shadow += occlusion.z * shade(63. * lighting.z, fillPlane * p);\n\n    vec3 room = response(plaster, clamp(uv, .002, .998)).rgb;\n    room *= 1. - min(.79, shadow);\n    room = mix(room, room * .59 + vec3(.018, .023, .038), night);\n    // The satin finish and bevel are captured separately with premultiplied alpha.\n    vec2 local = (uv * vec2(2240.,1580.) - vec2(804.,488.)) / vec2(672.,800.);\n    vec4 object = response(silver, clamp(local, .007, .993));\n    object.rgb *= mix(vec3(1.), .91 + .089 * object.rgb, night);\n    // A stationary, sub-code-value dither keeps broad plaster gradients quiet.\n    float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715))));\n    color = vec4(room * (1. - object.a) + object.rgb + (grain - .5) / 255., 1.);\n}\n","large":["projections/room.webp","projections/silver.webp","projections/occlusion.webp"],"small":["projections/room-small.webp","projections/silver-small.webp","projections/occlusion-small.webp"]};
+// A saved URL and back/forward history can reopen a full page from an earlier
+// release. Revalidate just the page fingerprints, never poll or interrupt a film.
+function watchRelease(){
+ if(!['http:','https:'].includes(location.protocol))return
+ const opened=new URL(location.href),version=document.body.dataset.revision
+ const file=opened.pathname.split('/').pop()||'index.html'
+ const valid=value=>typeof value==='string'&&/^[0-9a-f]{12}$/.test(value)
+ const attempted=opened.searchParams.get('rev')
+ if(valid(attempted)){
+  opened.searchParams.delete('rev')
+  try{history.replaceState(history.state,'',opened.href)}catch{}
+ }
+ let busy=false
+ async function check(){
+  if(busy||document.hidden||navigator.onLine===false)return
+  busy=true
+  try{
+   const response=await fetch('revisions.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+   if(!response.ok)return
+   const next=(await response.json())[file]
+   // Avoid bouncing between two releases while the CDN is switching over.
+   if(!valid(next)||next===version||next===attempted||document.hidden)return
+   if([...document.querySelectorAll('video')].some(v=>!v.paused&&!v.ended))return
+   const fresh=new URL(location.href)
+   fresh.searchParams.set('rev',next)
+   location.replace(fresh.href)
+  }catch{
+   // The cached document remains usable offline.
+  }finally{busy=false}
+ }
+ window.addEventListener('pageshow',event=>{
+  const nav=window.performance?.getEntriesByType?.('navigation')?.[0]
+  if(event.persisted||!nav||!nav.transferSize||nav.type==='back_forward')check()
+ })
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
+ window.addEventListener('online',check)
+}
+watchRelease()
+
 // Fixed orthographic camera and two perpendicular walls, in the film's metres.
 const lightRig={height:3.395363677,cx:.14,cz:.223,tilt:.2168,left:-1.83,right:2.21}
 const wallSeam=.5+((lightRig.left+lightRig.right)*Math.SQRT1_2-lightRig.cx)/(lightRig.height*1120/790)
