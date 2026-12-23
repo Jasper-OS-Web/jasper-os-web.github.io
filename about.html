@@ -361,7 +361,7 @@ html:lang(en) .installation [data-lamp] i{font-size:inherit}
 }
 </style>
 </head>
-<body data-revision="f3dec151845e" data-page="about">
+<body data-revision="1c84e0e48a13" data-page="about">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -739,15 +739,20 @@ let target=0,paired=true,frame=0,drag=null,render=null,images,visible=true
 // The idle pair and a single lamp aimed at 45 degrees are distinct states.
 let angle=0,duo=1,other=1,turn=null,fade=null
 
+let labelled,pairedLabel
 function labelLights(){
+ if(labelled===target&&pairedLabel===paired)return
+ labelled=target
+ pairedLabel=paired
  balance.value=String(target)
  const solo=target===-100?'左墙 T':target===100?'右墙 J':(english?'Light angle ':'光源角度 ')+Math.round((target+100)*.45)+(english?' degrees':' 度')
  balance.setAttribute('aria-valuetext',paired?'两侧同亮':solo)
- resetLight.disabled=paired
+ if(resetLight.disabled!==paired)resetLight.disabled=paired
  for(const b of lights){
   const side=Number(b.dataset.lamp)
-  b.dataset.lit=String(!paired&&side*target>0)
-  b.setAttribute('aria-pressed',String(!paired&&side===target))
+  const lit=String(!paired&&side*target>0),pressed=String(!paired&&side===target)
+  if(b.dataset.lit!==lit)b.dataset.lit=lit
+  if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed)
  }
 }
 function cue(start,end,ms){
@@ -817,8 +822,8 @@ function drawLight(now){
   try{
    const width=Math.min(1792,Math.round(stage.clientWidth*Math.min(2.5,window.devicePixelRatio||1)))
    render(angle,duo,other,document.body.dataset.theme==='dark',width)
-   surface.hidden=false
-   proof.hidden=true
+   if(surface.hidden)surface.hidden=false
+   if(!proof.hidden)proof.hidden=true
   }catch(error){if(surface===canvas)startProjection(true);else showPrint(error)}
  }
  if(!render){
@@ -882,7 +887,7 @@ balance.onkeydown=e=>{
 
 // Touch targets follow the actual shadows, well inside the picture edges.
 function steer(x){
- const rect=stage.getBoundingClientRect()
+ const rect=drag.bounds
  const u=(x-rect.left)/rect.width
  if(drag.first){
   const start=(drag.x-rect.left)/rect.width
@@ -893,7 +898,7 @@ function steer(x){
 }
 stage.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0||drag)return
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,touch:e.pointerType==='touch',active:false,first:true}
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,touch:e.pointerType==='touch',active:false,first:true,bounds:stage.getBoundingClientRect()}
  stage.setPointerCapture(e.pointerId)
  if(e.pointerType==='mouse')balance.focus({preventScroll:true})
 }

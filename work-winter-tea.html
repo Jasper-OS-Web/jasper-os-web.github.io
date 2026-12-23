@@ -384,12 +384,13 @@ html:lang(en) .film[data-format=landscape] .page-title{font-size:clamp(37px,5vw,
 .tea-revision,.tea-study{display:grid;align-items:center;gap:clamp(32px,6.4vw,115px);grid-template-columns:1fr 1.84fr}
 .tea-revision{grid-template-columns:1.84fr 1fr}
 .tea-compare{grid-column:1;grid-row:1}
-.tea-split{position:relative;--split:50%}
+.tea-split{position:relative;--split:50%;container-type:inline-size}
 .tea-split.direct{touch-action:pan-y pinch-zoom;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .tea-split.direct :is(input,img,.tea-divider){pointer-events:none}
 .tea-split .tea-old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 .tea-split:has(.tea-wipe:focus-visible){outline:2px solid var(--accent);outline-offset:5px}
 .tea-divider{position:absolute;inset:0 auto 0 var(--split);width:2px;transform:translateX(-1px);background:#fff;box-shadow:0 0 6px #24160838}
+@supports(width:1cqw){.tea-divider{left:0;transform:translate3d(calc(var(--grip,50cqw) - 1px),0,0)}}
 .tea-divider svg{width:42px;height:42px;position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);background:#fffffff5;color:#261810;box-shadow:0 2px 10px #2f1c151f;border-radius:50%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tea input{cursor:ew-resize;appearance:none;margin:0;touch-action:none;touch-action:pinch-zoom}
 .tea-wipe{position:absolute;inset:0;height:100%;width:100%;opacity:0}
@@ -624,6 +625,8 @@ html:lang(en) .tea-story h3#tea-story-title{font-style:italic;line-height:.98}
 .tea-loupe:active{cursor:grabbing}
 .tea-loupe:after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 4px #fff8,inset 0 1px 10px #4e342556;background:linear-gradient(127deg,#fff7 6%,#fff1 25%,transparent 25.4%,transparent 74%,#fff2)}
 .tea-loupe img{position:absolute;inset:0 auto auto 0;max-width:none;pointer-events:none}
+.tea-sweep[data-near] .tea-old{will-change:clip-path}
+.tea-optics[data-near] :is(.tea-loupe,.tea-loupe img),.tea-iris[data-near] .tea-pair img{will-change:transform}
 .tea-reticle{position:absolute;inset:0 auto auto 0;pointer-events:none;z-index:2}
 .tea-reticle:after{content:"";position:absolute;inset:-14px;box-shadow:0 0 0 1px #fff,0 0 0 2px #4a3136c9;border-radius:50%}
 .tea-guides[data-clear] .tea-loupe{pointer-events:none}
@@ -701,7 +704,8 @@ html:lang(en) .tea .tea-end p{line-height:1.1;font-family:'Times New Roman',seri
    flow, including after a live change to Reduce Motion. */
 [data-pin]::after{content:"";display:block;height:var(--travel)}
 [data-pin]>[data-still]{position:sticky;top:var(--lock)}
-main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--pad) 0;height:1px;z-index:1;background:var(--accent);transform-origin:left;transform:scaleX(var(--read,0));pointer-events:none}
+.chapter-progress{display:none}
+main>header[data-reading]>.chapter-progress{display:block;position:absolute;inset:auto var(--pad) 0;height:1px;z-index:1;background:var(--accent);transform-origin:left;transform:scaleX(0);will-change:transform;pointer-events:none}
 /* Let the colour of each film fall off into the site's silver surface.
    The transport and the poster itself stay at their native positions. */
 #film{position:relative;isolation:isolate;--fade:0;--tint:.78}
@@ -717,7 +721,7 @@ main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--
  :root{scroll-behavior:auto}
 }
 @media print{
- [data-pin]::after,main>header[data-reading]::before{display:none}
+ [data-pin]::after,main>header[data-reading]>.chapter-progress{display:none}
  [data-pin]>[data-still],main>header{position:relative;top:auto}
 }
 
@@ -740,7 +744,7 @@ main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--
 :root:has(.af :target,.tea :target,#jasper-os :target){scroll-behavior:auto}
 </style>
 </head>
-<body data-revision="02217d3ec21e" data-page="work-winter-tea">
+<body data-revision="59d30572e562" data-page="work-winter-tea">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -1195,12 +1199,19 @@ bar.hidden=false
 // Keep the first view a still. Even switching passes works before downloading the movie.
 ;(()=>{
  const split=$('.tea-split'),wipe=$('.tea-wipe')
- function compare(){
-  split.style.setProperty('--split',wipe.value+'%')
+ let shown
+ function compare(value=+wipe.value){
+  const x=Math.max(0,Math.min(100,value))
+  const cut=Math.round(x*1000)/1000
+  split.style.setProperty('--split',cut+'%')
+  split.style.setProperty('--grip',cut+'cqw')
+  if(shown===Math.round(x))return
+  shown=Math.round(x)
+  if(+wipe.value!==shown)wipe.value=shown
   wipe.setAttribute('aria-valuetext',english?wipe.value+'% fourth pass, '+(100-wipe.value)+'% final':'第四版 '+wipe.value+'%，定稿 '+(100-wipe.value)+'%')
  }
  wipe.oninput=()=>{delete wipe.dataset.auto;compare()}
- wipe.addEventListener('comparepass',e=>{wipe.value=e.detail;compare()})
+ wipe.addEventListener('comparepass',e=>compare(e.detail))
  wipe.hidden=$('.tea-prompt').hidden=false
  compare()
  // A broad picture is part of the scrolling surface. Leave vertical swipes to
@@ -1209,17 +1220,16 @@ bar.hidden=false
   split.classList.add('direct')
   let gesture
   function moveSeam(x){
-   const bounds=split.getBoundingClientRect()
+   const bounds=gesture.bounds
    delete wipe.dataset.auto
-   wipe.value=String(Math.round(100*(x-bounds.left)/bounds.width))
-   compare()
+   compare(100*(x-bounds.left)/bounds.width)
   }
   split.onpointerdown=e=>{
    if(!e.isPrimary||e.button!==0||gesture)return
    e.preventDefault()
    split.setPointerCapture(e.pointerId)
    const touch=e.pointerType==='touch'
-   gesture={id:e.pointerId,x:e.clientX,y:e.clientY,touch}
+   gesture={id:e.pointerId,x:e.clientX,y:e.clientY,touch,bounds:split.getBoundingClientRect()}
    if(!touch){wipe.focus({preventScroll:true});moveSeam(e.clientX)}
   }
   split.onpointermove=e=>{
@@ -1261,7 +1271,7 @@ bar.hidden=false
   for(const b of [play,screen])b.setAttribute('aria-label',label)
  }
  function mark(list,chosen){
-  for(const b of list)b.setAttribute('aria-pressed',String(chosen===b))
+  for(const b of list)if(b.getAttribute('aria-pressed')!==String(chosen===b))b.setAttribute('aria-pressed',String(chosen===b))
  }
  function show(frame){
   if(position===frame)return
@@ -1280,29 +1290,38 @@ bar.hidden=false
  // or a second decoder. Don't read back, re-encode or preload the film.
  const divider=$('.tea-seam'),slice=$('.tea-slice'),blend=$('.tea-blend'),views=$('.tea-views')
  const ctx=blend.getContext?.('2d'),source=$('.tea-stage img')
- let rendered
+ let rendered,previousCut,fraction=+slice.value/100,decoding=false
  function composite(){
   if(pass!=='both'||!ctx)return
   const image=onSheet?source:media
-  if(onSheet?!image.naturalWidth:!media||media.readyState<2||media.seeking)return
+  if(onSheet?decoding||!image.naturalWidth:!media||media.readyState<2||media.seeking)return
   const pose=onSheet?poses.indexOf(position):-1
   if(onSheet&&pose<0)return
-  const fraction=+slice.value/100
   const w=onSheet?image.naturalWidth/3:image.videoWidth
   const h=onSheet?image.naturalHeight/6:image.videoHeight/2
   const x=onSheet?w*(pose%3):0,y=onSheet?h*2*Math.floor(pose/3):0
-  const key=[pose,w,position,fraction].join('-')
-  if(key===rendered&&!blend.hidden)return
   const cut=Math.round(w*fraction)
-  if(blend.width!==w||blend.height!==h){blend.width=w;blend.height=h}
-  ctx.drawImage(image,x,y,cut,h,0,0,cut,h)
-  ctx.drawImage(image,x+cut,y+h,w-cut,h,cut,0,w-cut,h)
-  blend.hidden=false
-  rendered=key
+  const key=[pose,w,h,position].join('-')
+  // During a wipe over a paused drawing only the newly uncovered strip
+  // changes. A new exposure always draws both halves from the same frame.
+  if(key===rendered&&!blend.hidden){
+   if(cut===previousCut)return
+   const left=Math.min(cut,previousCut),width=Math.abs(cut-previousCut)
+   ctx.drawImage(image,x+left,y+(cut>previousCut?0:h),width,h,left,0,width,h)
+  }else{
+   if(blend.width!==w||blend.height!==h){blend.width=w;blend.height=h}
+   ctx.drawImage(image,x,y,cut,h,0,0,cut,h)
+   ctx.drawImage(image,x+cut,y+h,w-cut,h,cut,0,w-cut,h)
+   blend.hidden=false
+   rendered=key
+  }
+  previousCut=cut
  }
- function mix(n){
-  slice.value=n
-  stage.style.setProperty('--mix',n+'%')
+ function mix(value){
+  fraction=value/100
+  const n=Math.round(value)
+  if(+slice.value!==n)slice.value=n
+  stage.style.setProperty('--mix',Math.round(value*1000)/1000+'%')
   slice.setAttribute('aria-valuetext',english?n+'% pencil test, '+(100-n)+'% final':'动检 '+n+'%，成片 '+(100-n)+'%')
   composite()
  }
@@ -1322,7 +1341,19 @@ bar.hidden=false
   both.hidden=false
   views.dataset.auto=slice.dataset.auto='true'
   slice.oninput=()=>{own();mix(+slice.value)}
-  source.addEventListener('load',composite)
+  // The nine poses share a large image. Never force a synchronous decode
+  // by drawing it inside the load event while the previous scene scrolls.
+  let revision=0
+  async function readySheet(){
+   const id=++revision
+   decoding=true
+   try{await source.decode?.()}catch{}
+   if(id!==revision)return
+   decoding=false
+   if(onSheet)composite()
+  }
+  source.addEventListener('load',readySheet)
+  if(source.complete&&source.naturalWidth)readySheet()
   views.addEventListener('develop',e=>{
    if(!views.dataset.auto)return
    if(e.detail==null){select(passes[0]);return}
@@ -1482,16 +1513,20 @@ function winterScenes({scene,detail,set,part,clamp,remember}){
  // The repeated feature connecting the back view to the front view is
  // the red scarf. At the front the knot is on the character's left.
  const knots=[[.238,.604],[.45,.603],[.818,.602]]
- let w,h,r,lift,zoom,current,selected,manual,rest
+ let w,h,r,lift,zoom,current,selected,manual,rest,power
  function inspect(x,y,index,on,amount=1){
+  if(current?.[0]===x&&current[1]===y&&current[2]===index&&current[3]===on&&power===amount)return
+  power=amount
+  if(current?.[3]!==on){
+   toggle.setAttribute('aria-pressed',String(on))
+   sheet.toggleAttribute('data-clear',!on)
+  }
   current=[x,y,index,on]
   if(selected!==index){
    selected=index
    views.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)))
   }
-  toggle.setAttribute('aria-pressed',String(on))
   const d=on?amount:0
-  sheet.toggleAttribute('data-clear',!on)
   lens.style.opacity=d
   reticle.style.opacity=d
   const tx=w*x,ty=h*y
@@ -1519,6 +1554,7 @@ function winterScenes({scene,detail,set,part,clamp,remember}){
   inspect(x,y,side<.52?2:front<.52?1:0,power>0,power)
  })
  study.measure=()=>{
+  power=null
   w=sheet.clientWidth
   h=sheet.clientHeight
   r=lens.offsetWidth/2
@@ -1568,14 +1604,17 @@ function winterScenes({scene,detail,set,part,clamp,remember}){
  }
  const wipe=$('.tea-wipe')
  wipe.dataset.auto='true'
+ let previous
  const compare=n=>{
-  if(wipe.dataset.auto&&+wipe.value!==n)wipe.dispatchEvent(new CustomEvent('comparepass',{detail:n}))
+  if(!wipe.dataset.auto||n===previous)return
+  previous=n
+  wipe.dispatchEvent(new CustomEvent('comparepass',{detail:n}))
  }
- const sweep=scene($('.tea-sweep'),.84,p=>compare(Math.round(92-84*part(p,.05,.62)+31*part(p,.71,.97))))
+ const sweep=scene($('.tea-sweep'),.96,p=>compare(92-84*part(p,.07,.64)+31*part(p,.72,.96)))
  sweep.reset=()=>compare(39)
  const player=$('.tea-views')
  detail($('.tea-player'),(p,enabled)=>{
-  if(player.dataset.auto)player.dispatchEvent(new CustomEvent('develop',{detail:enabled?Math.round(94-31*part(p,.26,.92)):null}))
+  if(player.dataset.auto)player.dispatchEvent(new CustomEvent('develop',{detail:enabled?94-31*part(p,.26,.92):null}))
  })
  const end=$('.tea-end'),closing=$('.tea-afterword')
  detail(closing,p=>set(closing,'sleep',part(p,.12,.94)))
@@ -1596,12 +1635,31 @@ function winterScenes({scene,detail,set,part,clamp,remember}){
   if(node.style.getPropertyValue(prop)!==value)node.style.setProperty(prop,value)
  }
  const scenes=[],details=[],film=$('#film')
+ const reading=!collection&&document.createElement('i')
+ if(reading){
+  reading.className='chapter-progress'
+  reading.setAttribute('aria-hidden','true')
+  header.append(reading)
+ }
+ // Decode the next plate before it crosses into view. Only the two screens
+ // around the reader may reserve extra compositing layers.
+ const nearby=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   target.toggleAttribute('data-near',isIntersecting)
+   if(!isIntersecting)continue
+   for(const img of target.querySelectorAll('img[loading=lazy]')){
+    img.loading='eager'
+    img.decode?.().catch(()=>{})
+   }
+  }
+ },{rootMargin:'720px 0px'}):null
  let enabled=false,h,depth,frame=0,resize=0,viewportChanged=false
  function scene(box,run,paint){
   const pin=box.firstElementChild
   pin.setAttribute('data-still','')
   box.dataset.scene=box.id||box.dataset.work||box.classList[0]
-  const s={box,pin,run,paint}
+  const s={box,pin,run,paint,steps:[]}
+  nearby?.observe(box)
   scenes.push(s)
   return s
  }
@@ -1613,6 +1671,7 @@ function winterScenes({scene,detail,set,part,clamp,remember}){
  document.body.appendChild(measure)
  function layout(){
   resize=0
+  if(frame)cancelAnimationFrame(frame)
   const top=header.offsetHeight
   h=measure.offsetHeight||root.clientHeight
   enabled=!motion.matches&&h>=500&&collection?.dataset.view!=='grid'
@@ -1634,6 +1693,7 @@ function winterScenes({scene,detail,set,part,clamp,remember}){
     set(box,'lock',s.lock,'px')
    }
    s.prev=null
+   s.steps.length=0
   }
   viewportChanged=true
   const y=scrollY
@@ -1648,9 +1708,42 @@ function winterScenes({scene,detail,set,part,clamp,remember}){
   }
   depth=root.scrollHeight-root.clientHeight
   header.toggleAttribute('data-reading',!collection&&!motion.matches&&depth>0)
-  draw()
+  draw(performance.now())
  }
- function draw(){
+ // A detented wheel can deliver 100+ px in one event. Spread just that
+ // change to the artwork over a short, finite window. Keep sticky geometry,
+ // the document and pointer controls on the browser's actual scroll position.
+ function progress(s,p,time){
+  const delta=p-s.target,steps=s.steps
+  s.target=p
+  if(s.prev===null||Math.abs(delta)>.34||document.hidden){
+   steps.length=0
+   return p
+  }
+  if(delta){
+   const pixels=Math.abs(delta)*s.travel
+   const duration=Math.min(98,32+pixels*.75)
+   if(steps.length&&steps.at(-1).delta*delta<0){
+    // Reverse immediately, without finishing the previous wheel movement.
+    steps.length=0
+    if((p-s.position)*delta<=0){
+     steps.push({delta:p-s.position,start:time,duration:42})
+     update()
+     return s.position
+    }
+   }
+   if(steps.length||pixels>2)steps.push({delta:steps.length?delta:p-s.position,start:time-10,duration})
+  }
+  let value=p
+  for(let i=steps.length-1;i>=0;i--){
+   const a=steps[i],t=(time-a.start)/a.duration
+   if(t>=1)steps.splice(i,1)
+   else value-=a.delta*(1-ease(t))
+  }
+  if(steps.length)update()
+  return clamp(value)
+ }
+ function draw(time){
   frame=0
   // Mobile browser chrome can change the last reachable scroll position
   // without resizing any of the artwork. Keep the last composition complete.
@@ -1660,14 +1753,15 @@ function winterScenes({scene,detail,set,part,clamp,remember}){
    for(const s of scenes)s.end=Math.min(depth,s.start+s.travel)
   }
   const y=scrollY
-  if(!collection&&!motion.matches)set(header,'read',clamp(y/Math.max(depth,1)))
+  if(reading&&!motion.matches)reading.style.transform='scaleX('+clamp(y/Math.max(depth,1))+')'
   if(film)set(film,'fade',enabled?part(y/h,.015,.78):0)
   for(const s of scenes){
    if(!s.active)continue
    const {start,end,lock,travel}=s
-   const p=clamp((y-start)/Math.max(1,end-start))
+   const target=clamp((y-start)/Math.max(1,end-start))
    const enter=clamp(1-(start-y)/(h-lock))
    const leave=clamp((y-start-travel)/(lock+s.height))
+   const p=s.position=progress(s,target,time)
    const pos=p+enter+leave
    if(s.prev===pos)continue
    const remeasure=s.prev===null
@@ -1767,10 +1861,10 @@ function winterScenes({scene,detail,set,part,clamp,remember}){
  const reel=$('.af-reel')
  if(reel){
   const strip=$('.af-strip'),meter=$('.af-position')
-  let max=0,prev=0,offset=0,expected=0,restore
-  function mark(){set(meter,'reel-x',100*strip.scrollLeft/Math.max(strip.scrollWidth,1),'%')}
+  let max=0,prev=0,offset=0,expected=0,restore,span=1,x=0
+  function mark(){set(meter,'reel-x',100*x/span,'%')}
   function read(){
-   const x=strip.scrollLeft
+   x=strip.scrollLeft
    if(Math.abs(expected-x)>1)offset=x-prev*max
    mark()
   }
@@ -1794,7 +1888,7 @@ function winterScenes({scene,detail,set,part,clamp,remember}){
    }else if(distance>0)offset*=1-clamp(Math.abs(q-prev)/distance)
    prev=q
    expected=Math.min(max,Math.max(0,q*max+offset))
-   if(Math.abs(strip.scrollLeft-expected)>.51)strip.scrollLeft=expected
+   if(Math.abs(x-expected)>.51)strip.scrollLeft=x=expected
    mark()
   })
   strip.addEventListener('restorereel',event=>{
@@ -1803,8 +1897,10 @@ function winterScenes({scene,detail,set,part,clamp,remember}){
    update()
   })
   roll.measure=()=>{
-   max=Math.max(0,strip.scrollWidth-strip.clientWidth)
-   set(meter,'length',strip.clientWidth/Math.max(1,strip.scrollWidth))
+   x=strip.scrollLeft
+   span=Math.max(1,strip.scrollWidth)
+   max=Math.max(0,span-strip.clientWidth)
+   set(meter,'length',strip.clientWidth/span)
   }
   afternoonScenes(tools)
  }

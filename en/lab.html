@@ -443,7 +443,7 @@ html:lang(en) #lab #viewrow{flex-wrap:wrap}
 }
 </style>
 </head>
-<body data-revision="11a25dd57550" data-page="lab">
+<body data-revision="2f099c57fe15" data-page="lab">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -1203,7 +1203,7 @@ const meshes=[]
 const requestedFinish=new URLSearchParams(location.search).get('finish')
 let material=Math.max(0,finishes.findIndex(f=>f.key===requestedFinish))
 let version=3,view=0,renderer,frameId=0,lastTime,visible=true,hold=null
-let dragging=false,slow=0,quality=1,preparing=false
+let dragging=false,lighting=false,slow=0,quality=1,preparing=false
 
 function group(id,choices,choose){
  const buttons=choices.map(({key,label},i)=>{
@@ -1214,7 +1214,12 @@ function group(id,choices,choose){
   $(id).append(b)
   return b
  })
- return index=>buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+ let active
+ return index=>{
+  if(active===index)return
+  active=index
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+ }
 }
 const setMaterial=group('#materials',finishes,i=>{
  material=i
@@ -1248,19 +1253,34 @@ contourControl(slider,$('#rail'),media,(value,moving,stop)=>{
  }else if(renderer===null)preview.update()
  else redraw()
 })
+let lastLamp
+function labelLamp(){
+ if(lastLamp===lamp.value)return
+ lastLamp=lamp.value
+ $('#light-angle').textContent=lamp.value+'°'
+ lamp.setAttribute('aria-valuetext',lamp.value+(english?' degrees':' 度'))
+}
+let lastDescription,playingBefore
 function updateLab(){
  setMaterial(material)
  if(!renderer){
   preview.update()
   setView(view)
  }else{
-  canvas.setAttribute('aria-label',contours[version]+' · '+finishes[material].label+(english?' 3D mark':'立体标志'))
+  const description=contours[version]+' · '+finishes[material].label+(english?' 3D mark':'立体标志')
+  if(description!==lastDescription){
+   canvas.setAttribute('aria-label',description)
+   lastDescription=description
+  }
   setView(motion.preset())
-  playButton.setAttribute('aria-pressed',String(motion.pose.playing))
-  $('#orbit span').textContent=motion.pose.playing?'Pause rotation':'Auto-rotate'
-  playButton.setAttribute('aria-label',$('#orbit span').textContent)
-  $('#light-angle').textContent=lamp.value+'°'
-  lamp.setAttribute('aria-valuetext',lamp.value+(english?' degrees':' 度'))
+  if(playingBefore!==motion.pose.playing){
+   playingBefore=motion.pose.playing
+   const text=playingBefore?'Pause rotation':'Auto-rotate'
+   playButton.setAttribute('aria-pressed',String(playingBefore))
+   $('#orbit span').textContent=text
+   playButton.setAttribute('aria-label',text)
+  }
+  labelLamp()
   redraw()
  }
 }
@@ -1296,14 +1316,16 @@ function renderFrame(now){
  const lo=Math.floor(position),hi=Math.ceil(position)
  if(!renderer||!visible||document.hidden||!canvas.clientWidth||(preparing&&(!meshes[lo]||!meshes[hi]))){lastTime=undefined;return}
  const dt=lastTime==null?0:Math.min((now-lastTime)*.001,.08)
- const moving=motion.moving()
  motion.tick(dt)
  const {yaw,pitch}=motion.pose
- if((moving||dragging||scrubbing)&&dt>.027)slow++
- else slow=Math.max(0,slow-1)
- if(slow>=6){quality=Math.max(.55,quality*.8);slow=0}
- const busy=motion.moving()||dragging||scrubbing
- const size=Math.min(Math.ceil(canvas.clientWidth*2),busy?Math.round(1100*quality):1560)
+ const busy=motion.moving()||dragging||scrubbing||lighting
+ // The glass pass traces refractions at each pixel. Give it a smaller
+ // working buffer while moving and a full-resolution frame on release.
+ const budget=finishes[material].shader===1?844:1100
+ if(busy&&dt>0&&dt<.07)slow=Math.max(0,slow+(dt>.027?1:-.2))
+ else slow=0
+ if(slow>=3){quality=Math.max(.7,quality*.85);slow=0}
+ const size=Math.min(Math.ceil(canvas.clientWidth*2),busy?Math.round(budget*quality):1560)
  try{
   const mesh=meshes[lo]??=labRelief(assets.outlines[lo])
   const next=meshes[hi]??=labRelief(assets.outlines[hi])
@@ -1327,7 +1349,15 @@ function toggle(){
  motion.play()
  updateLab()
 }
-lamp.oninput=updateLab
+lamp.onpointerdown=()=>{lighting=true}
+lamp.onpointercancel=lamp.onpointerup=lamp.onlostpointercapture=lamp.onchange=()=>{
+ if(lighting){lighting=false;redraw()}
+}
+lamp.oninput=()=>{
+ if(!renderer){preview.update();return}
+ labelLamp()
+ redraw()
+}
 playButton.onclick=toggle
 $('#reset-lab').onclick=reset
 canvas.onpointerdown=e=>{
@@ -1405,7 +1435,7 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()})
 canvas.addEventListener('webglcontextrestored',initLab)
 media.addEventListener?.('change',e=>{finishDrag();motion.reduce(e.matches);updateLab()})
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden)finishDrag()
+ if(document.hidden){lighting=false;finishDrag()}
  lastTime=undefined
  redraw()
 })

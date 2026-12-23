@@ -611,7 +611,8 @@ main>#jasper-os{padding-top:0}
    flow, including after a live change to Reduce Motion. */
 [data-pin]::after{content:"";display:block;height:var(--travel)}
 [data-pin]>[data-still]{position:sticky;top:var(--lock)}
-main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--pad) 0;height:1px;z-index:1;background:var(--accent);transform-origin:left;transform:scaleX(var(--read,0));pointer-events:none}
+.chapter-progress{display:none}
+main>header[data-reading]>.chapter-progress{display:block;position:absolute;inset:auto var(--pad) 0;height:1px;z-index:1;background:var(--accent);transform-origin:left;transform:scaleX(0);will-change:transform;pointer-events:none}
 /* Let the colour of each film fall off into the site's silver surface.
    The transport and the poster itself stay at their native positions. */
 #film{position:relative;isolation:isolate;--fade:0;--tint:.78}
@@ -627,7 +628,7 @@ main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--
  :root{scroll-behavior:auto}
 }
 @media print{
- [data-pin]::after,main>header[data-reading]::before{display:none}
+ [data-pin]::after,main>header[data-reading]>.chapter-progress{display:none}
  [data-pin]>[data-still],main>header{position:relative;top:auto}
 }
 
@@ -650,7 +651,7 @@ main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--
 :root:has(.af :target,.tea :target,#jasper-os :target){scroll-behavior:auto}
 </style>
 </head>
-<body data-revision="54a602dbcda3" data-page="jasper-os">
+<body data-revision="8b0bfdd39e16" data-page="jasper-os">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -1357,6 +1358,10 @@ function gpu(canvas,studio){
  gl.linkProgram(program)
  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
  gl.useProgram(program);gl.enable(gl.DEPTH_TEST)
+ // The swept tube is closed. Its projected y axis is inverted, so the
+ // outward-facing triangles wind clockwise. Skip the hidden inner skin.
+ gl.frontFace(gl.CW)
+ gl.enable(gl.CULL_FACE)
  const angle=gl.getUniformLocation(program,'angle'),{points,indices}=makeKnot(432,96)
  function bind(type,data){gl.bindBuffer(type,gl.createBuffer());gl.bufferData(type,data,gl.STATIC_DRAW)}
  bind(gl.ARRAY_BUFFER,points);bind(gl.ELEMENT_ARRAY_BUFFER,indices)
@@ -1563,15 +1568,21 @@ function osKnot(){
   for(const node of [shade,seam,compare,$('.os-object figcaption'),surface])node.hidden=true
   $('.os-cast img').hidden=false
  }
+ let cut,spoken
  function position(value){
-  const x=Math.max(0,Math.min(100,Math.round(value)))
-  card.style.setProperty('--cut',x+'%')
+  const percent=Math.max(0,Math.min(100,Math.round(value*1000)/1000))
+  if(cut===percent)return
+  cut=percent
+  card.style.setProperty('--cut',percent+'%')
+  const x=Math.round(percent)
+  if(spoken===x)return
+  spoken=x
   compare.setAttribute('aria-valuenow',x)
   compare.setAttribute('aria-valuetext',x===100?'全线框':x===0?'全银铬':english?x+'% wireframe, '+(100-x)+'% chrome':'线框 '+x+'%，银铬 '+(100-x)+'%')
  }
  compare.addEventListener('restoreseam',e=>{compare.dataset.adjusted='yes';position(+e.detail)})
  compare.addEventListener('approach',e=>{
-  if(!compare.dataset.adjusted&&!drag&&Math.round(e.detail)!==+compare.getAttribute('aria-valuenow'))position(e.detail)
+  if(!compare.dataset.adjusted&&!drag)position(e.detail)
  })
  function takeView(next){
   const from=angle,to=poses[next]
@@ -1703,9 +1714,10 @@ function osPreview(){
   })
   apply()
  }
+ let areaWidth=area.clientWidth,areaHeight=area.clientHeight
  function resize(w){
   const h=Math.round(844+(w-390)*56/1050)
-  const scale=Math.min(area.clientWidth/w,area.clientHeight/h)
+  const scale=Math.min(areaWidth/w,areaHeight/h)
   screen.style.width=w+'px'
   screen.style.height=h+'px'
   screen.style.transform='translate(-50%,-50%) scale('+scale+')'
@@ -1723,7 +1735,11 @@ function osPreview(){
  switchTheme(tone)
  if(matchMedia('(max-width: 600px)').matches)width.value=width.min
  osRange(width,'width',resize)
- watchArtSize(area,()=>resize(+width.value))
+ watchArtSize(area,()=>{
+  areaWidth=area.clientWidth
+  areaHeight=area.clientHeight
+  resize(+width.value)
+ })
 }
 osKnot()
 osLetters()
@@ -1751,9 +1767,16 @@ function closeUp(canvas,refresh){
  canvas.addEventListener('webglcontextlost',()=>{
   canvas.hidden=true;still.hidden=false;paint=null;refresh()
  },{once:true})
- let last,screen
+ let last,screen,previous,slow=0,refine
  return (t,dock,fit,remeasure)=>{
   if(!paint||last===t+dock&&!remeasure)return
+  clearTimeout(refine)
+  const now=performance.now(),dt=now-previous
+  previous=now
+  // Keep the full resolution on fast devices. On a sustained GPU stall,
+  // reduce the pixel budget once per move, then resolve this exact pose.
+  if(remeasure||dt>350)slow=0
+  else if(slow<2)slow=Math.max(0,slow+(dt>23?1:-.12))
   if(remeasure||!screen){
    const {clientWidth:w,clientHeight:h}=canvas.parentElement
    if(!w||!h)return
@@ -1762,18 +1785,26 @@ function closeUp(canvas,refresh){
   last=t+dock
   const {w,h}=screen
   const portrait=w/h<1.14
-  const dpr=Math.min(devicePixelRatio||1,2,2200/Math.max(w,h),Math.sqrt(2250000/(w*h)))
+  const full=Math.min(devicePixelRatio||1,2,2200/Math.max(w,h),Math.sqrt(2250000/(w*h)))
+  const dpr=slow>=2?Math.min(full,Math.sqrt(1150000/(w*h))):full
   const start=Math.max(w*1.65,h*2.36),end=portrait?Math.min(w*.98,h*.61):Math.min(w*.51,h*.94)
   const object=start*Math.pow(end/start,t)
   const size=object+(fit.size-object)*dock
   const to=(x,final)=>x+(final-x)*dock
-  paint(to(-.38*(1-t)+.10*t,0),-.19*(1-t),{
-   w:Math.ceil(w*dpr),h:Math.ceil(h*dpr),size:size*dpr,
-   x:to(.16*(1-t)+(portrait?0:.44)*t,fit.x),
-   y:to(-.16*(1-t)+(portrait?-.245:.074)*t,fit.y),
-   light:t
-  })
-  canvas.hidden=false;still.hidden=true
+  function draw(scale){
+   paint(to(-.38*(1-t)+.10*t,0),-.19*(1-t),{
+    w:Math.ceil(w*scale),h:Math.ceil(h*scale),size:size*scale,
+    x:to(.16*(1-t)+(portrait?0:.44)*t,fit.x),
+    y:to(-.16*(1-t)+(portrait?-.245:.074)*t,fit.y),
+    light:t
+   })
+  }
+  draw(dpr)
+  if(dpr<full)refine=setTimeout(()=>{
+   if(paint&&!document.hidden&&!canvas.closest('[data-out]'))draw(full)
+  },350)
+  if(canvas.hidden)canvas.hidden=false
+  if(!still.hidden)still.hidden=true
  }
 }
 
@@ -1785,7 +1816,12 @@ function identityScenes({scene,detail,part,set,remember},reflow){
  const plate=$('.os-blueprint'),landing=$('.os-landing'),cast=$('.os-cast')
  const tool=$('.os-compare'),menu=$('.os-index')
  let camera,dirty=true,fit
- const position=x=>tool.dispatchEvent(new CustomEvent('approach',{detail:x}))
+ let lastCut
+ const position=x=>{
+  if(tool.dataset.adjusted||lastCut===x)return
+  lastCut=x
+  tool.dispatchEvent(new CustomEvent('approach',{detail:x}))
+ }
  const path=scene(opener,2.64,(p,entry,exit,measure)=>{
   const t=part(p,.01,.419),dock=part(p,.49,.697),fade=part(p,.654,.722)
   set(stage,'dolly',t)
@@ -1861,7 +1897,7 @@ function identityScenes({scene,detail,part,set,remember},reflow){
  const plateSet=$('.os-plates'),ruler=$('.os-angles'),stops=all('.os-angles button')
  const rotations=all('.os-wings').map(group=>[...group.children])
  const gap=$('#os-spread')
- let choice,firstAngle,secondAngle
+ let choice,firstAngle,secondAngle,selected
  ruler.hidden=false
  gap.dataset.auto='true'
  function preview(input,n){
@@ -1876,7 +1912,10 @@ function identityScenes({scene,detail,part,set,remember},reflow){
    group[2].setAttribute('transform','rotate('+b.toFixed(2)+' 100 100)')
   }
   const index=b>180?2:a>60?1:0
-  stops.forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)))
+  if(index!==selected){
+   selected=index
+   stops.forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)))
+  }
   set(plateSet,'guide',1-.66*b/240)
  }
  function step(i){
@@ -1933,12 +1972,31 @@ function identityScenes({scene,detail,part,set,remember},reflow){
   if(node.style.getPropertyValue(prop)!==value)node.style.setProperty(prop,value)
  }
  const scenes=[],details=[],film=$('#film')
+ const reading=!collection&&document.createElement('i')
+ if(reading){
+  reading.className='chapter-progress'
+  reading.setAttribute('aria-hidden','true')
+  header.append(reading)
+ }
+ // Decode the next plate before it crosses into view. Only the two screens
+ // around the reader may reserve extra compositing layers.
+ const nearby=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   target.toggleAttribute('data-near',isIntersecting)
+   if(!isIntersecting)continue
+   for(const img of target.querySelectorAll('img[loading=lazy]')){
+    img.loading='eager'
+    img.decode?.().catch(()=>{})
+   }
+  }
+ },{rootMargin:'720px 0px'}):null
  let enabled=false,h,depth,frame=0,resize=0,viewportChanged=false
  function scene(box,run,paint){
   const pin=box.firstElementChild
   pin.setAttribute('data-still','')
   box.dataset.scene=box.id||box.dataset.work||box.classList[0]
-  const s={box,pin,run,paint}
+  const s={box,pin,run,paint,steps:[]}
+  nearby?.observe(box)
   scenes.push(s)
   return s
  }
@@ -1950,6 +2008,7 @@ function identityScenes({scene,detail,part,set,remember},reflow){
  document.body.appendChild(measure)
  function layout(){
   resize=0
+  if(frame)cancelAnimationFrame(frame)
   const top=header.offsetHeight
   h=measure.offsetHeight||root.clientHeight
   enabled=!motion.matches&&h>=500&&collection?.dataset.view!=='grid'
@@ -1971,6 +2030,7 @@ function identityScenes({scene,detail,part,set,remember},reflow){
     set(box,'lock',s.lock,'px')
    }
    s.prev=null
+   s.steps.length=0
   }
   viewportChanged=true
   const y=scrollY
@@ -1985,9 +2045,42 @@ function identityScenes({scene,detail,part,set,remember},reflow){
   }
   depth=root.scrollHeight-root.clientHeight
   header.toggleAttribute('data-reading',!collection&&!motion.matches&&depth>0)
-  draw()
+  draw(performance.now())
  }
- function draw(){
+ // A detented wheel can deliver 100+ px in one event. Spread just that
+ // change to the artwork over a short, finite window. Keep sticky geometry,
+ // the document and pointer controls on the browser's actual scroll position.
+ function progress(s,p,time){
+  const delta=p-s.target,steps=s.steps
+  s.target=p
+  if(s.prev===null||Math.abs(delta)>.34||document.hidden){
+   steps.length=0
+   return p
+  }
+  if(delta){
+   const pixels=Math.abs(delta)*s.travel
+   const duration=Math.min(98,32+pixels*.75)
+   if(steps.length&&steps.at(-1).delta*delta<0){
+    // Reverse immediately, without finishing the previous wheel movement.
+    steps.length=0
+    if((p-s.position)*delta<=0){
+     steps.push({delta:p-s.position,start:time,duration:42})
+     update()
+     return s.position
+    }
+   }
+   if(steps.length||pixels>2)steps.push({delta:steps.length?delta:p-s.position,start:time-10,duration})
+  }
+  let value=p
+  for(let i=steps.length-1;i>=0;i--){
+   const a=steps[i],t=(time-a.start)/a.duration
+   if(t>=1)steps.splice(i,1)
+   else value-=a.delta*(1-ease(t))
+  }
+  if(steps.length)update()
+  return clamp(value)
+ }
+ function draw(time){
   frame=0
   // Mobile browser chrome can change the last reachable scroll position
   // without resizing any of the artwork. Keep the last composition complete.
@@ -1997,14 +2090,15 @@ function identityScenes({scene,detail,part,set,remember},reflow){
    for(const s of scenes)s.end=Math.min(depth,s.start+s.travel)
   }
   const y=scrollY
-  if(!collection&&!motion.matches)set(header,'read',clamp(y/Math.max(depth,1)))
+  if(reading&&!motion.matches)reading.style.transform='scaleX('+clamp(y/Math.max(depth,1))+')'
   if(film)set(film,'fade',enabled?part(y/h,.015,.78):0)
   for(const s of scenes){
    if(!s.active)continue
    const {start,end,lock,travel}=s
-   const p=clamp((y-start)/Math.max(1,end-start))
+   const target=clamp((y-start)/Math.max(1,end-start))
    const enter=clamp(1-(start-y)/(h-lock))
    const leave=clamp((y-start-travel)/(lock+s.height))
+   const p=s.position=progress(s,target,time)
    const pos=p+enter+leave
    if(s.prev===pos)continue
    const remeasure=s.prev===null
@@ -2104,10 +2198,10 @@ function identityScenes({scene,detail,part,set,remember},reflow){
  const reel=$('.af-reel')
  if(reel){
   const strip=$('.af-strip'),meter=$('.af-position')
-  let max=0,prev=0,offset=0,expected=0,restore
-  function mark(){set(meter,'reel-x',100*strip.scrollLeft/Math.max(strip.scrollWidth,1),'%')}
+  let max=0,prev=0,offset=0,expected=0,restore,span=1,x=0
+  function mark(){set(meter,'reel-x',100*x/span,'%')}
   function read(){
-   const x=strip.scrollLeft
+   x=strip.scrollLeft
    if(Math.abs(expected-x)>1)offset=x-prev*max
    mark()
   }
@@ -2131,7 +2225,7 @@ function identityScenes({scene,detail,part,set,remember},reflow){
    }else if(distance>0)offset*=1-clamp(Math.abs(q-prev)/distance)
    prev=q
    expected=Math.min(max,Math.max(0,q*max+offset))
-   if(Math.abs(strip.scrollLeft-expected)>.51)strip.scrollLeft=expected
+   if(Math.abs(x-expected)>.51)strip.scrollLeft=x=expected
    mark()
   })
   strip.addEventListener('restorereel',event=>{
@@ -2140,8 +2234,10 @@ function identityScenes({scene,detail,part,set,remember},reflow){
    update()
   })
   roll.measure=()=>{
-   max=Math.max(0,strip.scrollWidth-strip.clientWidth)
-   set(meter,'length',strip.clientWidth/Math.max(1,strip.scrollWidth))
+   x=strip.scrollLeft
+   span=Math.max(1,strip.scrollWidth)
+   max=Math.max(0,span-strip.clientWidth)
+   set(meter,'length',strip.clientWidth/span)
   }
   afternoonScenes(tools)
  }

@@ -428,12 +428,13 @@ html:lang(en) .af h3:not(#af-sound-title),html:lang(en) .af h4{line-height:1.04;
 .af-planes{width:min(100%,var(--available) * 2.34);margin-inline:auto;--apart:0;--labels:0;--drift:109%;--depth:0%;--tilt:-14deg;--scale:1.18;--scaled:-.18;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;aspect-ratio:2.34}
 .af-planes>div{
  grid-area:1/1;position:relative;width:17.4%;aspect-ratio:9/16;
- transform:translate(calc(var(--plane)*var(--apart)*var(--drift)),calc(var(--plane)*var(--apart)*var(--depth) - var(--apart)*4%)) perspective(1400px) rotateY(calc(var(--apart)*var(--tilt))) scale(calc(var(--scale) + var(--scaled)*var(--apart)));
+ transform:translate3d(calc(var(--plane)*var(--apart)*var(--drift)),calc(var(--plane)*var(--apart)*var(--depth) - var(--apart)*4%),0) perspective(1400px) rotateY(calc(var(--apart)*var(--tilt))) scale(calc(var(--scale) + var(--scaled)*var(--apart)));
 }
 .af-planes>div:before{content:"";position:absolute;inset:0;background:#fffcf219;box-shadow:inset 0 0 0 1px #ffffffab,0 3px 5px #221b1021,0 25px 33px -18px #48351e66;opacity:var(--apart)}
 .af-planes>div:first-child{box-shadow:0 10px 26px -14px #48351e77}
 .af-planes img{position:relative;user-select:none}
-.af-planes.interactive:not(.labelled) span{display:none}
+.af-explode[data-near][data-pin] .af-planes>div{will-change:transform}
+.af-explode[data-near][data-pin] .af-planes>div:before{will-change:opacity}
 .af-planes span{position:absolute;top:calc(100% + 1.1em);left:0;right:0;display:flex;align-items:center;justify-content:space-between;font-size:var(--detail);opacity:var(--labels)}
 .af-stack .af-meta{margin-top:14px}
 .af-range{width:min(100% - 36px,524px);margin:0 auto;padding-bottom:var(--base);font-size:15px}
@@ -445,9 +446,6 @@ html:lang(en) .af h3:not(#af-sound-title),html:lang(en) .af h4{line-height:1.04;
 .af-close img{width:68px}
 .af-close h3#af-clock{font-size:clamp(28px,3.45vw,64px);margin-block:.8em;max-width:17em}
 .af .af-close{margin:var(--gap) 0 calc(var(--gap)*.62)}
-@media(prefers-reduced-motion:no-preference){
- .af-planes.settle>div,.af-planes.settle>div:before,.af-planes.settle span{transition:transform .5s cubic-bezier(.22,.7,.25,1),opacity .4s}
-}
 @media(max-width:1140px){
  .af-strip{grid-template-columns:repeat(4,1fr);gap:24px clamp(6px,1.4vw,16px)}
  .af-sound{gap:5vw;padding:5vw}
@@ -607,9 +605,10 @@ html:lang(en) .af .enhanced h3#af-poses{line-height:1.01;max-width:8.1em;font-si
  height:clamp(300px,min(47vw,64svh),875px);background:linear-gradient(122deg,#fff5ce 3%,#ffe69c 46%,#ffcb65 94%);
  user-select:none;-webkit-user-select:none
 }
-.af-sun{display:none}
+.af-light{position:absolute;inset:0;display:none;pointer-events:none;z-index:-1}
+.enhanced .af-light{display:block}
 .enhanced .af-sun{display:block;border-radius:50%;position:absolute;top:52%;left:68%;width:70%;aspect-ratio:1;background:linear-gradient(155deg,#ffb842 8%,#ffc35a 33%,#ffe1a000 76%);transform:translate(-50%,-50%) scale(calc(.62 + .94 * var(--glow,1)))}
-.enhanced .af-print:after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(122deg,transparent 28%,#fffcdb4a 32%,#fffce52b 41%,transparent 44%,transparent 58%,#fff4c452 62%,transparent 66%);transform:translateX(calc(37% - var(--glow,1) * 62%));z-index:-1}
+.enhanced .af-light:after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(122deg,transparent 28%,#fffcdb4a 32%,#fffce52b 41%,transparent 44%,transparent 58%,#fff4c452 62%,transparent 66%);transform:translateX(calc(37% - var(--glow,1) * 62%));z-index:-1}
 .enhanced .af-cels{position:absolute;inset:0;display:block;container-type:size}
 .enhanced .af-cels figure{position:absolute;left:0;top:0;width:min(740px,65vw);transform-origin:0 0}
 .enhanced .af-cels figcaption{display:none}
@@ -619,10 +618,13 @@ html:lang(en) .af .enhanced h3#af-poses{line-height:1.01;max-width:8.1em;font-si
 .af-frame b{font-size:clamp(16px,1.6vw,29px);font-weight:400;margin:.5em 0 0}
 .af-frame b:before{content:"";display:inline-block;width:2.2em;height:1px;background:currentColor;vertical-align:middle;margin-right:.7em}
 .af-timing{display:flex;align-items:center;gap:6%;padding:0 max(5%,var(--pad));border-top:1px solid #60392b40;background:#ffe69f}
-.af-steps{flex:1;display:grid;grid-template-columns:repeat(5,1fr)}
+.af-steps{position:relative;flex:1;display:grid;grid-template-columns:repeat(5,1fr)}
 .af-steps button{position:relative;padding:clamp(12px,2svh,28px) 4px;color:#653a2a;display:grid;gap:3px;text-align:left;min-height:54px}
-.af-steps button:after{position:absolute;content:"";inset:-1.5px 0 auto;height:3px;background:transparent}
-.af-steps button[aria-pressed=true]:after{background:var(--night)}
+.af-playhead{position:absolute;left:0;top:-1.5px;width:20%;height:3px;background:var(--night);pointer-events:none}
+.af-ride{position:absolute;top:0;left:0;width:800px;height:800px;transform-origin:0 0;pointer-events:none;z-index:1}
+.af-ride :is(div,canvas){position:absolute;transform-origin:0 0;background-repeat:no-repeat}
+.af-cue[data-near] .af-joint{will-change:transform}
+.af-cue[data-near][data-pin] :is(.af-sun,.af-ride,.af-playhead),.af-cue[data-near][data-pin] .af-light:after{will-change:transform}
 .af-steps button[aria-pressed=true]{color:var(--night)}
 .af-steps button:hover{color:#8b3100}
 .af-steps b{font:italic clamp(22px,2.2vw,38px)/1 'Times New Roman',serif;letter-spacing:-.05em}
@@ -635,9 +637,6 @@ html:lang(en) .af .enhanced h3#af-poses{line-height:1.01;max-width:8.1em;font-si
 .af-read{display:grid;grid-template-columns:1.32fr 1fr;gap:10vw;margin:clamp(28px,4vw,75px) auto 0;max-width:1270px;align-items:start}
 .af-read p{font-size:clamp(18px,1.6vw,30px);line-height:1.75;max-width:none}
 .af-read p.af-caption{color:var(--muted);margin-top:.45em}
-@media(prefers-reduced-motion:no-preference){
- .by-hand .af-cels figure,.by-hand .af-frame,.by-hand .af-sun{transition:transform .46s cubic-bezier(.21,.72,.18,1),opacity .24s}
-}
 @media(max-width:1000px){
  .af-timing{gap:3%}
  .af-steps span{font-size:12px}
@@ -698,7 +697,7 @@ html:lang(en) .af-stack h3#af-assembly{max-width:7em}
  .enhanced .af-cels figure{position:static;width:auto;transform:none!important;opacity:1!important}
  .enhanced .af-cels figcaption{display:flex}
  .enhanced .af-topline{position:static}
- .af-sun,.af-frame,.af-timing{display:none!important}
+ .af-light,.af-frame,.af-timing{display:none!important}
 }
 
 .af-code{display:none;position:absolute;top:0;left:0;font:italic clamp(17px,1.85vw,34px)/1 'Times New Roman',serif;pointer-events:none;color:var(--bronze);opacity:0}
@@ -709,13 +708,14 @@ html:lang(en) .af-stack h3#af-assembly{max-width:7em}
  .af .enhanced h3#af-poses,html:lang(en) .af .enhanced h3#af-poses{font-size:min(7.1vw,5svh,44px)}
  .enhanced .af-topline{padding-block:min(4.8%,3svh)}
 }
-@media print{.af-code{display:none}}
+@media print{.af-code,.af-ride{display:none}}
 
 /* A chapter owns its extra distance. Removing the attribute restores normal
    flow, including after a live change to Reduce Motion. */
 [data-pin]::after{content:"";display:block;height:var(--travel)}
 [data-pin]>[data-still]{position:sticky;top:var(--lock)}
-main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--pad) 0;height:1px;z-index:1;background:var(--accent);transform-origin:left;transform:scaleX(var(--read,0));pointer-events:none}
+.chapter-progress{display:none}
+main>header[data-reading]>.chapter-progress{display:block;position:absolute;inset:auto var(--pad) 0;height:1px;z-index:1;background:var(--accent);transform-origin:left;transform:scaleX(0);will-change:transform;pointer-events:none}
 /* Let the colour of each film fall off into the site's silver surface.
    The transport and the poster itself stay at their native positions. */
 #film{position:relative;isolation:isolate;--fade:0;--tint:.78}
@@ -731,7 +731,7 @@ main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--
  :root{scroll-behavior:auto}
 }
 @media print{
- [data-pin]::after,main>header[data-reading]::before{display:none}
+ [data-pin]::after,main>header[data-reading]>.chapter-progress{display:none}
  [data-pin]>[data-still],main>header{position:relative;top:auto}
 }
 
@@ -754,7 +754,7 @@ main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--
 :root:has(.af :target,.tea :target,#jasper-os :target){scroll-behavior:auto}
 </style>
 </head>
-<body data-revision="1235f88fca29" data-page="work-afternoon">
+<body data-revision="9342650c556a" data-page="work-afternoon">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -822,7 +822,8 @@ restoreTheme()
 <div class="af-easel">
 <div class="af-topline"><h3 id="af-poses">Half a second before she blinks.</h3><span>24 fps<i class="af-hold" aria-hidden="true">0.5 s</i></span></div>
 <div class="af-print">
-<div class="af-sun" aria-hidden="true"></div>
+<img class="af-parts" hidden alt="" decoding="async" src="../cases/afternoon/ride-parts.webp">
+<div class="af-light" aria-hidden="true"><div class="af-sun"></div></div>
 <div class="af-frame" aria-hidden="true" hidden><span></span><b></b></div>
 <div class="af-cels" role="group" aria-label="Five poses for Sally">
 <figure><img width="760" height="800" alt="" loading="lazy" decoding="async" src="../cases/afternoon/ride-375.webp"><figcaption><span>Approach</span><i>376</i></figcaption></figure>
@@ -1176,6 +1177,180 @@ showProgress()
 movie.controls=false
 bar.hidden=false
 
+// Exported by tools/afternoon/motion.py from the film's shot 07.
+const rideData={"regions":{"brush":[0,0,648,648,-108,-108,216,216],"base":[660,0,1014,540,-169,-118,338,180],"body":[702,555,732,396,-122,-119,244,132],"head":[0,660,690,690,-115,-115,230,230],"frames":[705,975,510,234,-85,-39,170,78],"beak":[1461,585,204,168,-34,-22,68,56],"left":[1266,975,204,204,-34,-34,68,68],"right":[1494,975,204,204,-34,-34,68,68]},"baseRoll":-0.5934,"pose":[[-2.137,-4.4748,-143.9165,-4.0852,-0.2989,0.0,-0.3966,-17.2664,-3.0,-52.1746,-6.9388,36.6854,0.1188],[-2.1,-4.3972,-143.9194,-4.0852,-0.3,0.0,-0.3272,-17.4968,-3.0,-51.3134,-5.8315,37.5466,-0.9885],[-2.85,-6.0093,-144.7105,-4.85,-0.2938,0.0,-0.2588,-17.689,-3.0,-50.5404,-4.8377,39.0092,-2.869],[-3.6,-7.6429,-145.4798,-6.175,-0.2789,0.0,-0.1915,-17.8381,-3.0,-50.4856,-4.7671,40.3448,-4.5862],[-1.6426,-3.4488,-144.2654,-4.7926,-0.2611,0.0,-0.1257,-17.9402,-3.0,-50.5754,-4.8827,40.9446,-5.3573],[1.9926,4.0926,-141.634,0.3852,-0.2462,0.0,-0.0618,-17.9928,-2.4644,-50.1959,-4.3948,40.9522,-5.3671],[3.95,8.0114,-140.0237,5.2074,-0.24,0.0475,0.0,-18.3981,-1.1872,-49.6775,-3.7282,40.6525,-4.9818],[3.525,7.1721,-140.4293,6.325,-0.2326,0.095,0.0594,-18.7526,0.3372,-49.2572,-3.1878,40.2547,-4.4703],[3.1,6.3272,-140.8288,5.975,-0.2141,0.251,0.116,-19.9796,1.6144,-49.1396,-3.0367,40.0004,-4.1433],[2.5187,5.1653,-141.4239,5.4688,-0.19,0.483,0.1696,-21.8054,2.15,-49.237,-3.1618,39.8739,-3.9808],[1.24,2.5691,-142.6922,3.5103,-0.1659,0.714,0.2199,-23.5794,1.8859,-49.3232,-3.2727,39.7183,-3.7806],[-0.0388,-0.0811,-143.9025,0.7363,-0.1474,0.89,0.2667,-24.8472,1.305,-49.3958,-3.366,39.5628,-3.5807],[-0.62,-1.3033,-144.4329,-1.3403,-0.14,0.975,0.3097,-25.3088,0.7241,-49.4775,-3.471,39.4117,-3.3864],[-0.5934,-1.2472,-144.4086,-1.9934,-0.1393,1.0,0.3488,-25.2343,0.46,-49.597,-3.6248,39.263,-3.1952],[-0.535,-1.1238,-144.3503,-1.9506,-0.1374,1,0.3837,-24.9285,0.2569,-49.7454,-3.8155,39.1146,-3.0045],[-0.4766,-1.0005,-144.2803,-1.9266,-0.135,1,0.4142,-24.6118,-0.19,-49.8825,-3.9918,38.9775,-2.8282],[-0.45,-0.9442,-144.2213,-1.9344,-0.1326,1,0.4403,-24.2922,-0.6369,-49.9695,-4.1036,38.8905,-2.7164],[-0.476,-0.9986,-144.1959,-1.976,-0.1307,1,0.4618,-23.978,-0.84,-49.9705,-4.1049,38.8895,-2.7151],[-0.538,-1.1282,-144.1429,-2.0068,-0.13,1,0.4786,-23.677,-0.8539,-49.8706,-3.9765,38.9894,-2.8435],[-0.612,-1.2823,-144.045,-2.012,-0.1087,1,0.4906,-23.3971,-0.893,-49.7194,-3.7821,39.1406,-3.0379],[-0.674,-1.4116,-143.9917,-2.0053,-0.062,1,0.4977,-23.1454,-0.9535,-49.505,-3.5064,39.355,-3.3136],[-0.7,-1.4676,-144.1207,-2.0,-0.0152,1,0.5,-22.9283,-1.0319,-49.1825,-3.0918,39.6775,-3.7282],[-0.125,-0.2626,-144.3701,-1.2531,0.006,1,0.4973,-22.7513,-1.1242,-48.7821,-2.577,40.0779,-4.243],[0.45,0.9464,-144.4963,-0.3,0.0062,1,0.4898,-22.619,-1.2269,-48.4072,-2.095,40.4528,-4.725],[0.875,1.8338,-144.0712,0.5031,0.0066,1,0.4774,-22.5348,-1.3361,-48.1943,-1.8212,40.6657,-4.9988],[1.3,2.7069,-143.2841,1.1,0.0073,1,0.4603,-22.5007,-1.4481,-48.1553,-1.7711,40.7047,-5.0489],[1.0148,2.1058,-142.8814,0.6586,0.008,1,0.4384,-22.5177,-1.5591,-48.2427,-1.8835,40.6173,-4.9365],[0.4852,1.0083,-143.0676,-0.2148,0.0087,1,0.4119,-22.5854,-1.6655,-48.4976,-2.2111,40.3624,-4.6089]],"chassis":[[255.0,0.0,1],[256.0,0.0,1],[256.9904,0.0,1],[257.9617,0.1112,1],[258.9137,0.4939,1],[259.8467,0.9982,1],[260.7604,1.4813,1],[261.655,1.8182,1],[262.5304,1.9092,1],[263.3867,1.9092,1],[264.2237,1.9092,1],[265.0417,1.9092,1],[265.8404,1.9092,1],[266.62,1.9092,1],[267.39,1.9092,1],[268.16,1.9092,1],[268.93,1.9092,1],[269.7,1.9092,1],[270.47,1.9092,1],[271.24,1.9092,1],[272.01,1.9092,1],[272.78,1.9092,1],[273.55,1.9092,1],[274.32,1.9092,1],[275.09,1.9092,1],[275.86,1.9092,1],[276.63,1.9092,1],[277.4,1.9092,1],[278.17,1.9092,1],[278.94,1.9092,1],[279.71,1.9092,1],[280.48,1.9092,1],[281.25,1.9092,1],[282.02,1.9092,1],[282.79,1.9092,1],[283.56,1.9092,1],[284.33,1.9092,1],[285.1,1.9092,0.5],[285.87,1.9092,0.0],[286.64,1.9092,0.0],[287.41,1.9092,0.2593],[288.18,1.9092,0.7407],[288.95,1.9092,1],[289.72,1.9092,1],[290.49,1.9092,1],[291.26,1.8603,1],[292.03,1.6246,1],[292.8,1.2605,1],[293.57,0.8423,1],[294.34,0.4441,1],[295.11,0.1395,1],[295.88,0.0018,1],[296.65,0.0,1],[297.42,0.0,1],[298.19,0.0,1]]}
+
+// The original base, brush, body, head, lenses and feet share the film's
+// coordinate system. Sample the attachments, never blend two whole faces.
+function rideStudy(board,invalidate){
+ const {pose,chassis,regions,baseRoll}=rideData
+ const sheet=board.querySelector('.af-parts')
+ const facePlate=document.createElement('canvas')
+ const c=facePlate.getContext('2d')
+ if(!c)return null
+ const group=document.createElement('div')
+ group.className='af-ride'
+ group.setAttribute('aria-hidden','true')
+ group.hidden=true
+ board.append(group)
+ let last,ready=false
+ // Keep the unchanging prints in their own local coordinates. The compositor
+ // moves them in unison. Only the 226 x 124 unit expression changes shape.
+ const scale=1.964
+ function place(parent,x=0,y=0){
+  const el=document.createElement('div')
+  el.style.left=x*scale+'px'
+  el.style.top=y*scale+'px'
+  parent.append(el)
+  return el
+ }
+ function plate(parent,key){
+  const [x,y,,,left,top,w,h]=regions[key]
+  const el=place(parent,left,top),style=el.style
+  style.width=w*scale+'px'
+  style.height=h*scale+'px'
+  style.backgroundImage='url("'+sheet.src+'")'
+  style.backgroundSize=(sheet.naturalWidth*scale/3)+'px auto'
+  style.backgroundPosition=(-x*scale/3)+'px '+(-y*scale/3)+'px'
+  return el
+ }
+ function joint(parent,x,y){
+  const el=place(parent,x,y)
+  el.className='af-joint'
+  return el
+ }
+ const pivot=place(group)
+ pivot.style.left='400px';pivot.style.top='605px'
+ const chassisArt=joint(pivot)
+ const brushes=[],feet=[]
+ let passenger,head
+ function assemble(){
+  for(const [x,y,w,h,color] of [[-7,12,171,59,'#80443523'],[0,8,154,53,'#63393539']]){
+   const shade=place(pivot,x-w,y-h)
+   Object.assign(shade.style,{width:w*2*scale+'px',height:h*2*scale+'px',background:color,borderRadius:'50%'})
+   pivot.insertBefore(shade,chassisArt)
+  }
+  for(const d of [-1,1]){
+   const brush=joint(chassisArt,96*d,34)
+   brushes.push(brush)
+   plate(brush,'brush')
+  }
+  plate(chassisArt,'base')
+  const seat=place(chassisArt,0,-53)
+  seat.style.transform='scale(.94)'
+  passenger=joint(seat,0,-24)
+  plate(place(passenger,0,24),'body')
+  head=joint(seat)
+  plate(head,'head')
+  head.append(facePlate)
+  facePlate.width=678
+  facePlate.height=372
+  Object.assign(facePlate.style,{width:226*scale+'px',height:124*scale+'px',left:-113*scale+'px',top:-64*scale+'px'})
+  for(const name of ['left','right']){
+   const foot=joint(seat)
+   feet.push(foot)
+   plate(foot,name)
+  }
+ }
+ const offset=(x,y)=>'translate3d('+x*scale+'px,'+y*scale+'px,0)'
+ const rotate=angle=>'rotate('+angle+'deg)'
+ const rad=Math.PI/180
+ function stamp(key){c.drawImage(sheet,...regions[key])}
+ function ellipse(x,y,w,h,color){
+  c.beginPath()
+  c.ellipse(x,y,w,h,0,0,2*Math.PI)
+  c.fillStyle=color
+  c.fill()
+ }
+ // A shape-preserving cubic follows the original joint tracks without
+ // overshooting a contact, a closed eyelid or the bottom of the glasses.
+ function sample(row,t){
+  const i=Math.floor(t),f=t-i
+  const a=row[i],b=row[i+1],before=row[i-1]||a,after=row[i+2]||b
+  const slope=(u,v)=>u*v>0?2*u*v/(u+v):0
+  return a.map((x,k)=>{
+   const d=b[k]-x
+   const left=slope(x-before[k],d),right=slope(d,after[k]-b[k])
+   return x+f*(left+f*(3*d-2*left-right+f*(left+right-2*d)))
+  })
+ }
+ function face(look,slide,lift,eyeY,tilt,blink){
+  const y=-16+32*slide,foreshorten=1-.37*slide
+  c.translate(look*41,lift)
+  c.scale(1-.067*Math.abs(look),1)
+  for(const d of [-1,1]){
+   const x=d*22.3+look*8
+   const rim=y-13*foreshorten+Math.tan(tilt*rad)*x
+   c.save()
+   c.beginPath()
+   c.rect(x-19,-75,38,75+rim)
+   c.clip()
+   // Ease the bottom of the eyelid into the closed stroke.
+   const close=Math.max(0,1-blink/.36)
+   if(close<1)ellipse(x,eyeY,13.2,13.2*blink,'#281e23')
+   if(close){
+    c.beginPath()
+    c.moveTo(x-11,eyeY-2*close)
+    c.quadraticCurveTo(x,eyeY+6*close,x+11,eyeY-2*close)
+    c.lineWidth=7.3
+    c.strokeStyle='#281e23'
+    c.globalAlpha=Math.min(1,close*3)
+    c.stroke()
+   }
+   c.restore()
+  }
+  c.save()
+  c.beginPath()
+  c.ellipse(-look*41,0,106,103,0,0,Math.PI*2)
+  c.clip()
+  c.translate(0,y)
+  c.rotate(tilt*rad)
+  c.lineWidth=7.5
+  c.strokeStyle='#22262d'
+  for(const d of [-1,1]){
+   const end=108-d*look*38
+   c.beginPath()
+   c.moveTo(66*d,-14+4*slide)
+   c.quadraticCurveTo(d*(end-8),-18-20*slide,d*end,-16-23*slide)
+   c.stroke()
+  }
+  c.scale(1,foreshorten)
+  stamp('frames')
+  c.restore()
+  c.translate(look*6,19+1.8*slide)
+  stamp('beak')
+ }
+ function draw(frame){
+  if(!ready)return false
+  if(last===frame)return true
+  const [travel,angle,blink]=sample(chassis,frame-374)
+  const [roll,x,y,turn,look,slide,lift,eyeY,tilt,lx,ly,rx,ry]=sample(pose,(frame-374)/2)
+  chassisArt.style.transform=rotate(angle)
+  brushes[0].style.transform='scaleY(.45) '+rotate(-12*travel)
+  brushes[1].style.transform='scaleY(.45) '+rotate(12*travel)
+  passenger.style.transform=rotate(roll-baseRoll)
+  head.style.transform=offset(x,y)+' '+rotate(turn)
+  feet[0].style.transform=offset(lx,ly)
+  feet[1].style.transform=offset(rx,ry)
+  c.setTransform(3,0,0,3,339,192)
+  c.clearRect(-113,-64,226,124)
+  c.lineCap='round'
+  face(look,slide,lift,eyeY,tilt,blink)
+  last=frame
+  return true
+ }
+ function loaded(){
+  if(!sheet.naturalWidth||ready)return
+  assemble()
+  ready=true
+  invalidate()
+ }
+ if(sheet.complete)queueMicrotask(loaded)
+ else sheet.addEventListener('load',loaded,{once:true})
+ sheet.decode?.().then(loaded,()=>{})
+ return {group,draw}
+}
+
 // Shot numbers, excerpt in-points and the five poses follow the 24 fps master.
 // Frame labels count from one. Media times and indices count from zero.
 ;(()=>{
@@ -1196,9 +1371,11 @@ bar.hidden=false
  const play=$('.af-listen'),seekClip=$('.af-track input'),time=$('.af-time')
  const hint=$('.af-listen-note span'),stops=all('#af-progress stop')
  const path=$('.af-track path')
- let clip,take,step=0,clock=0
+ let clip,take,step=0,clock=0,shown
  const progress=n=>{
   step=Math.max(0,Math.min(+seekClip.max,Math.floor(n)))
+  if(step===shown)return
+  shown=step
   seekClip.value=step
   time.textContent=String(+take.dataset.first+step+1).padStart(3,'0')
   seekClip.setAttribute('aria-valuetext',english?'Frame '+time.textContent:'第 '+time.textContent+' 帧')
@@ -1233,6 +1410,7 @@ bar.hidden=false
   remove()
   delete seekClip.dataset.started
   take=button
+  shown=null
   choices.forEach((item,i)=>{
    item.setAttribute('aria-pressed',String(item===take))
    captions[i].hidden=item!==take
@@ -1298,35 +1476,48 @@ bar.hidden=false
 
  // Each transparent plate is a registered group from the same final frame.
  const spread=$('#af-spread'),planes=$('.af-planes')
- function open(){
-  const value=+spread.value
-  planes.style.setProperty('--apart',value/100)
-  planes.classList.toggle('labelled',value>82)
-  planes.style.setProperty('--labels',Math.max(0,(value-82)/18))
-  spread.setAttribute('aria-valuetext',english?value+'% apart':'展开 '+value+'%')
+ // Let the planes move by fractions of a pixel. Only the accessible
+ // percentage and arrow-key increments are quantised to whole numbers.
+ let tween,percent,amount
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ spread.step='any'
+ function open(value=+spread.value,fine=false){
+  amount=Math.max(0,Math.min(100,value))
+  planes.style.setProperty('--apart',Math.round(amount*1000)/100000)
+  planes.style.setProperty('--labels',Math.max(0,(amount-82)/18))
+  const next=Math.round(amount)
+  const thumb=fine?amount:next
+  if(+spread.value!==thumb)spread.value=thumb
+  if(percent===next)return
+  percent=next
+  spread.setAttribute('aria-valuetext',english?next+'% apart':'展开 '+next+'%')
  }
- let end
- function slide(){
-  clearTimeout(end)
-  planes.classList.remove('settle')
-  open()
+ function slide(value,fine=false){
+  if(tween)cancelAnimationFrame(tween)
+  tween=0
+  open(value,fine)
  }
- spread.oninput=()=>{delete spread.dataset.auto;slide()}
- spread.addEventListener('unfold',e=>{spread.value=e.detail;slide()})
+ spread.oninput=()=>{delete spread.dataset.auto;slide(+spread.value,true)}
+ spread.addEventListener('unfold',e=>slide(e.detail))
  for(const b of all('[data-stack]'))b.onclick=()=>{
-  clearTimeout(end)
-  planes.classList.add('settle')
   delete spread.dataset.auto
-  spread.value=b.dataset.stack
-  open()
-  end=setTimeout(()=>planes.classList.remove('settle'),560)
+  const from=amount,to=+b.dataset.stack
+  if(tween)cancelAnimationFrame(tween)
+  if(reduced.matches||Math.abs(from-to)<1)return slide(to)
+  const start=performance.now()
+  function shift(now){
+   const t=Math.max(0,Math.min(1,(now-start)/460))
+   if(t>=1||reduced.matches){tween=0;open(to);return}
+   open(from+(to-from)*t*t*(3-2*t),true)
+   tween=requestAnimationFrame(shift)
+  }
+  tween=requestAnimationFrame(shift)
  }
  // A broad picture must still allow natural vertical scrolling on phones.
  let drag
  function shift(x){
   delete spread.dataset.auto
-  spread.value=String(Math.round(drag.from+(x-drag.x)*100/drag.distance))
-  slide()
+  slide(drag.from+(x-drag.x)*100/drag.distance)
  }
  if('PointerEvent' in window){
   planes.classList.add('interactive')
@@ -1335,12 +1526,15 @@ bar.hidden=false
    e.preventDefault()
    planes.setPointerCapture(e.pointerId)
    drag={id:e.pointerId,touch:e.pointerType==='touch',x:e.clientX,y:e.clientY,
-    from:+spread.value,distance:planes.clientWidth*.55}
+    distance:planes.clientWidth*.55}
   }
   planes.onpointermove=e=>{
    if(e.pointerId!==drag?.id)return
-   if(!drag.started&&!startsSlide(drag,e,2))return
-   drag.started=true
+   if(!drag.started){
+    if(!startsSlide(drag,e,2))return
+    drag.from=amount
+    drag.started=true
+   }
    shift(e.clientX)
   }
   planes.onpointerup=planes.onpointercancel=planes.onlostpointercapture=e=>{
@@ -1354,8 +1548,7 @@ bar.hidden=false
  open()
 })()
 
-// Five registered drawings from the master. Ease the camera and the layout,
-// but hold each exposure. A cross-fade between drawings would add extra eyes.
+// Five stills for reference, with a continuous study of the ride between them.
 function afternoonScenes({scene,detail,part,clamp,set,remember}){
  const box=$('.af-cue'),board=$('.af-print'),cels=all('.af-cels figure')
  const label=$('.af-frame'),steps=$('.af-steps'),onion=$('.af-onion'),overview=$('.af-all')
@@ -1378,85 +1571,128 @@ function afternoonScenes({scene,detail,part,clamp,set,remember}){
  })
  box.classList.add('enhanced')
  label.hidden=$('.af-timing').hidden=false
- let w,h,base,narrow,selected=0,layout='solo',own=false,noTransition,stamp,prevZoom,prevOpen
- const clock=$('.af-hold')
- function draw(index,mode,zoom,open,phase){
-  selected=index
+ const clock=$('.af-hold'),light=$('.af-light'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const marks=frames.map(row=>+row.number-1)
+ const indexOf=f=>f<380.5?0:f<396?1:f<410.6?2:f<416?3:4
+ const mix=(a,b,t)=>a+(b-a)*t
+ const transform=(x,y,k)=>'translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+k.toFixed(6)+')'
+ const engine=rideStudy(board,()=>{if(current)render(current,true)})
+ const indicator=document.createElement('i')
+ indicator.setAttribute('aria-hidden','true')
+ indicator.className='af-playhead'
+ steps.append(indicator)
+ let w,h,base,big,small,narrow,current,selected,layout,own=false,animation=0,change
+ function select(i,mode){
+  const pose=frames[i]
+  const reference=frames[i===0?1:i-1]
+  if(selected===i&&layout===mode)return
+  change?.cancel()
+  if(selected!=null&&selected!==i&&!reduce.matches&&mode!=='all'){
+   change=label.animate?.([{transform:'translateY('+(i>selected?8:-8)+'px)',opacity:.52},{transform:'none',opacity:1}],{duration:154,easing:'ease-out'})
+  }
+  selected=i
   layout=mode
-  // The look lasts twelve exposures, F401 through F412 inclusive.
-  const hold=phase==null?Number(index===2&&mode==='solo'):part(phase,.233,.274)*(1-part(phase,.466,.528))
-  set(clock,'show',hold)
-  if(hold){
-   const ticks=phase==null?12:Math.min(12,1+Math.floor(12*clamp((phase-.274)/(.466-.274))))
-   set(clock,'fill',100*ticks/12,'%')
-  }
-  const reference=index===0?1:index-1
-  const state=index+mode
-  // During a held drawing only the exposure marks change.
-  if(stamp===state&&prevZoom===zoom&&prevOpen===open)return
-  prevZoom=zoom
-  prevOpen=open
-  if(stamp!==state){
-   stamp=state
-   const pose=frames[index]
-   label.firstElementChild.textContent=pose.number
-   label.lastElementChild.textContent=mode==='onion'?frames[reference].number+' + '+pose.number:pose.word
-   onion.setAttribute('aria-pressed',String(mode==='onion'))
-   overview.setAttribute('aria-pressed',String(mode==='all'))
-   for(const [i,{control}] of frames.entries())control.setAttribute('aria-pressed',String(mode!=='all'&&i===index))
-  }
+  label.firstElementChild.textContent=pose.number
+  label.lastElementChild.textContent=mode==='onion'?reference.number+' + '+pose.number:pose.word
+  onion.setAttribute('aria-pressed',String(mode==='onion'))
+  overview.setAttribute('aria-pressed',String(mode==='all'))
+  frames.forEach(({control},j)=>control.setAttribute('aria-pressed',String(mode!=='all'&&i===j)))
+ }
+ function render(state,force=false){
+  const {f,z,open,i,mode}=state
+  if(!force&&current&&current.f===f&&current.z===z&&current.open===open&&current.mode===mode&&current.i===i)return
+  current=state
+  select(i,mode)
   const overlay=mode==='onion'
-  const big=narrow?Math.min(.61*h,.78*w):Math.min(.86*h,.5*w)
-  const size=big*(1+zoom*(narrow ? .46 : .8))
-  const cx=w*(narrow ? .5 : .69),cy=h*(narrow ? .62 : .5)+size*zoom*.18
-  const small=narrow?Math.min(.275*w,.27*h):Math.min(.17*w,.461*h)
-  const fade=part(open,0,.34)
-  label.style.opacity=1-fade
-  set(board,'glow',clamp(.5*(1-zoom)+.5*open))
-  for(const [i,{el,code}] of frames.entries()){
-   const row=narrow&&i>2
-   const lastX=w*(narrow?row ? .5+(i-3.5)*.34:.5+(i-1)*.32:.5+(i-2)*.19)
-   const lastY=h*(narrow?row ? .735 : .353:.603)
-   const u=part(open,.035*(4-i),.84+.04*(4-i))
-   const width=size+(small-size)*u
-   const x=cx+(lastX-cx)*u-width*.5
-   const y=cy+(lastY-cy)*u-width*400/760-h*.115*(1-Math.abs(i-2)*.22)*4*u*(1-u)
-   const r=(i-2)*9*u*(1-u)*4
-   const alpha=i===index?1:overlay?(i===reference ? .39 : 0):part(u,.03,.53)
+  const held=part(f,397,400)*(1-part(f,412,415))
+  set(clock,'show',held*(1-open))
+  if(held)set(clock,'fill',100*(own&&f===400?1:clamp((f-399)/12)),'%')
+  let slot=0
+  while(marks[slot+1]<=f)slot++
+  const progress=slot+(slot===4?0:(f-marks[slot])/(marks[slot+1]-marks[slot]))
+  indicator.style.transform='translate3d('+(progress*100).toFixed(3)+'%,0,0)'
+  indicator.style.opacity=1-open
+  const time=(f-375)/50
+  const size=big*(1+z*(narrow ? .44 : .78))
+  const cx=w*(narrow ? .5 : .69)+(.5-time)*big*(narrow ? .092 : .23)
+  const cy=h*(narrow ? .62 : .5)+size*z*.18
+  label.style.opacity=1-part(open,0,.28)
+  set(light,'glow',.33*(1-z)+.34*time+.33*open)
+  // The tracked rider becomes one still. The other four prints enter in
+  // their own slots, so silhouettes never smear together during the reveal.
+  const hero=part(open,0,.63),width=mix(size,small,hero)
+  const live=!overlay&&open<.63&&engine?.draw(f)
+  if(engine&&Boolean(live)===engine.group.hidden)engine.group.hidden=!live
+  for(const [j,{el,code}] of frames.entries()){
+   const row=narrow&&j>2
+   const shift=narrow?(row?(j-3.5)*.34:(j-1)*.32):(j-2)*.19
+   const lastX=w*(.5+shift)
+   const lastY=h*(narrow?row ? .735:.353:.603)
+   const active=j===i||overlay&&j===(i?i-1:1)
+   const appear=part(open,.29+.09*j,.63+.09*j)
    const css=el.style
-   css.zIndex=i===index&&!overlay?'2':'1'
-   css.opacity=alpha
-   css.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+(width/base).toFixed(5)+') rotate('+r.toFixed(2)+'deg)'
+   const opacity=active?(j!==i ? .39 : live?0:1):appear
+   if(+css.opacity!==opacity||!css.opacity)css.opacity=opacity
    css.pointerEvents=mode==='all'?'auto':'none'
-   if(overlay)css.zIndex=i===index?'1':'2'
-   const appear=part(u,.67,.98)
-   code.style.opacity=appear
-   if(appear)code.style.transform='translate3d('+lastX.toFixed(2)+'px,'+(lastY+small*.54+6+10*(1-appear)).toFixed(2)+'px,0) translateX(-50%)'
+   if(active){
+    const x=mix(cx,lastX,hero),y=mix(cy,lastY,hero)
+    css.zIndex=j===i?'2':'3'
+    css.transform=transform(x-width/2,y-width*400/760,width/base)
+    if(live)engine.group.style.transform=transform(x-width*400/760,y-width*400/760,width/760)
+   }else if(appear||force){
+    const k=small*(.87+.13*appear)
+    css.zIndex='1'
+    css.transform=transform(lastX-k/2,lastY-k*400/760+small*.32*(1-appear),k/base)
+   }
+   const caption=part(open,.58+.05*j,.8+.05*j)
+   code.style.opacity=caption
+   if(caption)code.style.transform='translate3d('+lastX.toFixed(2)+'px,'+(lastY+small*.54+6+10*(1-caption)).toFixed(2)+'px,0) translateX(-50%)'
   }
  }
- const cue=scene(box,2.05,(p,enter)=>{
+ // Slow down the brief blink, while keeping the unbroken track of the
+ // brushes throughout the twelve-frame wait. Values are zero-based.
+ const beats=[[0,375],[.045,375],[.17,386],[.33,400],[.48,410],[.53,412],[.56,413],[.61,416],[.687,425]]
+ function frameAt(p){
+  for(let j=1;j<beats.length;j++){
+   const [a,start]=beats[j-1],[b,end]=beats[j]
+   if(p<=b)return mix(start,end,(p-a)/(b-a))
+  }
+  return 425
+ }
+ const cue=scene(box,2.18,p=>{
   if(own)return
-  const open=part(p,.668,.94)
-  const target=p<.175?0:p<.274?1:p<.466?2:p<.568?3:4
-  draw(target,open>.64?'all':'solo',(1-part(p,0,.18))*(1+.1*(1-enter)),open,p)
+  const f=frameAt(p),open=part(p,.687,.974)
+  render({f,z:1-part(p,.015,.27),open,i:indexOf(f),mode:open>.86?'all':'solo'})
  })
  cue.measure=()=>{
-  prevZoom=null
   w=board.clientWidth
   h=board.clientHeight
   base=cels[0].offsetWidth||1
-  narrow=matchMedia("(max-width:720px),(max-aspect-ratio:4/5)").matches&&!(innerHeight<=520&&innerWidth>innerHeight)
-  if(own)draw(selected,layout,0,layout==='all'?1:0)
+  narrow=matchMedia('(max-width:720px),(max-aspect-ratio:4/5)').matches&&!(innerHeight<=520&&innerWidth>innerHeight)
+  big=narrow?Math.min(.61*h,.78*w):Math.min(.86*h,.5*w)
+  small=narrow?Math.min(.275*w,.27*h):Math.min(.17*w,.461*h)
+  if(current)render(current,true)
  }
- cue.reset=()=>{if(!own)draw(2,'all',0,1)}
- function show(index,mode='solo',smooth=true){
+ cue.reset=()=>{if(!own)render({f:400,z:0,open:1,i:2,mode:'all'})}
+
+ function show(i,mode='solo',smooth=true,f=marks[i]){
   own=true
-  clearTimeout(noTransition)
-  box.classList.toggle('by-hand',smooth)
-  draw(Math.max(0,Math.min(4,index)),mode,0,mode==='all'?1:0)
-  if(smooth)noTransition=setTimeout(()=>box.classList.remove('by-hand'),500)
+  cancelAnimationFrame(animation)
+  const from=current,to={i,mode,f,z:0,open:mode==='all'?1:0}
+  if(!smooth||reduce.matches||!from||mode==='onion'||(from.mode==='onion'&&mode==='solo'))return render(to)
+  const duration=from.open!==to.open?475:Math.min(465,195+Math.abs(f-from.f)*6)
+  const start=performance.now()
+  function move(now){
+   const t=part(now-start,0,duration)
+   if(t>=1||reduce.matches){render(to);return}
+   const frame=mix(from.f,f,t)
+   // A click in the contact sheet returns the chosen drawing to the lens.
+   render({...to,f:from.open===1?f:frame,z:from.z*(1-t),open:mix(from.open,to.open,t)})
+   animation=requestAnimationFrame(move)
+  }
+  move(start)
  }
- function pick(i){show(i,layout==='onion'?'onion':'solo',layout!=='solo')}
+ function pick(i){show(i,layout==='onion'?'onion':'solo')}
  frames.forEach(({control},i)=>{
   control.onclick=()=>pick(i)
   control.onkeydown=e=>{
@@ -1470,24 +1706,37 @@ function afternoonScenes({scene,detail,part,clamp,set,remember}){
  })
  onion.onclick=()=>show(layout==='all'?2:selected,layout==='onion'?'solo':'onion')
  overview.onclick=()=>show(selected,layout==='all'?'solo':'all')
- remember('pose',()=>own&&[selected,layout],state=>{
-  if(state&&frames[state[0]]&&['solo','onion','all'].includes(state[1]))show(...state,false)
+ remember('pose',()=>own&&[selected,layout,current.f],state=>{
+  if(!Array.isArray(state))return
+  const [i,mode,f]=state
+  if(frames[i]&&['solo','onion','all'].includes(mode))show(i,mode,false,Number.isFinite(f)&&f>=375&&f<=425?f:marks[i])
  })
- // Horizontal scrubbing is optional. A vertical touch always belongs to the page.
+ // Relative horizontal scrubbing starts at the pose under the finger.
+ // A vertical gesture continues to belong to the page.
  if('PointerEvent' in window){
   let hand
-  const scrub=e=>show(Math.floor(5*clamp((e.clientX-hand.left)/w)),layout==='onion'?'onion':'solo',false)
+  const scrub=e=>{
+   // The full take should fit in a drag from the centre to either edge.
+   const f=375+50*clamp((hand.from-375)/50+(e.clientX-hand.x)/(w*.48))
+   const i=indexOf(f)
+   if(layout==='onion'||reduce.matches)show(i,layout==='onion'?'onion':'solo',false)
+   else show(i,'solo',false,f)
+  }
   board.ondragstart=()=>false
   board.onpointerdown=e=>{
    if(!e.isPrimary||e.button!==0||hand)return
    board.setPointerCapture(e.pointerId)
-   hand={id:e.pointerId,x:e.clientX,y:e.clientY,left:board.getBoundingClientRect().left,
-    touch:e.pointerType==='touch',hit:cels.indexOf(e.target.closest('figure'))}
+   const hit=cels.indexOf(e.target.closest('figure'))
+   hand={id:e.pointerId,x:e.clientX,y:e.clientY,touch:e.pointerType==='touch',hit}
   }
   board.onpointermove=e=>{
    if(e.pointerId!==hand?.id)return
-   if(!hand.active&&!startsSlide(hand,e,5))return
-   hand.active=true
+   if(!hand.active){
+    if(!startsSlide(hand,e,5))return
+    // A preset transition may have advanced while the finger was resting.
+    hand.from=layout==='all'?marks[hand.hit]??400:current.f
+    hand.active=true
+   }
    scrub(e)
   }
   board.onpointerup=board.onlostpointercapture=board.onpointercancel=e=>{
@@ -1502,14 +1751,18 @@ function afternoonScenes({scene,detail,part,clamp,set,remember}){
    hand=null
   }
  }
+
  const layers=$('.af-explode'),spread=$('#af-spread')
  if(location.hash!=='#layers')spread.dataset.auto='true'
+ let depth
  const unfold=n=>{
-  if(spread.dataset.auto&&+spread.value!==n)spread.dispatchEvent(new CustomEvent('unfold',{detail:n}))
+  if(!spread.dataset.auto||n===depth)return
+  depth=n
+  spread.dispatchEvent(new CustomEvent('unfold',{detail:n}))
  }
- const room=scene(layers,.97,(p,entry)=>{
-  unfold(Math.round(100*part(p+.12*entry,0,.91)))
- })
+ // Hold the registered composite until the *entire* board and control are
+ // parked. Entry used to leak into this range, separating the plates early.
+ const room=scene(layers,1.12,p=>unfold(100*part(p,.08,.85)))
  room.atTop=true
  room.reset=()=>unfold(100)
  window.addEventListener('hashchange',()=>{
@@ -1518,7 +1771,8 @@ function afternoonScenes({scene,detail,part,clamp,set,remember}){
    delete spread.dataset.auto
   }
  })
- detail($('.af-sound'),p=>set($('.af-sound'),'listen',part(p,0,.95)))
+ const sound=$('.af-sound')
+ detail(sound,p=>set(sound,'listen',part(p,0,.95)))
 }
 
 // The document remains the only vertical scroller. Measure the stationary
@@ -1535,12 +1789,31 @@ function afternoonScenes({scene,detail,part,clamp,set,remember}){
   if(node.style.getPropertyValue(prop)!==value)node.style.setProperty(prop,value)
  }
  const scenes=[],details=[],film=$('#film')
+ const reading=!collection&&document.createElement('i')
+ if(reading){
+  reading.className='chapter-progress'
+  reading.setAttribute('aria-hidden','true')
+  header.append(reading)
+ }
+ // Decode the next plate before it crosses into view. Only the two screens
+ // around the reader may reserve extra compositing layers.
+ const nearby=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   target.toggleAttribute('data-near',isIntersecting)
+   if(!isIntersecting)continue
+   for(const img of target.querySelectorAll('img[loading=lazy]')){
+    img.loading='eager'
+    img.decode?.().catch(()=>{})
+   }
+  }
+ },{rootMargin:'720px 0px'}):null
  let enabled=false,h,depth,frame=0,resize=0,viewportChanged=false
  function scene(box,run,paint){
   const pin=box.firstElementChild
   pin.setAttribute('data-still','')
   box.dataset.scene=box.id||box.dataset.work||box.classList[0]
-  const s={box,pin,run,paint}
+  const s={box,pin,run,paint,steps:[]}
+  nearby?.observe(box)
   scenes.push(s)
   return s
  }
@@ -1552,6 +1825,7 @@ function afternoonScenes({scene,detail,part,clamp,set,remember}){
  document.body.appendChild(measure)
  function layout(){
   resize=0
+  if(frame)cancelAnimationFrame(frame)
   const top=header.offsetHeight
   h=measure.offsetHeight||root.clientHeight
   enabled=!motion.matches&&h>=500&&collection?.dataset.view!=='grid'
@@ -1573,6 +1847,7 @@ function afternoonScenes({scene,detail,part,clamp,set,remember}){
     set(box,'lock',s.lock,'px')
    }
    s.prev=null
+   s.steps.length=0
   }
   viewportChanged=true
   const y=scrollY
@@ -1587,9 +1862,42 @@ function afternoonScenes({scene,detail,part,clamp,set,remember}){
   }
   depth=root.scrollHeight-root.clientHeight
   header.toggleAttribute('data-reading',!collection&&!motion.matches&&depth>0)
-  draw()
+  draw(performance.now())
  }
- function draw(){
+ // A detented wheel can deliver 100+ px in one event. Spread just that
+ // change to the artwork over a short, finite window. Keep sticky geometry,
+ // the document and pointer controls on the browser's actual scroll position.
+ function progress(s,p,time){
+  const delta=p-s.target,steps=s.steps
+  s.target=p
+  if(s.prev===null||Math.abs(delta)>.34||document.hidden){
+   steps.length=0
+   return p
+  }
+  if(delta){
+   const pixels=Math.abs(delta)*s.travel
+   const duration=Math.min(98,32+pixels*.75)
+   if(steps.length&&steps.at(-1).delta*delta<0){
+    // Reverse immediately, without finishing the previous wheel movement.
+    steps.length=0
+    if((p-s.position)*delta<=0){
+     steps.push({delta:p-s.position,start:time,duration:42})
+     update()
+     return s.position
+    }
+   }
+   if(steps.length||pixels>2)steps.push({delta:steps.length?delta:p-s.position,start:time-10,duration})
+  }
+  let value=p
+  for(let i=steps.length-1;i>=0;i--){
+   const a=steps[i],t=(time-a.start)/a.duration
+   if(t>=1)steps.splice(i,1)
+   else value-=a.delta*(1-ease(t))
+  }
+  if(steps.length)update()
+  return clamp(value)
+ }
+ function draw(time){
   frame=0
   // Mobile browser chrome can change the last reachable scroll position
   // without resizing any of the artwork. Keep the last composition complete.
@@ -1599,14 +1907,15 @@ function afternoonScenes({scene,detail,part,clamp,set,remember}){
    for(const s of scenes)s.end=Math.min(depth,s.start+s.travel)
   }
   const y=scrollY
-  if(!collection&&!motion.matches)set(header,'read',clamp(y/Math.max(depth,1)))
+  if(reading&&!motion.matches)reading.style.transform='scaleX('+clamp(y/Math.max(depth,1))+')'
   if(film)set(film,'fade',enabled?part(y/h,.015,.78):0)
   for(const s of scenes){
    if(!s.active)continue
    const {start,end,lock,travel}=s
-   const p=clamp((y-start)/Math.max(1,end-start))
+   const target=clamp((y-start)/Math.max(1,end-start))
    const enter=clamp(1-(start-y)/(h-lock))
    const leave=clamp((y-start-travel)/(lock+s.height))
+   const p=s.position=progress(s,target,time)
    const pos=p+enter+leave
    if(s.prev===pos)continue
    const remeasure=s.prev===null
@@ -1706,10 +2015,10 @@ function afternoonScenes({scene,detail,part,clamp,set,remember}){
  const reel=$('.af-reel')
  if(reel){
   const strip=$('.af-strip'),meter=$('.af-position')
-  let max=0,prev=0,offset=0,expected=0,restore
-  function mark(){set(meter,'reel-x',100*strip.scrollLeft/Math.max(strip.scrollWidth,1),'%')}
+  let max=0,prev=0,offset=0,expected=0,restore,span=1,x=0
+  function mark(){set(meter,'reel-x',100*x/span,'%')}
   function read(){
-   const x=strip.scrollLeft
+   x=strip.scrollLeft
    if(Math.abs(expected-x)>1)offset=x-prev*max
    mark()
   }
@@ -1733,7 +2042,7 @@ function afternoonScenes({scene,detail,part,clamp,set,remember}){
    }else if(distance>0)offset*=1-clamp(Math.abs(q-prev)/distance)
    prev=q
    expected=Math.min(max,Math.max(0,q*max+offset))
-   if(Math.abs(strip.scrollLeft-expected)>.51)strip.scrollLeft=expected
+   if(Math.abs(x-expected)>.51)strip.scrollLeft=x=expected
    mark()
   })
   strip.addEventListener('restorereel',event=>{
@@ -1742,8 +2051,10 @@ function afternoonScenes({scene,detail,part,clamp,set,remember}){
    update()
   })
   roll.measure=()=>{
-   max=Math.max(0,strip.scrollWidth-strip.clientWidth)
-   set(meter,'length',strip.clientWidth/Math.max(1,strip.scrollWidth))
+   x=strip.scrollLeft
+   span=Math.max(1,strip.scrollWidth)
+   max=Math.max(0,span-strip.clientWidth)
+   set(meter,'length',strip.clientWidth/span)
   }
   afternoonScenes(tools)
  }
