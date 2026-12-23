@@ -301,7 +301,7 @@ main>.film{display:grid;flex:1;align-content:center;grid-template-columns:minmax
 }
 
 /* The film stays in its original two columns. Notes have their own page rhythm. */
-#film,#notes,#motion{scroll-margin-top:clamp(72px,10svh,105px)}
+#film,#notes,#motion,#afterword{scroll-margin-top:clamp(72px,10svh,105px)}
 #film{flex:none}
 @media(min-width:901px) and (min-aspect-ratio:1/1) and (min-height:660px){
  #film{min-height:calc(100svh - clamp(72px,10svh,105px) - clamp(44px,5.8svh,68px) - 7svh)}
@@ -370,9 +370,9 @@ main>.film{display:grid;flex:1;align-content:center;grid-template-columns:minmax
 .tea-views button[aria-pressed=true]{color:var(--ink)}
 .tea-views button[aria-pressed=true]:after{content:"";position:absolute;bottom:1px;left:0;right:0;height:2px;background:var(--accent)}
 .tea-stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#f7f5ef}
-.tea-stage :is(img,video){position:absolute;display:block;inset:0;width:100%;height:200%;object-fit:fill}
-.tea-stage.color :is(img,video){transform:translateY(-50%)}
-.tea-stage video{pointer-events:none;opacity:0}
+.tea-stage.color{--half:1}
+.tea-stage img{position:absolute;max-width:none;width:300%;height:600%;left:calc(-100% * var(--column,0));top:calc(-100% * (var(--row,2) + var(--half,0)))}
+.tea-stage video{position:absolute;display:block;left:0;top:calc(-100% * var(--half,0));width:100%;height:200%;object-fit:fill;pointer-events:none;opacity:0}
 .tea-stage.loaded video{opacity:1}
 .tea-stage.loaded img{visibility:hidden}
 .tea-screen{position:absolute;inset:0;width:100%;height:100%}
@@ -398,7 +398,12 @@ main>.film{display:grid;flex:1;align-content:center;grid-template-columns:minmax
 .tea-shots button[aria-pressed=true] img,.tea-shots button:hover img{opacity:1}
 .tea-shots button[aria-pressed=true] img{outline:1.5px solid var(--accent);outline-offset:3px}
 .tea-status:empty{display:none}
-.tea-end{border-top:1px solid var(--line);padding:clamp(48px,6vw,100px) 0 clamp(54px,8vw,150px);gap:32px;align-items:flex-end}
+.tea>.tea-afterword{display:grid;align-items:center;grid-template-columns:1.16fr 1fr;column-gap:clamp(38px,6vw,100px);border-top:1px solid var(--line);padding:clamp(48px,6vw,100px) 0 clamp(54px,8vw,150px);margin:0}
+.tea-afterword p span{white-space:nowrap}
+.tea-afterword>img{aspect-ratio:16/9;object-fit:cover}
+.tea-afterword h3{font-size:clamp(27px,2.4vw,46px)}
+.tea-afterword p{max-width:29em;text-wrap:pretty}
+.tea-end{grid-column:1/-1;margin-top:clamp(48px,5.3vw,92px);gap:32px;align-items:flex-end}
 .tea-end p{font:400 clamp(24px,2.65vw,52px)/1.6 var(--song);color:var(--ink);letter-spacing:-.025em}
 .tea-end a{flex:none}
 @media(max-width:1070px){
@@ -409,7 +414,7 @@ main>.film{display:grid;flex:1;align-content:center;grid-template-columns:minmax
  .tea p{line-height:1.83}
 }
 @media(max-width:860px){
- #film,#notes,#motion{scroll-margin-top:clamp(64px,9svh,88px)}
+ #film,#notes,#motion,#afterword{scroll-margin-top:clamp(64px,9svh,88px)}
  .tea :is(button,a,input){scroll-margin-block-start:94px}
  .tea-study,.tea-revision{grid-template-columns:minmax(0,1fr);gap:26px}
  .tea-copy{max-width:39em}
@@ -423,6 +428,9 @@ main>.film{display:grid;flex:1;align-content:center;grid-template-columns:minmax
  .tea-stops button{min-height:58px;align-items:start;justify-content:center;gap:4px;flex-direction:column-reverse;padding-block:8px;font-size:13px}
  .tea-stops span{font-size:16px;color:var(--ink);gap:9px}
  .tea-divider svg{width:34px;height:34px}
+ .tea>.tea-afterword{grid-template-columns:1fr;gap:32px}
+ .tea-afterword p{max-width:36em}
+ .tea-end{margin-top:8px}
 }
 @media(max-width:640px){
  .tea{--space:72px}
@@ -450,7 +458,8 @@ main>.film{display:grid;flex:1;align-content:center;grid-template-columns:minmax
  .tea-transport{gap:0;margin:0 -11px 9px}
  .tea-shots{gap:9px}
  .tea-shots span{font-size:12px;padding-top:7px}
- .tea-end{align-items:flex-start;flex-direction:column;gap:20px;padding-block:40px}
+ .tea>.tea-afterword{padding-block:40px;gap:30px}
+ .tea-end{align-items:flex-start;flex-direction:column;gap:20px;margin:0}
  .tea-end p{font-size:clamp(20px,5.25vw,28px);text-wrap:pretty}
 }
 @media(max-width:359px){
@@ -532,8 +541,8 @@ restoreTheme()
 <div class="tea-lead">
 <h3 id="tea-story-title">茶还没喝，<br>先睡着了。</h3>
 <div>
-<p>试剪的时候，雪景后面接了个倒茶的特写。我还特地等到壶嘴上最后一滴茶落下来，才切到下一镜。</p>
-<p>可我想早点看见那只熊。索性把倒茶这一镜剪掉，茶先泡好，放在窗边。省下来的几秒，够它打两个寒颤。</p>
+<p>试剪时，我把倒茶的特写接在雪景后面，一直等到最后一滴茶落进杯子才切镜。</p>
+<p>我想让人先感觉到冷，这杯茶才显得暖。后来就剪掉了倒茶这一镜，进屋先看轻松熊打两个寒颤。</p>
 </div>
 </div>
 <div class="tea-pair">
@@ -567,8 +576,8 @@ restoreTheme()
 
 <section class="tea-revision" aria-labelledby="tea-revision-title">
 <div class="tea-copy">
-<h3 id="tea-revision-title">另一只爪子呢？</h3>
-<p>看到第四版，我才发现轻松熊的头已经凑到茶杯前了，爪子还留在原地。脸一低，怎么看都只剩一只。</p>
+<h3 id="tea-revision-title">被挡住的前爪</h3>
+<p>第四版里，轻松熊的头已经凑到了茶杯前，两只前爪却留在原地。切到近景，其中一只几乎被挡住了。</p>
 <p>我把两只前爪的动作错开。靠杯子的那只先往前探，另一只撑在毯子上，等身体跟过来再挪。</p>
 </div>
 <figure class="tea-compare">
@@ -594,7 +603,7 @@ restoreTheme()
 </div>
 <p class="tea-fine">我用原来的画稿补做了这段二维动检，每秒 24 帧。蓝线那只爪子先落下，红线那只晚了半秒。</p>
 </div>
-<figure class="tea-player" data-film="cases/winter-tea/motion.mp4">
+<figure class="tea-player" data-film="cases/winter-tea/motion.mp4" data-compact="cases/winter-tea/motion-small.mp4">
 <div class="tea-level">
 <div class="tea-views" role="group" aria-label="切换同一帧的画面" hidden>
 <button type="button" data-pass="rough" aria-pressed="true">动检</button>
@@ -603,7 +612,10 @@ restoreTheme()
 <button type="button" class="tea-restart" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></svg>从头播放</button>
 </div>
 <div class="tea-stage">
-<img width="1280" height="1440" loading="lazy" decoding="async" src="cases/winter-tea/paired.webp" alt="俯拍最后一帧，轻松熊从右侧探过头，靠茶杯的前爪还悬着。">
+<picture>
+<source media="(max-width: 520px)" srcset="cases/winter-tea/poses-small.webp">
+<img width="2880" height="3240" loading="lazy" decoding="async" src="cases/winter-tea/poses.webp" alt="俯拍最后一帧，轻松熊从右侧探过头，靠茶杯的前爪还悬着。">
+</picture>
 <button class="tea-screen" type="button" aria-label="播放动检" hidden></button>
 </div>
 <div class="tea-transport" hidden>
@@ -625,10 +637,18 @@ restoreTheme()
 <figcaption class="tea-status" role="status"></figcaption>
 </figure>
 </section>
+<section id="afterword" class="tea-afterword" aria-labelledby="afterword-title">
+<img width="1920" height="1080" src="work-winter-tea.webp" alt="轻松熊把头枕在前爪上，在热茶旁睡着了。" loading="lazy" decoding="async">
+<div>
+<h3 id="afterword-title">后记</h3>
+<p>过去这一年，我做视频大多直接用生成模型。回头看自己做过的片子，哪怕是最喜欢的几支，也多少看得出一点「AI 感」。</p>
+<p>GPT 6.3 发布后，我开始学着用它做逐帧动画。<span>《冬日暖茶》是第一次尝试。</span></p>
+</div>
 <div class="tea-end">
-<p>原本只想做八到十秒。<br>可它挪得这么慢，还是让它慢慢挪吧。</p>
+<p>我希望你是读到这里，<br>才知道这支短片也用了 AI。</p>
 <a href="#film">回到正片 <span aria-hidden="true">↑</span></a>
 </div>
+</section>
 </article>
 <footer>© 2026 汤健</footer>
 </main>
@@ -876,8 +896,10 @@ bar.hidden=false
  const play=$('.tea-toggle'),restart=$('.tea-restart'),scrub=$('.tea-scrub')
  const count=$('.tea-counter'),prev=$('.tea-prev'),next=$('.tea-next'),message=$('.tea-status')
  const shots=all('[data-start]'),stops=all('[data-frame]'),passes=all('[data-pass]')
+ // Same chronological ordering as the 3 × 3 contact sheet in render.sh.
+ const poses=[...stops,...shots].map(b=>Number(b.dataset.frame??b.dataset.pose)).sort((a,b)=>a-b)
  const fps=24,last=Number(scrub.max)
- let position=-1,media,animation,pass='rough'
+ let position=-1,media,animation,pass='rough',onSheet=true
  // When a phone only shows the shortcuts, bring the resulting pose into view too.
  function frameInView(){
   const head=$('main>header').getBoundingClientRect().bottom+10
@@ -918,16 +940,18 @@ bar.hidden=false
   buttons()
  }
  function follow(){
+  if(onSheet)return
   if(!media.seeking)show(Math.min(last,Math.floor(media.currentTime*fps+.001)))
   if(!media.paused&&!media.ended)animation=requestAnimationFrame(follow)
  }
  function failed(){
   stage.classList.remove('busy')
+  if(onSheet)return
   message.textContent='这段动检没能加载。点播放再试一次。'
   buttons()
  }
  function reveal(){
-  if(media.seeking||media.readyState<2)return
+  if(onSheet||media.seeking||media.readyState<2)return
   stage.classList.add('loaded')
   stage.classList.remove('busy')
  }
@@ -941,35 +965,52 @@ bar.hidden=false
    media.setAttribute('aria-hidden','true')
    media.preload='auto'
    stage.insertBefore(media,screen)
-   media.onloadedmetadata=()=>{media.currentTime=(position+.25)/fps}
+   media.onloadedmetadata=()=>{if(!onSheet)media.currentTime=(position+.25)/fps}
    media.onloadeddata=media.onseeked=media.oncanplay=reveal
-   media.onwaiting=()=>stage.classList.add('busy')
+   media.onwaiting=()=>{if(!onSheet)stage.classList.add('busy')}
    media.onplaying=()=>{reveal();cancelAnimationFrame(animation);follow()}
    media.onplay=()=>{movie.pause();buttons()}
    media.onpause=()=>{cancelAnimationFrame(animation);buttons()}
-   media.onended=()=>{show(last);buttons()}
+   media.onended=()=>{if(!onSheet)show(last);buttons()}
    media.onerror=failed
    window.addEventListener('pagehide',()=>media.pause())
    movie.addEventListener('play',()=>media.pause())
   }
   stage.classList.add('busy')
-  media.src=panel.dataset.film
+  const link=navigator.connection
+  const compact=matchMedia('(max-width: 860px)').matches||link?.saveData||link?.downlink<5
+  media.src=compact?panel.dataset.compact:panel.dataset.film
   media.load()
+ }
+ function useMovie(){
+  onSheet=false
+  prepare()
+  // Seek inside a frame rather than exactly on a compressed sample boundary.
+  if(media.readyState>=1){
+   stage.classList.add('busy')
+   media.currentTime=(position+.25)/fps
+  }
  }
  function jump(n){
   message.textContent=''
   media?.pause()
   show(Math.max(0,Math.min(n,last)))
-  prepare()
-  // Seek inside a frame rather than exactly on a compressed sample boundary.
-  if(media.readyState>=1)media.currentTime=(position+.25)/fps
+  const index=poses.indexOf(position)
+  if(index<0)useMovie()
+  else{
+   onSheet=true
+   stage.style.setProperty('--column',index%3)
+   stage.style.setProperty('--row',2*Math.floor(index/3))
+   stage.classList.remove('loaded','busy')
+  }
   buttons()
  }
  async function toggle(){
   message.textContent=''
   if(media&&!media.paused){media.pause();return}
   if(position===last)jump(0)
-  prepare()
+  if(onSheet)useMovie()
+  else prepare()
   try{await media.play()}
   catch(error){if(error.name!=='AbortError')failed()}
  }
