@@ -243,12 +243,14 @@ main>.section :is(a,button,input,[id]){scroll-margin-block-start:116px}
 }
 
 .caseintro,.case-note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.5vw,55px)}
-.caseintro{align-items:center;margin-bottom:clamp(24px,2.5vw,60px)}
-.caseintro .page-title{font-size:clamp(56px,8vw,128px);margin:0 0 17px -.04em;line-height:.94}
+.caseintro{align-items:center;margin:clamp(6px,1.2svh,18px) 0 clamp(28px,2.8vw,56px)}
+.caseintro .page-title{font-size:clamp(64px,min(10.6vw,17svh),178px);margin:0 0 0 -.035em;line-height:.98;letter-spacing:-.062em}
+.brief{display:grid;gap:clamp(9px,1vw,18px);padding-top:min(1.35vw,2.25svh)}
 .credits{font-size:14px;color:var(--accent);letter-spacing:.04em}
-.brief p,.brief h2{text-wrap:balance}
-.brief,.case-note>div{max-width:33em}
-#jasper-os h2{font-size:clamp(22px,2vw,36px);font-weight:400;margin:0 0 14px;line-height:1.4;letter-spacing:-.035em}
+#jasper-os h2{font-weight:400;line-height:1.4;letter-spacing:-.035em}
+.brief h2{font-size:clamp(20px,2.34vw,42px);margin:0;text-wrap:balance}
+.case-note>div{max-width:33em}
+.case-note h2{font-size:clamp(22px,2vw,36px);margin:0 0 14px}
 .material-view{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#fff4,transparent 72%) #d3d6da;height:clamp(280px,min(34vw,49svh),670px)}
 .material-view:after{content:'';position:absolute;inset:88% 36% 2%;background:radial-gradient(ellipse closest-side,#14141938,transparent);filter:blur(4px)}
 .material-view img{position:absolute;height:84%;width:94%;left:3%;top:6%;object-fit:contain}
@@ -257,14 +259,23 @@ main>.section :is(a,button,input,[id]){scroll-margin-block-start:116px}
 #jasper-os .disclose{width:100%;padding-block:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(42px,5vw,90px)}
 #jasper-os .marks{margin-top:30px}
 @media(max-width:760px),(max-aspect-ratio:4/5){
- .caseintro,.case-note{grid-template-columns:1fr;gap:24px}
- .caseintro .page-title{font-size:clamp(59px,16vw,106px);margin-bottom:12px}
- #jasper-os h2{font-size:20px;margin-bottom:10px}
+ .caseintro,.case-note{grid-template-columns:1fr}
+ .caseintro{gap:clamp(12px,4vw,22px);margin:6px 0 clamp(22px,6.4vw,36px)}
+ .caseintro .page-title{font-size:clamp(56px,21.5vw,116px)}
+ .brief{padding-top:0}
+ .brief h2{font-size:clamp(17px,5.35vw,28px)}
+ .credits{font-size:13px}
+ .case-note h2{font-size:20px;margin-bottom:10px}
  .material-view{height:auto;aspect-ratio:1.33}
  .case-note{gap:0;margin:30px 0 36px}
 }
 @media(min-width:540px) and (max-height:550px) and (orientation:landscape){
  main>header{height:48px}
+ .caseintro{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 16px;gap:16px}
+ .caseintro .page-title{font-size:min(10vw,16svh)}
+ .brief{gap:4px;padding-top:0}
+ .credits{font-size:12px}
+ .brief h2{font-size:clamp(15px,2.55vw,21px)}
  .material-view{height:56svh;aspect-ratio:auto}
 }
 </style>
@@ -300,11 +311,10 @@ restoreTheme()
 </div>
 <article class="section" id="jasper-os">
 <div class="caseintro">
-<div><h1 class="page-title">Jasper <i>OS</i></h1>
-<div class="credits">2026　/　交互式个人网站</div></div>
+<h1 class="page-title">Jasper <i>OS</i></h1>
 <div class="brief">
+<div class="credits">2026　/　交互式个人网站</div>
 <h2>我的第一件作品，就是这个网站。</h2>
-<p>首页是我的署名。Tang 直立，Jian 向右倾斜。字母 i 上的那一点烟茶棕，也出现在扭结的轨道上。</p>
 </div>
 </div>
 <div class="material-view">
