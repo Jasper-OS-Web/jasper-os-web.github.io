@@ -10,6 +10,8 @@
 <meta property="og:title" content="关于汤健 · Jasper">
 <meta property="og:description" content="认识汤健，也叫 Jasper。左右拨动光源，看同一件雕塑的影子在两面墙之间从 T 变成 J。">
 <title>关于汤健 · Jasper</title>
+<link rel="alternate" hreflang="zh-CN" href="https://jasper-os-web.github.io/about.html">
+<link rel="alternate" hreflang="en" href="https://jasper-os-web.github.io/en/about.html">
 
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDEwMCkgc2NhbGUoMC45MDQ0NykgdHJhbnNsYXRlKC05Ny43IC0xMDEuNikiPjxnIHRyYW5zZm9ybT0icm90YXRlKDAgMTAwIDEwMCkiPjxwYXRoIGQ9Ik0xNCw0NVE3OSw2NSAxMDAsM0MxMjUsNDUgMTU2LDIxIDE4Niw0MEMxNDUsNDIgMTI2LDg0IDEwNCw5MUMxMjUsNTggNzUsNDMgNjgsNzZaIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDEyMCAxMDAgMTAwKSI+PHBhdGggZD0iTTE0LDQ1UTc5LDY1IDEwMCwzQzEyNSw0NSAxNTYsMjEgMTg2LDQwQzE0NSw0MiAxMjYsODQgMTA0LDkxQzEyNSw1OCA3NSw0MyA2OCw3NloiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjQwIDEwMCAxMDApIj48cGF0aCBkPSJNMTQsNDVRNzksNjUgMTAwLDNDMTI1LDQ1IDE1NiwyMSAxODYsNDBDMTQ1LDQyIDEyNiw4NCAxMDQsOTFDMTI1LDU4IDc1LDQzIDY4LDc2WiIvPjwvZz48L2c+PC9zdmc+">
 <style>*{box-sizing:border-box}
@@ -234,12 +236,44 @@ main>.section :is(a,button,input,[id]){scroll-margin-block-start:116px}
  .page-tools{min-height:44px}
  main>.section :is(a,button,input,[id]){scroll-margin-block-start:95px}
 }
-@media(prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference) and (scripting:enabled){
  @view-transition{navigation:auto}
+ ::view-transition{pointer-events:none}
  ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
 }
 @media(max-height:550px) and (orientation:landscape){
  main>.section{padding-top:4px}
+}
+
+/* The language link shares the header with the existing mode control. */
+nav,.brand{white-space:nowrap}
+nav .language{display:inline-grid;place-items:center;min-width:38px;min-height:44px;margin-inline:-6px;font-size:.91em;letter-spacing:.025em;font-weight:500;color:var(--accent)}
+nav .language:hover{text-decoration:underline;text-underline-offset:5px}
+html:lang(en) .brand .cn{letter-spacing:-.02em}
+html:lang(en) p{letter-spacing:0}
+@media(max-width:540px){
+ .brand .cn{display:none}
+ nav{gap:clamp(10px,3.45vw,17px)}
+ nav .language{margin-inline:-6px}
+}
+@media(max-width:369px){
+ .brand{gap:5px;font-size:16px}
+ #mark{width:27px}
+ nav{font-size:13px;gap:10px}
+ #night{margin-left:-12px}
+}
+@media(max-width:335px){
+ .brand>span:last-child{display:none}
+ nav{gap:13px}
+}
+@media(max-width:300px){
+ nav{gap:8px;font-size:12px}
+}
+@media(max-width:314px){
+ .cover{grid-template-columns:minmax(0,1fr)}
+ .rotation{gap:5px}
+ .rotation .touch-hint{font-size:12px}
+ .edge .title{font-size:24px}
 }
 
 main>#about{padding-bottom:clamp(32px,4.5vw,94px)}
@@ -313,9 +347,15 @@ main>#about{padding-bottom:clamp(32px,4.5vw,94px)}
 @media(min-width:540px) and (max-width:760px) and (orientation:portrait) and (max-height:760px){
  .portrait{max-width:min(100%,125svh - 286px)}
 }
+html:lang(en) .installation [data-lamp]{gap:0;font:italic 22px/1 'Times New Roman',serif;letter-spacing:-.04em}
+html:lang(en) .installation [data-lamp] i{font-size:inherit}
+@media(max-width:375px){
+ html:lang(en) .installation .light-hint{font-size:12px;gap:4px}
+ html:lang(en) .installation [data-lamp]{font-size:19px}
+}
 </style>
 </head>
-<body data-revision="cfff36f27c22" data-page="about">
+<body data-revision="b249d30b8465" data-page="about">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -337,6 +377,7 @@ restoreTheme()
 <a href="work.html"><span>Work</span> 作品</a>
 <a href="lab.html"><span>Lab</span> 实验</a>
 <a aria-current="page" href="about.html"><span>About</span> 关于</a>
+<a class="language" href="en/about.html" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">EN</a>
 <button id="night" aria-label="切换深浅色" title="切换深浅色" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.5a9.5 9.5 0 0 1 0 19Z"/></svg></button>
 </nav>
 </header>
@@ -373,7 +414,7 @@ restoreTheme()
 <footer>© 2026 汤健</footer>
 </main>
 <script>
-const assets={"fragment":"#version 300 es\nprecision highp float;\nuniform highp sampler2D plaster, silver, visibility;\nuniform vec2 resolution;\nuniform float seam, night;\nuniform mat3x2 leftPlane, rightPlane, fillPlane;\n// Coordinates in the room / metal atlas, the second lamp intensity and side.\nuniform vec3 lighting;\n// Lamp-space silhouette, main and return shadow strengths.\nuniform vec3 occlusion;\nout vec4 color;\n\nvec2 tile(float index, float columns, vec2 uv) {\n    return (vec2(mod(index, columns), floor(index / columns)) + uv) / columns;\n}\n\n// Only the incident light is interpolated in camera space. The solid and\n// camera stay fixed and the projected contour is positioned in lamp space.\nvec4 response(highp sampler2D atlas, vec2 uv) {\n    float i = min(22., floor(lighting.x));\n    vec4 a = texture(atlas, tile(i, 5., uv));\n    vec4 b = texture(atlas, tile(i + 1., 5., uv));\n    vec4 pair = texture(atlas, tile(24., 5., uv));\n    return mix(mix(a, b, lighting.x - i), pair, lighting.y);\n}\nfloat shade(float pose, vec2 lampUV) {\n    vec2 uv = clamp(lampUV, .012, .988);\n    float i = min(62., floor(pose));\n    float a = textureLod(visibility, tile(i, 8., uv), 0.).r;\n    float b = textureLod(visibility, tile(i + 1., 8., uv), 0.).r;\n    return 1. - mix(a, b, pose - i);\n}\nvoid main() {\n    vec2 uv = gl_FragCoord.xy / resolution;\n    uv.y = 1. - uv.y;\n    vec3 p = vec3(uv, 1.);\n    bool right = uv.x > seam;\n    vec2 point = right ? rightPlane * p : leftPlane * p;\n    float shadow = occlusion.y * shade(occlusion.x, point);\n    if (occlusion.z > .0001 && right == (lighting.z > .5))\n        shadow += occlusion.z * shade(63. * lighting.z, fillPlane * p);\n\n    vec3 room = response(plaster, clamp(uv, .002, .998)).rgb;\n    room *= 1. - min(.79, shadow);\n    room = mix(room, room * .59 + vec3(.018, .023, .038), night);\n    // The satin finish and bevel are captured separately with premultiplied alpha.\n    vec2 local = (uv * vec2(2240.,1580.) - vec2(804.,488.)) / vec2(672.,800.);\n    vec4 object = response(silver, clamp(local, .007, .993));\n    object.rgb *= mix(vec3(1.), .91 + .089 * object.rgb, night);\n    // A stationary, sub-code-value dither keeps broad plaster gradients quiet.\n    float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715))));\n    color = vec4(room * (1. - object.a) + object.rgb + (grain - .5) / 255., 1.);\n}\n","large":["projections/room.webp","projections/silver.webp","projections/occlusion.webp"],"small":["projections/room-small.webp","projections/silver-small.webp","projections/occlusion-small.webp"]};
+const english=false;const assets={"fragment":"#version 300 es\nprecision highp float;\nuniform highp sampler2D plaster, silver, visibility;\nuniform vec2 resolution;\nuniform float seam, night;\nuniform mat3x2 leftPlane, rightPlane, fillPlane;\n// Coordinates in the room / metal atlas, the second lamp intensity and side.\nuniform vec3 lighting;\n// Lamp-space silhouette, main and return shadow strengths.\nuniform vec3 occlusion;\nout vec4 color;\n\nvec2 tile(float index, float columns, vec2 uv) {\n    return (vec2(mod(index, columns), floor(index / columns)) + uv) / columns;\n}\n\n// Only the incident light is interpolated in camera space. The solid and\n// camera stay fixed and the projected contour is positioned in lamp space.\nvec4 response(highp sampler2D atlas, vec2 uv) {\n    float i = min(22., floor(lighting.x));\n    vec4 a = texture(atlas, tile(i, 5., uv));\n    vec4 b = texture(atlas, tile(i + 1., 5., uv));\n    vec4 pair = texture(atlas, tile(24., 5., uv));\n    return mix(mix(a, b, lighting.x - i), pair, lighting.y);\n}\nfloat shade(float pose, vec2 lampUV) {\n    vec2 uv = clamp(lampUV, .012, .988);\n    float i = min(62., floor(pose));\n    float a = textureLod(visibility, tile(i, 8., uv), 0.).r;\n    float b = textureLod(visibility, tile(i + 1., 8., uv), 0.).r;\n    return 1. - mix(a, b, pose - i);\n}\nvoid main() {\n    vec2 uv = gl_FragCoord.xy / resolution;\n    uv.y = 1. - uv.y;\n    vec3 p = vec3(uv, 1.);\n    bool right = uv.x > seam;\n    vec2 point = right ? rightPlane * p : leftPlane * p;\n    float shadow = occlusion.y * shade(occlusion.x, point);\n    if (occlusion.z > .0001 && right == (lighting.z > .5))\n        shadow += occlusion.z * shade(63. * lighting.z, fillPlane * p);\n\n    vec3 room = response(plaster, clamp(uv, .002, .998)).rgb;\n    room *= 1. - min(.79, shadow);\n    room = mix(room, room * .59 + vec3(.018, .023, .038), night);\n    // The satin finish and bevel are captured separately with premultiplied alpha.\n    vec2 local = (uv * vec2(2240.,1580.) - vec2(804.,488.)) / vec2(672.,800.);\n    vec4 object = response(silver, clamp(local, .007, .993));\n    object.rgb *= mix(vec3(1.), .91 + .089 * object.rgb, night);\n    // A stationary, sub-code-value dither keeps broad plaster gradients quiet.\n    float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715))));\n    color = vec4(room * (1. - object.a) + object.rgb + (grain - .5) / 255., 1.);\n}\n","large":["projections/room.webp","projections/silver.webp","projections/occlusion.webp"],"small":["projections/room-small.webp","projections/silver-small.webp","projections/occlusion-small.webp"]};
 // A saved URL and back/forward history can reopen a full page from an earlier
 // release. Revalidate just the page fingerprints, never poll or interrupt a film.
 function watchRelease(){
@@ -660,7 +701,11 @@ syncThemeButton()
 
 // Offline home links must open the document, not a folder listing.
 for(const link of all('a[href]')){
- if(location.protocol==='file:'&&link.getAttribute('href')==='./')link.href='index.html'
+ if(location.protocol==='file:'){
+  const raw=link.getAttribute('href')
+  if(['./','../','en/'].includes(raw))link.href+='index.html'
+  else if(/^[a-z0-9-]+\.html\?rev=[0-9a-f]{12}$/.test(raw))link.href=raw.split('?')[0]
+ }
  if(!document.body.dataset.accent)continue
  const url=new URL(link.href)
  if(url.origin!==location.origin||url.protocol!==location.protocol)continue
@@ -683,7 +728,7 @@ let angle=0,duo=1,other=1,turn=null,fade=null
 
 function labelLights(){
  balance.value=String(target)
- const solo=target===-100?'左墙 T':target===100?'右墙 J':'光源角度 '+Math.round((target+100)*.45)+' 度'
+ const solo=target===-100?'左墙 T':target===100?'右墙 J':(english?'Light angle ':'光源角度 ')+Math.round((target+100)*.45)+(english?' degrees':' 度')
  balance.setAttribute('aria-valuetext',paired?'两侧同亮':solo)
  resetLight.disabled=paired
  for(const b of lights){
@@ -883,6 +928,75 @@ if(typeof Image!=='undefined'){
 }
 labelLights()
 redraw()
+
+// The links are real, localized documents even with JavaScript disabled.
+// Pass reading position and the visitor's choices only to the adjacent page.
+;(()=>{
+ const link=$('.language'),key='tj.languageSwitch'
+ const blocks=()=>all('#work .piece, #film, #notes>section, #jasper-os>section, #lab, #about')
+ const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-scrub','.af-track input','#af-spread']
+ const buttons=['[data-view]','[data-letter]','[data-tone]','#os-guides','#views button','[data-pass]','[data-take]']
+ link.addEventListener('click',e=>{
+  if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  const url=new URL(link.href)
+  const finish=new URLSearchParams(location.search).get('finish')
+  if(finish)url.searchParams.set('finish',finish)
+  else url.searchParams.delete('finish')
+  url.hash=location.hash
+  link.href=url.href
+  try{localStorage.setItem('tj.language',english?'zh':'en')}catch{}
+  const anchor=innerHeight*.36
+  const state={to:url.pathname,time:Date.now(),buttons:{},sliders:{}}
+  if(scrollY>4){
+   const i=blocks().findIndex(el=>el.getBoundingClientRect().bottom>anchor)
+   if(i!==-1){
+    const r=blocks()[i].getBoundingClientRect()
+    state.read=[i,(anchor-r.top)/Math.max(1,r.height)]
+   }else state.end=true
+  }
+  for(const sel of sliders){
+   const input=$(sel)
+   if(!input||input.hidden||sel==='#balance'&&$('#reset-light').disabled)continue
+   if(sel==='.af-track input'&&!input.dataset.started)continue
+   state.sliders[sel]=input.value
+  }
+  for(const sel of buttons)state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+  state.seam=$('.os-compare')?.getAttribute('aria-valuenow')
+  const film=$('.screening video')
+  if(film){state.position=film.currentTime;state.muted=film.muted}
+  try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
+ })
+ let state
+ try{
+  state=JSON.parse(sessionStorage.getItem(key))
+  if(!state||state.to!==location.pathname||Date.now()-state.time>60000)return
+  sessionStorage.removeItem(key)
+ }catch{return}
+ for(const sel of buttons){
+  const b=all(sel)[state.buttons[sel]]
+  if(b&&!b.hidden&&b.getAttribute('aria-pressed')!=='true')b.click()
+ }
+ for(const sel of sliders){
+  const input=$(sel),v=state.sliders[sel]
+  if(!input||v==null||!Number.isFinite(+v)||v===input.value&&!['#balance','.af-track input'].includes(sel))continue
+  input.value=v
+  input.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ if(state.seam)$('.os-compare')?.dispatchEvent(new CustomEvent('restoreseam',{detail:state.seam}))
+ const film=$('.screening video')
+ if(film){
+  film.muted=!!state.muted
+  if(state.position>0){
+   film.preload='metadata'
+   film.currentTime=state.position
+  }
+ }
+ if(state.read||state.end)requestAnimationFrame(()=>{
+  const r=state.read&&blocks()[state.read[0]]?.getBoundingClientRect()
+  const top=r?scrollY+r.top+r.height*state.read[1]-innerHeight*.36:document.documentElement.scrollHeight
+  window.scrollTo({top,behavior:'instant'})
+ })
+})()
 
 </script>
 </body>

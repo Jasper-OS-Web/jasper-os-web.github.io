@@ -10,6 +10,8 @@
 <meta property="og:title" content="冬日暖茶 · 作品 · 汤健">
 <meta property="og:description" content="今天的事，等雪停了再说。">
 <title>冬日暖茶 · 作品 · 汤健</title>
+<link rel="alternate" hreflang="zh-CN" href="https://jasper-os-web.github.io/work-winter-tea.html">
+<link rel="alternate" hreflang="en" href="https://jasper-os-web.github.io/en/work-winter-tea.html">
 
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDEwMCkgc2NhbGUoMC45MDQ0NykgdHJhbnNsYXRlKC05Ny43IC0xMDEuNikiPjxnIHRyYW5zZm9ybT0icm90YXRlKDAgMTAwIDEwMCkiPjxwYXRoIGQ9Ik0xNCw0NVE3OSw2NSAxMDAsM0MxMjUsNDUgMTU2LDIxIDE4Niw0MEMxNDUsNDIgMTI2LDg0IDEwNCw5MUMxMjUsNTggNzUsNDMgNjgsNzZaIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDEyMCAxMDAgMTAwKSI+PHBhdGggZD0iTTE0LDQ1UTc5LDY1IDEwMCwzQzEyNSw0NSAxNTYsMjEgMTg2LDQwQzE0NSw0MiAxMjYsODQgMTA0LDkxQzEyNSw1OCA3NSw0MyA2OCw3NloiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjQwIDEwMCAxMDApIj48cGF0aCBkPSJNMTQsNDVRNzksNjUgMTAwLDNDMTI1LDQ1IDE1NiwyMSAxODYsNDBDMTQ1LDQyIDEyNiw4NCAxMDQsOTFDMTI1LDU4IDc1LDQzIDY4LDc2WiIvPjwvZz48L2c+PC9zdmc+">
 <style>*{box-sizing:border-box}
@@ -234,12 +236,44 @@ main>.section :is(a,button,input,[id]){scroll-margin-block-start:116px}
  .page-tools{min-height:44px}
  main>.section :is(a,button,input,[id]){scroll-margin-block-start:95px}
 }
-@media(prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference) and (scripting:enabled){
  @view-transition{navigation:auto}
+ ::view-transition{pointer-events:none}
  ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
 }
 @media(max-height:550px) and (orientation:landscape){
  main>.section{padding-top:4px}
+}
+
+/* The language link shares the header with the existing mode control. */
+nav,.brand{white-space:nowrap}
+nav .language{display:inline-grid;place-items:center;min-width:38px;min-height:44px;margin-inline:-6px;font-size:.91em;letter-spacing:.025em;font-weight:500;color:var(--accent)}
+nav .language:hover{text-decoration:underline;text-underline-offset:5px}
+html:lang(en) .brand .cn{letter-spacing:-.02em}
+html:lang(en) p{letter-spacing:0}
+@media(max-width:540px){
+ .brand .cn{display:none}
+ nav{gap:clamp(10px,3.45vw,17px)}
+ nav .language{margin-inline:-6px}
+}
+@media(max-width:369px){
+ .brand{gap:5px;font-size:16px}
+ #mark{width:27px}
+ nav{font-size:13px;gap:10px}
+ #night{margin-left:-12px}
+}
+@media(max-width:335px){
+ .brand>span:last-child{display:none}
+ nav{gap:13px}
+}
+@media(max-width:300px){
+ nav{gap:8px;font-size:12px}
+}
+@media(max-width:314px){
+ .cover{grid-template-columns:minmax(0,1fr)}
+ .rotation{gap:5px}
+ .rotation .touch-hint{font-size:12px}
+ .edge .title{font-size:24px}
 }
 
 main>.film{display:grid;flex:1;align-content:center;grid-template-columns:minmax(0,1fr) minmax(0,2.35fr);column-gap:5vw;row-gap:clamp(20px,2.2vw,42px);padding-bottom:clamp(32px,6svh,80px);overflow-wrap:anywhere}
@@ -298,6 +332,14 @@ main>.film{display:grid;flex:1;align-content:center;grid-template-columns:minmax
 }
 @media(max-height:296px){
  .transport .elapsed{display:none}
+}
+
+html:lang(en) .film .credits{letter-spacing:0}
+html:lang(en) .film-title .page-title{font-family:'Times New Roman',serif;letter-spacing:-.065em;line-height:1.02}
+html:lang(en) .film-note p{line-height:1.55}
+html:lang(en) .film[data-format=landscape] .page-title{font-size:clamp(37px,5vw,100px)}
+@media(max-width:640px),(max-aspect-ratio:1/1){
+ html:lang(en) .film[data-format=landscape] .page-title{font-size:clamp(42px,12.7vw,84px)}
 }
 
 /* The film stays in its original two columns. Notes have their own page rhythm. */
@@ -476,9 +518,18 @@ main>.film{display:grid;flex:1;align-content:center;grid-template-columns:minmax
 .tea:not(.ready) .tea-split img{flex:1;width:0}
 .tea:not(.ready) .tea-split .tea-old{position:static;clip-path:none;order:-1}
 .tea:not(.ready) .tea-divider,.tea:not(.ready) .tea-level{display:none}
+html:lang(en) .tea p{line-height:1.62}
+html:lang(en) .tea h3{font-family:'Times New Roman',serif;letter-spacing:-.045em;line-height:1.09}
+@media(max-width:420px){
+ html:lang(en) .tea-stops span{font-size:14px;gap:5px}
+}
+@media(max-width:335px){
+ html:lang(en) .tea-stops span{font-size:13px;gap:3px}
+ html:lang(en) .tea-stops span:after{width:6px;height:6px}
+}
 </style>
 </head>
-<body data-revision="e81bf6fc5568" data-page="work-winter-tea">
+<body data-revision="3cdd144419f3" data-page="work-winter-tea">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -500,6 +551,7 @@ restoreTheme()
 <a aria-current="location" href="work.html"><span>Work</span> 作品</a>
 <a href="lab.html"><span>Lab</span> 实验</a>
 <a href="about.html"><span>About</span> 关于</a>
+<a class="language" href="en/work-winter-tea.html" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">EN</a>
 <button id="night" aria-label="切换深浅色" title="切换深浅色" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.5a9.5 9.5 0 0 1 0 19Z"/></svg></button>
 </nav>
 </header>
@@ -507,7 +559,7 @@ restoreTheme()
 <a class="back-to-work" href="work.html">← 全部作品</a>
 <a class="home-link" href="./"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h10a4 4 0 0 1 0 8h-2M7 4 3 8l4 4"/></svg>回到首页</a>
 </div>
-<article id="film" class="section film">
+<article id="film" class="section film" data-format="landscape">
 <div class="film-title">
 <h1 class="page-title">冬日暖茶</h1>
 <div class="credits">2026　/　轻松熊同人动画</div>
@@ -653,7 +705,7 @@ restoreTheme()
 <footer>© 2026 汤健</footer>
 </main>
 <script>
-
+const english=false;
 // A saved URL and back/forward history can reopen a full page from an earlier
 // release. Revalidate just the page fingerprints, never poll or interrupt a film.
 function watchRelease(){
@@ -780,7 +832,11 @@ syncThemeButton()
 
 // Offline home links must open the document, not a folder listing.
 for(const link of all('a[href]')){
- if(location.protocol==='file:'&&link.getAttribute('href')==='./')link.href='index.html'
+ if(location.protocol==='file:'){
+  const raw=link.getAttribute('href')
+  if(['./','../','en/'].includes(raw))link.href+='index.html'
+  else if(/^[a-z0-9-]+\.html\?rev=[0-9a-f]{12}$/.test(raw))link.href=raw.split('?')[0]
+ }
  if(!document.body.dataset.accent)continue
  const url=new URL(link.href)
  if(url.origin!==location.origin||url.protocol!==location.protocol)continue
@@ -819,7 +875,7 @@ function showProgress(){
  const time=stamp(second)
  if(elapsed.textContent!==time){
   elapsed.textContent=time
-  seek.setAttribute('aria-valuetext',second+' 秒，共 '+Math.round(seek.max)+' 秒')
+  seek.setAttribute('aria-valuetext',english?second+' of '+Math.round(seek.max)+' seconds':second+' 秒，共 '+Math.round(seek.max)+' 秒')
  }
 }
 // Keep the playhead smooth on short films. Only animate while playing.
@@ -896,7 +952,7 @@ bar.hidden=false
  const split=$('.tea-split'),wipe=$('.tea-wipe')
  function compare(){
   split.style.setProperty('--split',wipe.value+'%')
-  wipe.setAttribute('aria-valuetext','第四版 '+wipe.value+'%，定稿 '+(100-wipe.value)+'%')
+  wipe.setAttribute('aria-valuetext',english?wipe.value+'% fourth pass, '+(100-wipe.value)+'% final':'第四版 '+wipe.value+'%，定稿 '+(100-wipe.value)+'%')
  }
  wipe.oninput=compare
  wipe.hidden=$('.tea-prompt').hidden=false
@@ -965,7 +1021,7 @@ bar.hidden=false
   position=frame
   scrub.value=frame
   scrub.style.setProperty('--pos',frame*100/last+'%')
-  scrub.setAttribute('aria-valuetext','第 '+(frame+1)+' 帧，共 '+(last+1)+' 帧')
+  scrub.setAttribute('aria-valuetext',english?'Frame '+(frame+1)+' of '+(last+1):'第 '+(frame+1)+' 帧，共 '+(last+1)+' 帧')
   count.textContent=(frame+1)+' / '+(last+1)
   prev.disabled=!frame
   next.disabled=frame===last
@@ -1064,6 +1120,75 @@ bar.hidden=false
  buttons()
  for(const el of [screen,restart,$('.tea-views'),$('.tea-transport'),$('.tea-shots'),$('.tea-stops')])el.hidden=false
  $('#notes').classList.add('ready')
+})()
+
+// The links are real, localized documents even with JavaScript disabled.
+// Pass reading position and the visitor's choices only to the adjacent page.
+;(()=>{
+ const link=$('.language'),key='tj.languageSwitch'
+ const blocks=()=>all('#work .piece, #film, #notes>section, #jasper-os>section, #lab, #about')
+ const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-scrub','.af-track input','#af-spread']
+ const buttons=['[data-view]','[data-letter]','[data-tone]','#os-guides','#views button','[data-pass]','[data-take]']
+ link.addEventListener('click',e=>{
+  if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  const url=new URL(link.href)
+  const finish=new URLSearchParams(location.search).get('finish')
+  if(finish)url.searchParams.set('finish',finish)
+  else url.searchParams.delete('finish')
+  url.hash=location.hash
+  link.href=url.href
+  try{localStorage.setItem('tj.language',english?'zh':'en')}catch{}
+  const anchor=innerHeight*.36
+  const state={to:url.pathname,time:Date.now(),buttons:{},sliders:{}}
+  if(scrollY>4){
+   const i=blocks().findIndex(el=>el.getBoundingClientRect().bottom>anchor)
+   if(i!==-1){
+    const r=blocks()[i].getBoundingClientRect()
+    state.read=[i,(anchor-r.top)/Math.max(1,r.height)]
+   }else state.end=true
+  }
+  for(const sel of sliders){
+   const input=$(sel)
+   if(!input||input.hidden||sel==='#balance'&&$('#reset-light').disabled)continue
+   if(sel==='.af-track input'&&!input.dataset.started)continue
+   state.sliders[sel]=input.value
+  }
+  for(const sel of buttons)state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+  state.seam=$('.os-compare')?.getAttribute('aria-valuenow')
+  const film=$('.screening video')
+  if(film){state.position=film.currentTime;state.muted=film.muted}
+  try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
+ })
+ let state
+ try{
+  state=JSON.parse(sessionStorage.getItem(key))
+  if(!state||state.to!==location.pathname||Date.now()-state.time>60000)return
+  sessionStorage.removeItem(key)
+ }catch{return}
+ for(const sel of buttons){
+  const b=all(sel)[state.buttons[sel]]
+  if(b&&!b.hidden&&b.getAttribute('aria-pressed')!=='true')b.click()
+ }
+ for(const sel of sliders){
+  const input=$(sel),v=state.sliders[sel]
+  if(!input||v==null||!Number.isFinite(+v)||v===input.value&&!['#balance','.af-track input'].includes(sel))continue
+  input.value=v
+  input.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ if(state.seam)$('.os-compare')?.dispatchEvent(new CustomEvent('restoreseam',{detail:state.seam}))
+ const film=$('.screening video')
+ if(film){
+  film.muted=!!state.muted
+  if(state.position>0){
+   film.preload='metadata'
+   film.currentTime=state.position
+  }
+ }
+ if(state.read||state.end)requestAnimationFrame(()=>{
+  const r=state.read&&blocks()[state.read[0]]?.getBoundingClientRect()
+  const top=r?scrollY+r.top+r.height*state.read[1]-innerHeight*.36:document.documentElement.scrollHeight
+  window.scrollTo({top,behavior:'instant'})
+ })
 })()
 
 </script>

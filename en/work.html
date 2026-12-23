@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Explore Tang Jian’s portfolio, including 3:17 PM, Winter Tea, Jasper OS.">
+<meta name="theme-color" content="#eff1f4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Work — Tang Jian">
+<meta property="og:description" content="Explore Tang Jian’s portfolio, including 3:17 PM, Winter Tea, Jasper OS.">
+<title>Work — Tang Jian</title>
+<link rel="alternate" hreflang="zh-CN" href="https://jasper-os-web.github.io/work.html">
+<link rel="alternate" hreflang="en" href="https://jasper-os-web.github.io/en/work.html">
+
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDEwMCkgc2NhbGUoMC45MDQ0NykgdHJhbnNsYXRlKC05Ny43IC0xMDEuNikiPjxnIHRyYW5zZm9ybT0icm90YXRlKDAgMTAwIDEwMCkiPjxwYXRoIGQ9Ik0xNCw0NVE3OSw2NSAxMDAsM0MxMjUsNDUgMTU2LDIxIDE4Niw0MEMxNDUsNDIgMTI2LDg0IDEwNCw5MUMxMjUsNTggNzUsNDMgNjgsNzZaIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDEyMCAxMDAgMTAwKSI+PHBhdGggZD0iTTE0LDQ1UTc5LDY1IDEwMCwzQzEyNSw0NSAxNTYsMjEgMTg2LDQwQzE0NSw0MiAxMjYsODQgMTA0LDkxQzEyNSw1OCA3NSw0MyA2OCw3NloiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjQwIDEwMCAxMDApIj48cGF0aCBkPSJNMTQsNDVRNzksNjUgMTAwLDNDMTI1LDQ1IDE1NiwyMSAxODYsNDBDMTQ1LDQyIDEyNiw4NCAxMDQsOTFDMTI1LDU4IDc1LDQzIDY4LDc2WiIvPjwvZz48L2c+PC9zdmc+">
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{scroll-behavior:smooth}
+/* Single-finger drags belong to the control where they start. Keep pinch zoom. */
+.sculpture,#relief,.timeline,.light-stage,#light,.transport input{touch-action:none;touch-action:pinch-zoom}
+@media(pointer:coarse){
+ :root,body{overscroll-behavior-y:none}
+ body[data-fits],body[data-fits] .cover{touch-action:pan-x pinch-zoom}
+}
+body{--bg:#eff1f4;--ink:#16171a;--muted:#484d55;--line:#161b233a;--accent:#795749;--tile:#dce0e6;--pad:clamp(24px,4.45vw,96px);margin:0;font:16px/1.5 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+body[data-theme=dark]{--bg:#14161a;--ink:#fff;--muted:#c8c9cd;--line:#ffffff45;--accent:#d8b9a7;--tile:#222429;color-scheme:dark}
+body[data-accent=slate]{--accent:#495f71}
+body[data-accent=olive]{--accent:#565e41}
+body[data-accent=vermillion]{--accent:#b32b19}
+body[data-theme=dark][data-accent=slate]{--accent:#9bb7ce}
+body[data-theme=dark][data-accent=olive]{--accent:#b4bc99}
+body[data-theme=dark][data-accent=vermillion]{--accent:#ff7863}
+::selection{background:var(--accent);color:var(--bg)}
+button,a{font:inherit;color:inherit;padding:0;background:none;text-decoration:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,.sculpture:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+a,button{transition:color .22s}a:hover,button:hover{color:var(--accent)}
+img,svg,canvas{display:block;width:100%}
+svg{fill:currentColor}
+.cover h1,.page-title,h3,p,figure{margin:0;font-weight:400}
+.cover{position:relative;overflow:hidden;display:grid;height:100vh;height:100svh;min-height:360px;grid-template-rows:auto minmax(0,1fr) auto;padding:0 var(--pad) max(4.7vh,26px)}
+/* The two arcs meet behind the sculpture. The work thumbnails share its lighting. */
+.cover,.pairshot>svg{
+ --sweep:ellipse 116% 118% at -12% -26%;
+ --reflected:ellipse 116% 101% at 112% 133%;
+ --ground:71% 84%;
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .cover{--sweep:ellipse 170% 127% at -35% -45%;--reflected:ellipse 175% 99% at 122% 138%;--ground:51% 83%}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .cover{--sweep:ellipse 116% 118% at -12% -26%;--reflected:ellipse 116% 101% at 112% 133%;--ground:71% 84%}
+}
+.pairshot>svg:last-child{--sweep:ellipse 170% 127% at -35% -45%;--reflected:ellipse 175% 99% at 122% 138%;--ground:51% 83%}
+.cover:before{position:absolute;inset:0;content:'';pointer-events:none;z-index:-1}
+.cover:before,.pairshot>svg:first-child{
+ background:
+  radial-gradient(ellipse 44% 11% at var(--ground),#5d687632,transparent 94%),
+  radial-gradient(var(--reflected),#cbd1d9 37%,#dee3ea 53%,#f6f8fb 73%,#fff 77%,#fafbfd 79%,#d5dbe453 84%,transparent 95%),
+  radial-gradient(var(--sweep),#ced4dc 33%,#f7f8fa 63%,#f6f7f9 70%,#e8ebf0 83%,#d0d6de 91%,#bec6d1 94%,#e9edf2 97%,#fff 107%);
+}
+[data-theme=dark] .cover:before,.pairshot>svg:last-child{
+ background:
+  radial-gradient(ellipse 44% 11% at var(--ground),#0304069c,transparent 94%),
+  radial-gradient(var(--reflected),#0f1115 44%,#1b1e23 59%,#343942 75%,#444a54 78%,#292f3875 82%,transparent 96%),
+  radial-gradient(var(--sweep),#30343a 28%,#121418 67%,#14171c 76%,#1e222a 85%,#383e47 92.5%,#424956 94%,#262b33 97%,#16181b 108%);
+}
+header,nav,.brand,.sectionhead,footer,.edge,.rotation,.title,.control,.slider,.disclose{display:flex;align-items:center;justify-content:space-between}
+header{height:clamp(76px,11.8svh,134px);z-index:2;position:relative}
+.brand{font-size:22px;font-weight:500;letter-spacing:-.05em;gap:14px}
+.brand .cn{font-size:15px;letter-spacing:.09em;margin-left:11px;vertical-align:2px}
+#mark{width:42px;color:#000}
+[data-theme=dark] #mark{color:#fff}
+nav{gap:clamp(23px,3.1vw,66px);font-size:15px}
+nav a,.sectionhead a{padding-block:12px}nav a span,.sectionhead span span{margin-right:4px}
+#night{width:44px;height:44px;display:grid;place-items:center;margin-inline:-11px}
+#night svg{width:23px;transition:transform .45s ease}
+[data-theme=dark] #night svg{transform:rotate(180deg)}
+.stage{position:relative;container-type:size;isolation:isolate}
+.cover h1{position:absolute;left:2.3%;width:min(44.4cqw,77cqh);top:49%;transform:translateY(-50%);pointer-events:none}
+.sculpture{position:absolute;left:72.7%;top:49%;width:min(49cqw,99cqh);aspect-ratio:1;transform:translate(-50%,-50%);cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sculpture:active{cursor:grabbing}
+.sculpture>*{position:absolute;inset:0;pointer-events:none;height:100%;width:100%}
+.sculpture img{width:87%;height:87%;inset:6.5%}
+.sculpture.ready img{display:none}
+.sculpture:before{content:'';position:absolute;left:15%;bottom:-.3%;width:70%;height:8%;filter:blur(9px);background:radial-gradient(ellipse closest-side,#11172142,transparent)}
+.thread{overflow:visible;color:var(--accent);fill:none}
+.thread path{stroke:currentColor;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.thread circle{fill:currentColor}
+.edge{align-items:flex-end;position:relative;z-index:2}
+.feature{display:block;min-width:clamp(204px,17vw,302px)}
+.caption{font-size:14px;display:flex;align-items:center;gap:10px;color:var(--muted)}
+.title{margin-top:4px;font:normal clamp(30px,2.65vw,46px)/1.1 'Times New Roman',serif;letter-spacing:-.055em;justify-content:flex-start;gap:.16em}
+.cross{position:relative;display:inline-block;width:18px;height:18px;margin-left:24px;transition:transform .36s}
+.cross:before,.cross:after{content:'';background:currentColor;position:absolute;width:100%;height:1.5px;top:calc(50% - .75px);left:0}
+.cross:after{transform:rotate(90deg)}
+.feature:hover .cross,.disclose[aria-expanded=true] .cross{transform:rotate(135deg)}
+.rotation{gap:18px;font-size:14px}
+.instruction,.touch-hint{color:var(--muted)}
+.touch-hint{display:none}
+#degree{font-variant-numeric:tabular-nums;border-left:1px solid var(--line);padding-left:18px;font-family:ui-monospace,'SF Mono',monospace;min-width:56px}
+#play{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+#play svg{width:18px}
+#play[data-playing=true] .play,#play[data-playing=false] .pause{display:none}
+.section,footer{margin:0 var(--pad);border-top:1px solid var(--line)}
+.section{padding:0 0 clamp(72px,9vw,155px)}
+.sectionhead{min-height:89px;margin-bottom:clamp(20px,3.4vw,65px);font-size:15px}
+.sectionhead>a,footer{font-size:14px;color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:0 2.4%;max-width:1640px;margin:auto}
+.story{max-width:580px}
+.page-title{font:normal clamp(64px,7.6vw,136px)/.98 'Times New Roman',serif;letter-spacing:-.073em;margin-bottom:18px}
+h3{font-size:20px;margin-bottom:28px}
+p{font-size:16px;color:var(--muted);line-height:1.95}
+p+p{margin-top:1em}
+.case{position:relative;aspect-ratio:1.17;overflow:hidden;display:grid;place-items:center;background:var(--tile)}
+.case img{position:absolute;width:72%;height:81%;object-fit:contain}
+.labart{aspect-ratio:1}
+.labart img{width:100%;height:100%}
+.switch{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.switch button{font-size:15px;min-height:44px;color:var(--muted);border-bottom:1px solid transparent}
+.switch button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+.switch button:hover{color:var(--accent)}
+.disclose{border-bottom:1px solid var(--ink);padding:14px 0;margin-top:26px}
+.marks{display:grid;grid-template-columns:1fr 1fr;margin:5vw 0 18px}
+.marks figure{background:#fff;color:#000;text-align:center;padding:4vw 0 24px;font-size:14px}
+.marks figure:last-child{background:#0a0a0a;color:white}
+.marks svg{width:40%;max-width:270px;margin:0 auto 2.3vw}
+.control{justify-content:flex-start;gap:32px;border-bottom:1px solid var(--line);padding:6px 0}
+.control>span{font-size:14px;flex:none;color:var(--muted)}
+#labcontrols{margin:28px 0 15px}
+.letters svg{width:60%;max-height:85%;fill:var(--ink)}
+.slider{margin-top:12px;gap:20px}
+.slider button{font:italic 32px 'Times New Roman',serif;width:44px;height:48px}
+#turn{width:100%;cursor:ew-resize;accent-color:var(--accent);min-height:36px}
+footer{min-height:clamp(64px,8svh,86px);font-size:13px;padding-bottom:env(safe-area-inset-bottom)}
+.page-tools{display:flex;align-items:center;justify-content:flex-end;gap:clamp(18px,2vw,34px);min-height:clamp(44px,5.8svh,68px);margin:0 var(--pad);font-size:14px}
+.page-tools a{display:inline-flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap}
+.page-tools .back-to-work{margin-right:auto}
+.home-link svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:420px){
+ .page-tools{font-size:13px;gap:15px}
+ .page-tools a{gap:5px}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ body{--pad:5.35vw}
+ .cover{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+ header{height:clamp(64px,9svh,98px)}
+ .brand{font-size:18px;gap:8px}
+ #mark{width:33px}
+ .brand .cn{font-size:14px;margin-left:8px}
+ nav{gap:clamp(14px,4.2vw,35px);font-size:14px}
+ nav a span{display:none}
+ #night{margin-right:-12px}
+ #night svg{width:21px}
+ .cover h1{width:min(81cqw,46cqh);left:0;top:18.5%}
+ .sculpture{width:min(95cqw,66cqh);top:66.5%;left:52%}
+ .thread path{stroke-width:.9}
+ .feature{min-width:0}.caption{font-size:13px;gap:6px}
+ .title{font-size:29px;margin-top:1px}
+ .cross{margin-left:15px;width:15px;height:15px}
+ .rotation{gap:10px}
+ #degree{font-size:13px}
+ #play{width:44px;height:44px}
+ .sectionhead{min-height:68px;margin-bottom:26px}
+ .pair{display:flex;flex-direction:column;gap:30px;padding:0;align-items:stretch}
+ .reverse{flex-direction:column-reverse}
+ .page-title{font-size:clamp(54px,14vw,92px);margin-bottom:12px}
+ h3{margin-bottom:18px;font-size:18px}
+ .section{padding-bottom:54px}
+ .disclose{margin-top:15px}
+ .control{gap:20px}
+ .switch{column-gap:15px}
+ .marks figure{padding:32px 0 18px;font-size:13px}
+ .marks svg{width:59%;margin-bottom:20px}
+ #labcontrols{margin:12px 0}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5),(pointer:coarse){
+ .instruction,.rotation:not([data-explored]) #degree{display:none}
+ .rotation:not([data-explored]) .touch-hint{display:inline;white-space:nowrap}
+ #degree{border:0;padding:0;min-width:0}
+}
+@media(max-width:370px){.brand .cn{display:none}nav{gap:13px}.caption{font-size:12px}}
+@media(max-height:550px) and (orientation:landscape){
+ .cover{min-height:250px;padding-bottom:max(clamp(10px,4svh,16px),env(safe-area-inset-bottom))}
+ header{height:clamp(48px,15svh,56px)}
+ .cover h1{width:min(42cqw,84cqh);top:50%;left:1%}
+ .sculpture{width:min(47cqw,100cqh);left:73%;top:50%}
+ .title{font-size:24px}
+ .brand{font-size:16px}#mark{width:30px}
+ .caption{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+/* One document per destination. Only longer articles need vertical scrolling. */
+#mark svg:last-child,[data-theme=dark] #mark svg:first-child{display:none}
+[data-theme=dark] #mark svg:last-child{display:block}
+nav [aria-current]{color:var(--accent);position:relative}
+nav [aria-current]:after{content:"";position:absolute;bottom:5px;left:0;right:0;height:1px;background:currentColor}
+/* Keep the sticky header and its backdrop on the same viewport coordinates. */
+body:not([data-page=home]){
+ --sweep:ellipse 105% 100% at -3% -53%;
+ --reflected:ellipse 135% 148% at 133% 133%;
+ --surface:
+  radial-gradient(var(--reflected),#e4e8ee 28%,#f2f4f7 66%,#ffffff8f 78%,transparent 92%),
+  radial-gradient(var(--sweep),#dce1e8 21%,#f9fafb 63%,#eff2f5 79%,#d6dce4 90%,#e8ecf0 94%,#f5f7f9 108%);
+}
+body:not([data-page=home])[data-theme=dark]{
+ --surface:
+  radial-gradient(var(--reflected),#101216 30%,#17191e 62%,#35394252 79%,transparent 87%),
+  radial-gradient(var(--sweep),#262a32 18%,#111317 65%,#181b20 80%,#292e38 90%,#1f2228 94%,#14161a 108%);
+}
+body[data-page=about]{--sweep:ellipse 122% 106% at -13% -52%}
+body[data-page=lab]{--sweep:ellipse 108% 112% at -3% -39%}
+body[data-page^=work-],body[data-page=jasper-os]{--sweep:ellipse 128% 128% at -15% -74%}
+@media(orientation:portrait){
+ body:not([data-page=home]){--sweep:ellipse 164% 109% at -28% -62%;--reflected:ellipse 205% 110% at 133% 127%}
+}
+body:not([data-page=home]) main:before{content:'';position:fixed;pointer-events:none;inset:0;z-index:-1}
+/* Keep the fixed gradient the same size while mobile browser bars slide away. */
+@media(pointer:coarse){
+ body:not([data-page=home]) main:before{bottom:auto;height:100vh;height:100lvh}
+}
+body:not([data-page=home]) main:before,main>header{
+ background-color:var(--bg);background-image:var(--surface);
+ background-size:100% 100vh;background-size:100% 100lvh;
+}
+main>header{position:sticky;top:0;z-index:5;margin:0;padding:0 var(--pad);height:clamp(72px,10svh,105px)}
+main>header:after{content:"";position:absolute;inset:auto var(--pad) 0;height:1px;background:var(--line)}
+main>.section{border-top:0;padding-top:clamp(9px,1.6svh,28px);padding-bottom:clamp(50px,8svh,96px)}
+body:not([data-page=home]) main{min-height:100svh;display:flex;flex-direction:column}
+body:not([data-page=home]) footer{margin-top:auto}
+main>.section :is(a,button,input,[id]){scroll-margin-block-start:116px}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ main>header{height:clamp(64px,9svh,88px)}
+ main>.section{padding-top:8px}
+ .page-tools{min-height:44px}
+ main>.section :is(a,button,input,[id]){scroll-margin-block-start:95px}
+}
+@media(prefers-reduced-motion:no-preference) and (scripting:enabled){
+ @view-transition{navigation:auto}
+ ::view-transition{pointer-events:none}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+}
+@media(max-height:550px) and (orientation:landscape){
+ main>.section{padding-top:4px}
+}
+
+/* The language link shares the header with the existing mode control. */
+nav,.brand{white-space:nowrap}
+nav .language{display:inline-grid;place-items:center;min-width:38px;min-height:44px;margin-inline:-6px;font-size:.91em;letter-spacing:.025em;font-weight:500;color:var(--accent)}
+nav .language:hover{text-decoration:underline;text-underline-offset:5px}
+html:lang(en) .brand .cn{letter-spacing:-.02em}
+html:lang(en) p{letter-spacing:0}
+@media(max-width:540px){
+ .brand .cn{display:none}
+ nav{gap:clamp(10px,3.45vw,17px)}
+ nav .language{margin-inline:-6px}
+}
+@media(max-width:369px){
+ .brand{gap:5px;font-size:16px}
+ #mark{width:27px}
+ nav{font-size:13px;gap:10px}
+ #night{margin-left:-12px}
+}
+@media(max-width:335px){
+ .brand>span:last-child{display:none}
+ nav{gap:13px}
+}
+@media(max-width:300px){
+ nav{gap:8px;font-size:12px}
+}
+@media(max-width:314px){
+ .cover{grid-template-columns:minmax(0,1fr)}
+ .rotation{gap:5px}
+ .rotation .touch-hint{font-size:12px}
+ .edge .title{font-size:24px}
+}
+
+main>.section.collection{padding-bottom:clamp(48px,10svh,115px)}
+.collection>h1{display:flex;gap:18px;align-items:baseline;font-size:clamp(64px,min(7.6vw,11svh),144px);letter-spacing:-.067em;margin:0 0 clamp(21px,3.6svh,54px) -.035em}
+.collection h1 small{font:400 16px/1.4 'PingFang SC',Arial,sans-serif;letter-spacing:.06em;color:var(--muted)}
+.gallery{display:grid;gap:clamp(54px,6vw,96px);list-style:none;padding:0;margin:0}
+.piece{position:relative}
+.shot{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;isolation:isolate;height:min(58svh,40vw,100svh - 294px,840px);overflow:hidden;position:relative;background:radial-gradient(ellipse at 25% 0%,#f8fbfe9e,transparent 67%),linear-gradient(119deg,#bcc2cc,#dce1e8 45%,#a2aab6)}
+.shot:not(.film-cover):before{content:'';position:absolute;inset:-50%;background:linear-gradient(120deg,#666f801c 23%,transparent 31%,#fff6 43%,transparent 50%,#52596620 65%,transparent 77%);filter:blur(18px);z-index:-1}
+/* Fold the soft reflection into the gradient, without a 4x offscreen blur. */
+@media(pointer:coarse){
+ .shot:not(.film-cover):before{
+  inset:0;filter:none;
+  background:linear-gradient(120deg,
+   #666f8014,#6d75860b 6%,#d2d5da0a 12%,#ffffff1a 18%,
+   #ffffff44 28%,#ffffff51 32%,#ffffff54 36%,#ffffff45 40%,
+   #ffffff2c 44%,#e9eaeb0d 50%,#666c7807 56%,#52596619 74%,
+   #5259661c 80%,#52596615 88%,#52596606);
+ }
+}
+[data-theme=dark] .shot{background:linear-gradient(123deg,#242529,#4b4f56,#23252b)}
+.pairshot{position:relative;height:100%;aspect-ratio:2.21;max-width:100%;display:block;min-height:0}
+.pairshot svg{position:absolute;color:#16171a;width:auto;height:78%;top:10%;left:14%;box-shadow:0 1px 2px #1016231a,0 16px 27px -14px #1818154d,0 34px 49px -28px #15172052;}
+.pairshot svg+svg{color:white;fill:white;height:66%;left:auto;right:14%;top:24%;box-shadow:0 2px 3px #0002,0 13px 23px -12px #14141c96,0 30px 36px -24px #15141b70}
+.legend{display:flex;align-items:center;gap:22px;padding-top:17px;white-space:nowrap}
+.legend h2{margin:0;font:normal clamp(36px,min(3.15vw,6.2svh),58px)/1.1 'Times New Roman',serif;letter-spacing:-.06em}
+.legend .cross{width:.39em;height:.39em;margin-left:.45em;vertical-align:.11em;color:var(--accent)}
+.legend h2 a:hover .cross{transform:rotate(90deg)}
+.legend h2 a:after{content:'';position:absolute;inset:0}
+.legend .by{font-size:14px;line-height:1.45;color:var(--muted);margin-top:6px}
+.legend .by span{margin-inline:1em}
+.piece:has(h2 a:focus-visible) .shot{outline:2px solid var(--accent);outline-offset:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.piece:has(h2 a:hover) .pairshot svg:first-child{transform:translate(-1.3%,-1%)}
+.piece:has(h2 a:hover) .pairshot svg+svg{transform:translate(4%,1.6%)}
+}
+/* Keep the two covers side by side in a short, wide window. */
+@media(max-aspect-ratio:4/5),(max-width:760px) and (orientation:portrait){
+.collection>h1{font-size:clamp(38px,11.6vw,88px);gap:13px;margin-bottom:24px;flex-wrap:wrap}
+.collection h1 small{font-size:14px;letter-spacing:0}
+/* Leave room below the artwork for its title and credits. */
+.shot{width:100%;height:auto;aspect-ratio:1.056;max-height:max(145px,100svh - clamp(272px,14svh + 12vw + 152px,380px))}
+.pairshot{aspect-ratio:1.056}
+.pairshot svg{width:78%;height:auto;top:14%;left:5%}
+.pairshot svg+svg{width:20.5%;height:auto;right:4.5%;top:41%}
+}
+@media(max-aspect-ratio:4/5),(max-width:760px) and (orientation:portrait),(max-width:519px){
+.legend{display:grid;grid-template-columns:1fr auto;gap:6px;padding-top:13px}
+.legend h2{font-size:clamp(30px,8.8vw,54px)}
+.legend .by{grid-area:2 / 1 / 3 / 3;margin-top:0}
+}
+
+@media(max-height:550px) and (orientation:landscape){
+ main>header{height:48px}
+ main>.section.collection{padding-bottom:26px}
+ .collection>h1{font-size:36px;margin-bottom:12px}
+ .shot{height:clamp(110px,100svh - 197px,39vw)}
+}
+@media(max-width:519px) and (orientation:landscape){
+ .collection>h1{gap:12px;font-size:min(10vw,36px)}
+ .collection h1 small{font-size:14px}
+ .shot{height:clamp(94px,100svh - 225px,40vw)}
+ .legend{gap:1px;padding-top:6px}
+ .legend h2{font-size:30px}
+}
+@media(min-width:520px) and (orientation:landscape) and (max-height:550px),(min-width:520px) and (orientation:landscape) and (max-width:640px){
+ .legend{padding-top:8px;gap:12px}
+ .legend h2{font-size:30px}
+ .legend .by{margin:0;font-size:clamp(13px,2.45vw,14px)}
+}
+@media(min-width:520px) and (max-width:559px) and (orientation:landscape){
+ .legend{gap:8px}
+ .legend .by span{margin-inline:.3em}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pairshot svg{transition:transform .55s cubic-bezier(.19,1,.22,1)}
+}
+.shot>img{width:100%;height:100%;object-fit:contain}
+.shot:has(>img)+.legend{white-space:normal;overflow-wrap:anywhere;flex-wrap:wrap}
+.shot:has(>img):not(.film-cover)+.legend{display:flex}
+.shot:has(>img)+.legend h2{min-width:0;letter-spacing:-.035em}
+.film-cover{min-height:33vw;background:var(--tile)}
+.film-cover>img{object-fit:cover;object-position:50% 72%}
+.film-cover+.legend h2{font-family:"Songti SC",STSong,"Noto Serif CJK SC",serif;font-size:clamp(32px,min(2.85vw,5.5svh),50px)}
+.film-cover+.legend .cross{vertical-align:.21em}
+.runtime{display:flex;align-items:center;gap:9px;margin-left:auto;color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+.runtime svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+.runtime path{fill:currentColor;stroke:none}
+@media(max-aspect-ratio:4/5),(max-width:760px) and (orientation:portrait){
+ .film-cover{aspect-ratio:1.4;min-height:0;max-height:max(33vw,100svh - 21vw - 216px)}
+ .film-cover+.legend h2{font-size:clamp(28px,7.75vw,44px)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .film-cover img{transition:transform .75s cubic-bezier(.19,1,.22,1)}
+ .piece:has(h2 a:hover) .film-cover img{transform:scale(1.015)}
+}
+/* Give both works the same space when they fit side by side. */
+@media(min-width:960px) and (orientation:landscape),(min-width:460px) and (max-height:550px) and (orientation:landscape){
+ .gallery:has(.piece+.piece){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3vw}
+ .gallery:has(.piece+.piece) .shot{height:min(24.78vw,44svh);min-height:16.5vw}
+ .gallery:has(.piece+.piece) .pairshot{height:min(100%,20.5vw)}
+}
+@media(min-width:460px) and (max-height:550px) and (orientation:landscape){
+ .gallery:has(.piece+.piece) .shot{height:min(22vw,100svh - 215px)}
+ .legend{display:grid;grid-template-columns:1fr auto;gap:5px;padding-top:8px}
+ .legend h2,.film-cover+.legend h2{font-size:clamp(23px,3.4vw,32px)}
+ .legend .by{grid-area:2 / 1 / 3 / 3;font-size:13px}
+ .legend .by span{margin-inline:.55em}
+ .runtime{font-size:14px;gap:6px}
+ .runtime svg{width:19px}
+}
+@media(max-height:340px) and (orientation:landscape){
+ .collection>h1{font-size:29px;margin-bottom:8px}
+}
+
+/* Keep the three latest covers in one row on a wide screen. */
+html:lang(en) .collection h1 small{letter-spacing:0}
+html:lang(en) .film-cover+.legend h2{font-family:'Times New Roman',serif;letter-spacing:-.047em}
+@media(min-width:960px) and (orientation:landscape){
+ .gallery:has(.piece:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2.3vw}
+ .gallery:has(.piece:nth-child(3)) .shot{min-height:0;height:auto;aspect-ratio:1.64}
+ .gallery:has(.piece:nth-child(3)) .pairshot{height:auto;width:100%;aspect-ratio:2.04}
+ .gallery:has(.piece:nth-child(3)) .pairshot svg:first-child{left:10.8%}
+ .gallery:has(.piece:nth-child(3)) .pairshot svg+svg{right:10.8%}
+ .gallery:has(.piece:nth-child(3)) .legend{display:grid;grid-template-columns:1fr auto;gap:10px 6px;padding-top:clamp(14px,1.3vw,24px)}
+ .gallery:has(.piece:nth-child(3)) .legend h2{font-size:clamp(26px,2.55vw,55px)}
+ .gallery:has(.piece:nth-child(3)) .legend .by{grid-area:2/1/3/3;margin:0}
+ .runtime{font-size:14px;gap:6px}
+ .runtime svg{width:19px}
+}
+@media(max-width:959px){
+ .gallery .legend{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .legend .by{grid-area:2/1/3/3;margin-top:0}
+ .legend h2,.film-cover+.legend h2{font-size:clamp(26px,7.25vw,48px)}
+ .gallery .shot.film-cover{aspect-ratio:1.7;height:auto;min-height:0;max-height:none}
+}
+@media(max-width:959px) and (orientation:landscape) and (max-height:550px){
+ .legend h2,.film-cover+.legend h2{font-size:clamp(19px,3.4vw,32px)}
+ .gallery:has(.piece+.piece) .shot.film-cover{height:auto}
+ .legend .by{font-size:12px;white-space:normal}
+}
+@media(max-width:650px) and (orientation:landscape){
+ .runtime svg{display:none}
+ .legend .by span{margin-inline:.3em}
+}
+@media(max-width:370px){
+ .runtime{font-size:13px;gap:5px}
+ .runtime svg{width:17px}
+}
+</style>
+</head>
+<body data-revision="26bd8233bc81" data-page="work">
+<script>// Apply the saved light or dark mode before the first visible element.
+const previewTone=new URLSearchParams(location.search).get('accent')
+if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
+let dark=false
+function applyTheme(){
+ document.body.dataset.theme=dark?'dark':'light'
+ document.querySelector('meta[name="theme-color"]').content=dark?'#14161a':'#eff1f4'
+}
+function restoreTheme(){
+ try{dark=localStorage.getItem('tj.dark')==='true'}catch{}
+ applyTheme()
+}
+restoreTheme()
+</script>
+<main>
+<header>
+<a class="brand" href="./" aria-label="Tang Jian’s portfolio home"><span id="mark"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.90447) translate(-97.7 -101.6)"><g transform="rotate(0 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(120 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(240 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g></g></svg><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.92324) translate(-94.2 -103.6)"><g transform="rotate(0 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(120 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(240 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g></g></svg></span><span>Jasper<span class="cn">Tang Jian</span></span></a>
+<nav aria-label="Main navigation">
+<a aria-current="page" href="work.html">Work</a>
+<a href="lab.html?rev=e9f896ce57f9">Lab</a>
+<a href="about.html?rev=555533da7ac4">About</a>
+<a class="language" href="../work.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换至中文" title="切换至中文">中文</a>
+<button id="night" aria-label="Toggle dark mode" title="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.5a9.5 9.5 0 0 1 0 19Z"/></svg></button>
+</nav>
+</header>
+<div class="page-tools" role="group" aria-label="Page navigation">
+
+<a class="home-link" href="./"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h10a4 4 0 0 1 0 8h-2M7 4 3 8l4 4"/></svg>Home</a>
+</div>
+<section class="section collection" id="work">
+<h1 class="page-title"><i>Work</i> <small><span aria-hidden="true">·</span>　3 projects</small></h1>
+<ul class="gallery">
+<li class="piece">
+ <div class="shot film-cover"><img src="../work-afternoon.webp" alt="Brown sips an iced coffee, Cony reads in front of the fan, and Sally rides the robot vacuum in sunglasses." fetchpriority="high"></div>
+ <div class="legend">
+ <h2><a href="work-afternoon.html?rev=8312ab0c6299">3:17 PM<span class="cross" aria-hidden="true"></span></a></h2>
+ <span class="by">LINE FRIENDS fan animation<span> / </span>2026</span>
+ <span class="runtime"><svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="M10 6l5 3-5 3z"/></svg><time datetime="PT21.5S">0:22</time></span>
+ </div>
+ </li>
+<li class="piece">
+ <div class="shot film-cover"><img src="../work-winter-tea.webp" alt="In a red scarf, Rilakkuma sleeps beside a mug of hot tea, head resting on both paws. Snow falls outside." loading="lazy"></div>
+ <div class="legend">
+ <h2><a href="work-winter-tea.html?rev=9f6d828465be">Winter Tea<span class="cross" aria-hidden="true"></span></a></h2>
+ <span class="by">Rilakkuma fan animation<span> / </span>2026</span>
+ <span class="runtime"><svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="M10 6l5 3-5 3z"/></svg><time datetime="PT14.79S">0:15</time></span>
+ </div>
+ </li>
+<li class="piece">
+<div class="shot" aria-hidden="true"><div class="pairshot"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 640" role="img" aria-label="Portfolio homepage on desktop">
+<defs>
+<radialGradient id="foot"><stop stop-color="#182e48" stop-opacity=".19"/><stop offset="1" stop-color="#182e48" stop-opacity="0"/></radialGradient>
+</defs>
+<g font-family="Helvetica Neue, Arial,sans-serif" color="#16171a" fill="#16171a">
+<g transform="translate(42 21) scale(.15)"><g transform="translate(100 100) scale(0.90447) translate(-97.7 -101.6)"><g transform="rotate(0 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(120 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(240 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g></g></g>
+<text x="81" y="43" font-size="16" font-weight="500">Jasper<tspan font-size="12">　Tang Jian</tspan></text>
+<text x="948" y="43" text-anchor="end" font-size="12">Work　　 Lab　　 About　　 中文　　 ◐</text>
+<g transform="translate(62 171) scale(.66)">
+<g>
+<path d="M3 10H168L171 58H168C160 24 150 14 111 14H100V163C100 181 104 184 115 185V188H38V185C66 184 71 181 71 163V14H61Q13 14 4 64H1Z"/>
+<path fill-rule="evenodd" d="M119 98C119 77 145 65 172 65C205 65 217 80 217 108V169C217 179 219 183 224 183Q232 183 238 167L241 168C236 184 228 191 215 191Q194 191 192 169Q181 191 152 191C130 191 116 180 116 162C116 130 161 127 192 116V97C192 78 186 69 169 69C155 69 144 75 142 82Q150 87 150 97C150 116 119 116 119 98ZM192 120C160 130 143 135 143 159C143 175 151 182 162 182C178 182 192 168 192 151Z"/>
+<path transform="translate(7)" d="M230 71L273 65V96C280 78 296 65 318 65C344 65 355 81 355 107V170C355 183 358 184 373 185V188H311V185C327 184 330 182 330 170V100C330 80 324 74 311 74C289 74 274 97 274 118V170C274 183 276 184 293 185V188H231V185C247 184 249 183 249 170V92C249 76 247 75 230 74Z"/>
+<path fill-rule="evenodd" transform="translate(25)" d="M378 137C368 130 362 120 362 107C362 82 385 65 412 65Q431 65 445 74C454 58 465 53 476 53C499 53 497 81 481 81C472 81 468 74 469 65Q461 63 448 76C459 84 465 95 465 107C465 134 438 149 413 149Q395 149 381 140C365 150 367 164 388 164H434C469 164 484 178 484 201C484 231 455 254 412 254C377 254 356 241 356 224Q356 205 388 196C350 192 347 154 378 137ZM412 69C394 69 388 81 388 107C388 132 396 145 413 145C431 145 438 130 438 107Q438 69 412 69ZM398 197C382 200 376 209 376 222C376 238 390 250 415 250C447 250 470 236 470 216C470 202 459 197 436 197Z"/>
+</g>
+<g transform="translate(34 206) skewX(-16)">
+<path d="M135 1H232V4C205 5 202 8 202 27V115C202 164 172 188 130 188C102 188 82 172 82 151C82 128 115 128 115 150C115 160 107 165 101 166C104 178 119 184 131 184C162 184 173 163 173 120V27C173 8 169 5 135 4Z"/>
+<path d="M223 69L272 62V164C272 178 275 179 291 180V183H226V180C244 179 247 177 247 164V89C247 73 244 72 223 72Z"/>
+<path fill-rule="evenodd" d="M303 93C303 74 328 62 354 62C386 62 400 78 400 101V164C400 177 403 179 408 179Q417 179 422 161L425 162C420 179 412 186 398 186Q378 186 375 164Q364 186 335 186C314 186 300 175 300 157C300 126 344 122 375 111V94C375 75 368 66 352 66C338 66 327 72 326 77Q333 82 333 93C333 111 303 111 303 93ZM375 116C343 126 327 130 327 154C327 170 334 177 346 177C362 177 375 163 375 146Z"/>
+<path transform="translate(12)" d="M415 68L458 62V93C465 75 482 62 503 62C529 62 540 78 540 104V165C540 178 543 179 558 180V183H496V180C512 179 515 177 515 165V98C515 78 509 71 496 71C474 71 459 94 459 115V165C459 178 461 179 478 180V183H416V180C432 179 434 178 434 165V90C434 74 431 72 415 71Z"/>
+</g>
+<circle cx="287" cy="226" r="15" fill="#795749"/>
+</g>
+<ellipse cx="707" cy="518" rx="153" ry="20" fill="url(#foot)"/>
+<g transform="translate(486 82) scale(.442)">
+<path transform="rotate(-24 500 500)" d="M-93 500A593 178 0 0 1 1093 500" fill="none" stroke="#795749" stroke-width="2.1"/>
+<image x="65" y="65" width="870" height="870" href="../1.webp"/>
+<g transform="rotate(-24 500 500)"><path d="M1093 500A593 178 0 0 1 -93 500" fill="none" stroke="#795749" stroke-width="2.1"/><circle cx="8" cy="599" r="9" fill="#795749"/></g>
+</g>
+<text x="43" y="570" font-size="12">Featured work</text>
+<text x="43" y="603" font-family="Times New Roman, serif" font-size="30" letter-spacing="-1.7">Jasper <tspan font-style="italic">OS</tspan></text><path d="M172 594h14m-7-7v14" stroke="#16171a"/>
+<text x="898" y="595" text-anchor="end" font-size="12">Drag to rotate　 |　 000°</text><circle cx="937" cy="590" r="17" stroke="#555" stroke-width=".5" fill="none"/><path d="M934 585v10m6-10v10" stroke="#16171a" stroke-width="2"/>
+</g>
+</svg>
+<svg viewBox="0 0 390 844" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" fill="white">
+<g transform="translate(20 21) scale(.165)"><g transform="translate(100 100) scale(0.92324) translate(-94.2 -103.6)"><g transform="rotate(0 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(120 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(240 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g></g></g>
+<text x="61" y="45" font-size="18">Jasper<tspan font-size="14"></tspan></text>
+<text x="368" y="44" font-size="14" text-anchor="end">Work　 Lab　 About　 中文　 ◐</text>
+<g transform="translate(21 102) scale(.49)" color="white">
+<g>
+<path d="M3 10H168L171 58H168C160 24 150 14 111 14H100V163C100 181 104 184 115 185V188H38V185C66 184 71 181 71 163V14H61Q13 14 4 64H1Z"/>
+<path fill-rule="evenodd" d="M119 98C119 77 145 65 172 65C205 65 217 80 217 108V169C217 179 219 183 224 183Q232 183 238 167L241 168C236 184 228 191 215 191Q194 191 192 169Q181 191 152 191C130 191 116 180 116 162C116 130 161 127 192 116V97C192 78 186 69 169 69C155 69 144 75 142 82Q150 87 150 97C150 116 119 116 119 98ZM192 120C160 130 143 135 143 159C143 175 151 182 162 182C178 182 192 168 192 151Z"/>
+<path transform="translate(7)" d="M230 71L273 65V96C280 78 296 65 318 65C344 65 355 81 355 107V170C355 183 358 184 373 185V188H311V185C327 184 330 182 330 170V100C330 80 324 74 311 74C289 74 274 97 274 118V170C274 183 276 184 293 185V188H231V185C247 184 249 183 249 170V92C249 76 247 75 230 74Z"/>
+<path fill-rule="evenodd" transform="translate(25)" d="M378 137C368 130 362 120 362 107C362 82 385 65 412 65Q431 65 445 74C454 58 465 53 476 53C499 53 497 81 481 81C472 81 468 74 469 65Q461 63 448 76C459 84 465 95 465 107C465 134 438 149 413 149Q395 149 381 140C365 150 367 164 388 164H434C469 164 484 178 484 201C484 231 455 254 412 254C377 254 356 241 356 224Q356 205 388 196C350 192 347 154 378 137ZM412 69C394 69 388 81 388 107C388 132 396 145 413 145C431 145 438 130 438 107Q438 69 412 69ZM398 197C382 200 376 209 376 222C376 238 390 250 415 250C447 250 470 236 470 216C470 202 459 197 436 197Z"/>
+</g>
+<g transform="translate(34 206) skewX(-16)">
+<path d="M135 1H232V4C205 5 202 8 202 27V115C202 164 172 188 130 188C102 188 82 172 82 151C82 128 115 128 115 150C115 160 107 165 101 166C104 178 119 184 131 184C162 184 173 163 173 120V27C173 8 169 5 135 4Z"/>
+<path d="M223 69L272 62V164C272 178 275 179 291 180V183H226V180C244 179 247 177 247 164V89C247 73 244 72 223 72Z"/>
+<path fill-rule="evenodd" d="M303 93C303 74 328 62 354 62C386 62 400 78 400 101V164C400 177 403 179 408 179Q417 179 422 161L425 162C420 179 412 186 398 186Q378 186 375 164Q364 186 335 186C314 186 300 175 300 157C300 126 344 122 375 111V94C375 75 368 66 352 66C338 66 327 72 326 77Q333 82 333 93C333 111 303 111 303 93ZM375 116C343 126 327 130 327 154C327 170 334 177 346 177C362 177 375 163 375 146Z"/>
+<path transform="translate(12)" d="M415 68L458 62V93C465 75 482 62 503 62C529 62 540 78 540 104V165C540 178 543 179 558 180V183H496V180C512 179 515 177 515 165V98C515 78 509 71 496 71C474 71 459 94 459 115V165C459 178 461 179 478 180V183H416V180C432 179 434 178 434 165V90C434 74 431 72 415 71Z"/>
+</g>
+<circle cx="287" cy="226" r="15" fill="#d8b9a7"/>
+</g>
+<g transform="translate(38 345) scale(.323)">
+<path transform="rotate(-24 500 500)" d="M-93 500A593 178 0 0 1 1093 500" fill="none" stroke="#d8b9a7" stroke-width="3"/>
+<image x="65" y="65" width="870" height="870" href="../1.webp"/>
+<g transform="rotate(-24 500 500)"><path d="M1093 500A593 178 0 0 1 -93 500" fill="none" stroke="#d8b9a7" stroke-width="3"/><circle cx="8" cy="599" r="10" fill="#d8b9a7"/></g></g>
+<text x="22" y="778" font-size="13">Featured work</text>
+<text x="21" y="812" font-size="29" font-family="Times New Roman,serif">Jasper <tspan font-style="italic">OS</tspan>　+</text>
+<text x="310" y="800" font-size="14" text-anchor="end">Drag to turn</text><circle cx="348" cy="794" r="21" stroke="#aaa" fill="none"/><path stroke="#fff" stroke-width="3" d="M345 787v14m6-14v14"/></svg>
+</div></div>
+<div class="legend">
+<h2><a href="jasper-os.html?rev=1bb40db57ab1" aria-label="Explore the Jasper OS case study">Jasper <i>OS</i><span class="cross" aria-hidden="true"></span></a></h2>
+<span class="by">Interactive website<span> / </span>2026</span>
+</div>
+</li>
+</ul>
+</section>
+<footer>© 2026 Tang Jian</footer>
+</main>
+<script>
+const english=true;
+// A saved URL and back/forward history can reopen a full page from an earlier
+// release. Revalidate just the page fingerprints, never poll or interrupt a film.
+function watchRelease(){
+ if(!['http:','https:'].includes(location.protocol))return
+ const opened=new URL(location.href),version=document.body.dataset.revision
+ const file=opened.pathname.split('/').pop()||'index.html'
+ const valid=value=>typeof value==='string'&&/^[0-9a-f]{12}$/.test(value)
+ const attempted=opened.searchParams.get('rev')
+ if(valid(attempted)){
+  opened.searchParams.delete('rev')
+  try{history.replaceState(history.state,'',opened.href)}catch{}
+ }
+ let busy=false
+ async function check(){
+  if(busy||document.hidden||navigator.onLine===false)return
+  busy=true
+  try{
+   const response=await fetch('revisions.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+   if(!response.ok)return
+   const next=(await response.json())[file]
+   // Avoid bouncing between two releases while the CDN is switching over.
+   if(!valid(next)||next===version||next===attempted||document.hidden)return
+   if([...document.querySelectorAll('video')].some(v=>!v.paused&&!v.ended))return
+   const fresh=new URL(location.href)
+   fresh.searchParams.set('rev',next)
+   location.replace(fresh.href)
+  }catch{
+   // The cached document remains usable offline.
+  }finally{busy=false}
+ }
+ window.addEventListener('pageshow',event=>{
+  const nav=window.performance?.getEntriesByType?.('navigation')?.[0]
+  if(event.persisted||!nav||!nav.transferSize||nav.type==='back_forward')check()
+ })
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
+ window.addEventListener('online',check)
+}
+watchRelease()
+
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+
+function setupTouchScroll(){
+ const main=$('main'),root=document.scrollingElement||document.documentElement
+ const viewport=window.visualViewport
+ const zoomed=()=>viewport?.scale>1
+ const limit=()=>root.scrollHeight-root.clientHeight
+ let pending=false
+ function checkHeight(){
+  pending=false
+  document.body.toggleAttribute('data-fits',!zoomed()&&limit()<=0)
+ }
+ function queueCheck(){
+  if(pending)return
+  pending=true
+  requestAnimationFrame(checkHeight)
+ }
+ if('ResizeObserver' in window)new ResizeObserver(queueCheck).observe(main)
+ window.addEventListener('resize',queueCheck)
+ window.addEventListener('pageshow',queueCheck)
+ viewport?.addEventListener('resize',queueCheck)
+ checkHeight()
+
+ // Leave the whole swipe to the browser when the viewport has a native stop.
+ // Adding a blocking touchmove even briefly invalidates the scroll hit region.
+ if(window.getComputedStyle(root).overscrollBehaviorY==='none')return
+
+ // Older web views need a fallback only for an outward pull at the boundary.
+ let lastX,lastY
+ function releaseEdge(){
+  main.removeEventListener('touchmove',checkPull)
+ }
+ function checkPull(e){
+  if(e.touches.length!==1||zoomed()||!e.cancelable)return releaseEdge()
+  const {clientX,clientY}=e.touches[0],dx=clientX-lastX,dy=clientY-lastY
+  if(Math.abs(dy)<=Math.abs(dx))return
+  if(dy>0?root.scrollTop>0:root.scrollTop<limit()-0.5)return releaseEdge()
+  // Reverse from here without having to retrace the blocked part of the swipe.
+  lastX=clientX
+  lastY=clientY
+  e.preventDefault()
+ }
+ main.addEventListener('touchstart',e=>{
+  releaseEdge()
+  if(e.touches.length!==1||zoomed()||e.target.closest('.sculpture,#relief,.timeline,.light-stage,input,video[controls]'))return
+  if(root.scrollTop>0&&root.scrollTop<limit()-0.5)return
+  lastX=e.touches[0].clientX
+  lastY=e.touches[0].clientY
+  main.addEventListener('touchmove',checkPull,{passive:false})
+ },{passive:true})
+ main.addEventListener('touchend',releaseEdge,{passive:true})
+ main.addEventListener('touchcancel',releaseEdge,{passive:true})
+}
+if(window.navigator?.maxTouchPoints)setupTouchScroll()
+
+// Collapsing the phone's browser toolbar should not re-render stationary artwork.
+function watchArtSize(element,redraw){
+ if(window.navigator?.maxTouchPoints&&'ResizeObserver' in window)new ResizeObserver(redraw).observe(element)
+ else window.addEventListener('resize',redraw)
+}
+
+// Absorb finger jitter on each axis without locking a rotation to either one.
+function touchTravel(distance){
+ return Math.sign(distance)*Math.max(0,Math.abs(distance)-6)
+}
+
+// A vertical start on a horizontal control is neither a tap nor a lost drag.
+function startsSlide(start,e,threshold){
+ const dx=Math.abs(e.clientX-start.x),dy=Math.abs(e.clientY-start.y)
+ if(!start.touch)return Math.max(dx,dy)>=threshold
+ if(Math.max(dx,dy)>6)start.moved=true
+ return dx>6&&dy<=dx*1.5
+}
+
+function syncThemeButton(){
+ $('#night').setAttribute('aria-pressed',String(dark))
+}
+$('#night').onclick=()=>{
+ dark=!dark
+ applyTheme()
+ syncThemeButton()
+ try{localStorage.setItem('tj.dark',dark)}catch{}
+}
+syncThemeButton()
+
+// Offline home links must open the document, not a folder listing.
+for(const link of all('a[href]')){
+ if(location.protocol==='file:'){
+  const raw=link.getAttribute('href')
+  if(['./','../','en/'].includes(raw))link.href+='index.html'
+  else if(/^[a-z0-9-]+\.html\?rev=[0-9a-f]{12}$/.test(raw))link.href=raw.split('?')[0]
+ }
+ if(!document.body.dataset.accent)continue
+ const url=new URL(link.href)
+ if(url.origin!==location.origin||url.protocol!==location.protocol)continue
+ url.searchParams.set('accent',document.body.dataset.accent)
+ link.href=url.href
+}
+window.addEventListener('pageshow',event=>{
+ if(!event.persisted)return
+ restoreTheme()
+ syncThemeButton()
+})
+
+// The links are real, localized documents even with JavaScript disabled.
+// Pass reading position and the visitor's choices only to the adjacent page.
+;(()=>{
+ const link=$('.language'),key='tj.languageSwitch'
+ const blocks=()=>all('#work .piece, #film, #notes>section, #jasper-os>section, #lab, #about')
+ const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-scrub','.af-track input','#af-spread']
+ const buttons=['[data-view]','[data-letter]','[data-tone]','#os-guides','#views button','[data-pass]','[data-take]']
+ link.addEventListener('click',e=>{
+  if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  const url=new URL(link.href)
+  const finish=new URLSearchParams(location.search).get('finish')
+  if(finish)url.searchParams.set('finish',finish)
+  else url.searchParams.delete('finish')
+  url.hash=location.hash
+  link.href=url.href
+  try{localStorage.setItem('tj.language',english?'zh':'en')}catch{}
+  const anchor=innerHeight*.36
+  const state={to:url.pathname,time:Date.now(),buttons:{},sliders:{}}
+  if(scrollY>4){
+   const i=blocks().findIndex(el=>el.getBoundingClientRect().bottom>anchor)
+   if(i!==-1){
+    const r=blocks()[i].getBoundingClientRect()
+    state.read=[i,(anchor-r.top)/Math.max(1,r.height)]
+   }else state.end=true
+  }
+  for(const sel of sliders){
+   const input=$(sel)
+   if(!input||input.hidden||sel==='#balance'&&$('#reset-light').disabled)continue
+   if(sel==='.af-track input'&&!input.dataset.started)continue
+   state.sliders[sel]=input.value
+  }
+  for(const sel of buttons)state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+  state.seam=$('.os-compare')?.getAttribute('aria-valuenow')
+  const film=$('.screening video')
+  if(film){state.position=film.currentTime;state.muted=film.muted}
+  try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
+ })
+ let state
+ try{
+  state=JSON.parse(sessionStorage.getItem(key))
+  if(!state||state.to!==location.pathname||Date.now()-state.time>60000)return
+  sessionStorage.removeItem(key)
+ }catch{return}
+ for(const sel of buttons){
+  const b=all(sel)[state.buttons[sel]]
+  if(b&&!b.hidden&&b.getAttribute('aria-pressed')!=='true')b.click()
+ }
+ for(const sel of sliders){
+  const input=$(sel),v=state.sliders[sel]
+  if(!input||v==null||!Number.isFinite(+v)||v===input.value&&!['#balance','.af-track input'].includes(sel))continue
+  input.value=v
+  input.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ if(state.seam)$('.os-compare')?.dispatchEvent(new CustomEvent('restoreseam',{detail:state.seam}))
+ const film=$('.screening video')
+ if(film){
+  film.muted=!!state.muted
+  if(state.position>0){
+   film.preload='metadata'
+   film.currentTime=state.position
+  }
+ }
+ if(state.read||state.end)requestAnimationFrame(()=>{
+  const r=state.read&&blocks()[state.read[0]]?.getBoundingClientRect()
+  const top=r?scrollY+r.top+r.height*state.read[1]-innerHeight*.36:document.documentElement.scrollHeight
+  window.scrollTo({top,behavior:'instant'})
+ })
+})()
+
+</script>
+</body>
+</html>

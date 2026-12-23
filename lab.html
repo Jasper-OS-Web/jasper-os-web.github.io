@@ -10,6 +10,8 @@
 <meta property="og:title" content="材质实验 · 汤健">
 <meta property="og:description" content="从初稿滑到定稿，看看三片翼的弧线如何变化。旋转标志，比较玻璃和银铬在光线下的质感。">
 <title>材质实验 · 汤健</title>
+<link rel="alternate" hreflang="zh-CN" href="https://jasper-os-web.github.io/lab.html">
+<link rel="alternate" hreflang="en" href="https://jasper-os-web.github.io/en/lab.html">
 
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDEwMCkgc2NhbGUoMC45MDQ0NykgdHJhbnNsYXRlKC05Ny43IC0xMDEuNikiPjxnIHRyYW5zZm9ybT0icm90YXRlKDAgMTAwIDEwMCkiPjxwYXRoIGQ9Ik0xNCw0NVE3OSw2NSAxMDAsM0MxMjUsNDUgMTU2LDIxIDE4Niw0MEMxNDUsNDIgMTI2LDg0IDEwNCw5MUMxMjUsNTggNzUsNDMgNjgsNzZaIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDEyMCAxMDAgMTAwKSI+PHBhdGggZD0iTTE0LDQ1UTc5LDY1IDEwMCwzQzEyNSw0NSAxNTYsMjEgMTg2LDQwQzE0NSw0MiAxMjYsODQgMTA0LDkxQzEyNSw1OCA3NSw0MyA2OCw3NloiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjQwIDEwMCAxMDApIj48cGF0aCBkPSJNMTQsNDVRNzksNjUgMTAwLDNDMTI1LDQ1IDE1NiwyMSAxODYsNDBDMTQ1LDQyIDEyNiw4NCAxMDQsOTFDMTI1LDU4IDc1LDQzIDY4LDc2WiIvPjwvZz48L2c+PC9zdmc+">
 <style>*{box-sizing:border-box}
@@ -234,12 +236,44 @@ main>.section :is(a,button,input,[id]){scroll-margin-block-start:116px}
  .page-tools{min-height:44px}
  main>.section :is(a,button,input,[id]){scroll-margin-block-start:95px}
 }
-@media(prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference) and (scripting:enabled){
  @view-transition{navigation:auto}
+ ::view-transition{pointer-events:none}
  ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
 }
 @media(max-height:550px) and (orientation:landscape){
  main>.section{padding-top:4px}
+}
+
+/* The language link shares the header with the existing mode control. */
+nav,.brand{white-space:nowrap}
+nav .language{display:inline-grid;place-items:center;min-width:38px;min-height:44px;margin-inline:-6px;font-size:.91em;letter-spacing:.025em;font-weight:500;color:var(--accent)}
+nav .language:hover{text-decoration:underline;text-underline-offset:5px}
+html:lang(en) .brand .cn{letter-spacing:-.02em}
+html:lang(en) p{letter-spacing:0}
+@media(max-width:540px){
+ .brand .cn{display:none}
+ nav{gap:clamp(10px,3.45vw,17px)}
+ nav .language{margin-inline:-6px}
+}
+@media(max-width:369px){
+ .brand{gap:5px;font-size:16px}
+ #mark{width:27px}
+ nav{font-size:13px;gap:10px}
+ #night{margin-left:-12px}
+}
+@media(max-width:335px){
+ .brand>span:last-child{display:none}
+ nav{gap:13px}
+}
+@media(max-width:300px){
+ nav{gap:8px;font-size:12px}
+}
+@media(max-width:314px){
+ .cover{grid-template-columns:minmax(0,1fr)}
+ .rotation{gap:5px}
+ .rotation .touch-hint{font-size:12px}
+ .edge .title{font-size:24px}
 }
 
 /* Keep the specimen and its controls in view together. */
@@ -390,9 +424,20 @@ main>#lab{padding-bottom:clamp(24px,4.2svh,80px)}
  #labcontrols{margin-top:0}
  #lab #contourrow{padding-bottom:0}
 }
+html:lang(en) .labintro p{line-height:1.6}
+html:lang(en) #lab #viewrow{flex-wrap:wrap}
+@media(max-width:430px){
+ html:lang(en) #lab #viewrow{gap:12px}
+ html:lang(en) #lab #views{column-gap:11px}
+ html:lang(en) #orbit,html:lang(en) #lab #views button{font-size:13px}
+}
+@media(max-width:360px){
+ html:lang(en) #orbit span{display:none}
+ html:lang(en) #orbit{min-width:36px;justify-content:center}
+}
 </style>
 </head>
-<body data-revision="a2fbf42745b9" data-page="lab">
+<body data-revision="f0acf58524a0" data-page="lab">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -414,6 +459,7 @@ restoreTheme()
 <a href="work.html"><span>Work</span> 作品</a>
 <a aria-current="page" href="lab.html"><span>Lab</span> 实验</a>
 <a href="about.html"><span>About</span> 关于</a>
+<a class="language" href="en/lab.html" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">EN</a>
 <button id="night" aria-label="切换深浅色" title="切换深浅色" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.5a9.5 9.5 0 0 1 0 19Z"/></svg></button>
 </nav>
 </header>
@@ -480,7 +526,7 @@ restoreTheme()
 <footer>© 2026 汤健</footer>
 </main>
 <script>
-const assets={"finishes":[{"key":"glass","label":"玻璃","shader":1},{"key":"silver","label":"银铬","shader":0}],"stills":[[[{"sheet":"studies/glass.webp","stops":["studies/glass-0.webp","studies/glass-1.webp","studies/glass-2.webp","studies/glass-3.webp"]},{"sheet":"studies/glass-dark.webp","stops":["studies/glass-dark-0.webp","studies/glass-dark-1.webp","studies/glass-dark-2.webp","studies/glass-dark-3.webp"]}],[{"sheet":"studies/glass-side.webp","stops":["studies/glass-side-0.webp","studies/glass-side-1.webp","studies/glass-side-2.webp","studies/glass-side-3.webp"]},{"sheet":"studies/glass-side-dark.webp","stops":["studies/glass-side-dark-0.webp","studies/glass-side-dark-1.webp","studies/glass-side-dark-2.webp","studies/glass-side-dark-3.webp"]}]],[[{"sheet":"studies/silver.webp","stops":["studies/silver-0.webp","studies/silver-1.webp","studies/silver-2.webp","studies/silver-3.webp"]},{"sheet":"studies/silver-dark.webp","stops":["studies/silver-dark-0.webp","studies/silver-dark-1.webp","studies/silver-dark-2.webp","studies/silver-dark-3.webp"]}],[{"sheet":"studies/silver-side.webp","stops":["studies/silver-side-0.webp","studies/silver-side-1.webp","studies/silver-side-2.webp","studies/silver-side-3.webp"]},{"sheet":"studies/silver-side-dark.webp","stops":["studies/silver-side-dark-0.webp","studies/silver-side-dark-1.webp","studies/silver-side-dark-2.webp","studies/silver-side-dark-3.webp"]}]]],"outlines":[{"scale":0.92708,"origin":[93.25,103.25],"curves":[[25,49,80,60,99,7],[99,7,124,51,167,7,182,44],[182,44,131,36,126,86,104,91],[104,91,126,57,74,41,68,74],[68,74,25,49]]},{"scale":0.91376,"origin":[94,102.6],"curves":[[23,49,77,60,100,5],[100,5,125,48,164,12,183,42],[183,42,132,37,127,87,104,92],[104,92,121,61,79,46,70,76],[70,76,23,49]]},{"scale":0.90447,"origin":[97.7,101.6],"curves":[[14,45,79,65,100,3],[100,3,125,45,156,21,186,40],[186,40,145,42,126,84,104,91],[104,91,125,58,75,43,68,76],[68,76,14,45]]},{"scale":0.92324,"origin":[94.2,103.6],"curves":[[26,49,79,62,99,7],[99,7,132,54,160,1,185,45],[185,45,132,30,127,84,104,91],[104,91,122,57,72,34,64,73],[64,73,26,49]]}],"shaders":{"vertex":"layout(location=0) in vec3 startVertex;\nlayout(location=1) in vec3 startSlope;\nlayout(location=2) in vec3 endVertex;\nlayout(location=3) in vec3 endSlope;\nuniform float progress;\nuniform vec2 offset;\nuniform mat3 rotation;\nuniform vec2 lamp;\nuniform float floorDepth;\nuniform float halfSize;\nuniform int pass;\nout vec3 model;\nout vec3 world;\nout vec3 normal;\nout vec3 emitter;\nuniform int material;\n\nvoid main(){\n    // Reflect the relief across z=0. The other wings use the same surface.\n    int wing=gl_InstanceID%3;\n    float c=wing==0?1.0:-.5;\n    float s=wing==0?0.0:(wing==1?.8660254:-.8660254);\n    mat2 turn=mat2(c,s,-s,c);\n    float side=gl_InstanceID<3?1.0:-1.0;\n    vec3 vertex=mix(startVertex,endVertex,progress);\n    vec3 slope=normalize(mix(startSlope,endSlope,progress));\n    model=vec3(turn*vertex.xy+offset,side*vertex.z);\n    world=rotation*model;\n    normal=vec3(turn*slope.xy,side*slope.z);\n    if(pass==2){\n        // Build a height/normal atlas in model space for glass transmission.\n        gl_Position=vec4(model.xy,0.,1.);\n        return;\n    }\n    normal=rotation*normal;\n    if(pass==1||pass==3){\n        vec2 key=mat2(lamp.x,lamp.y,-lamp.y,lamp.x)*vec2(-.49,.72);\n        float gap=max(0.,world.z+floorDepth);\n        vec2 direction=-key*(material==1?1.12:.29);\n        float scope=material==1?.96/1.4/(1.+.09*floorDepth):.96/1.4;\n        vec2 receiver=world.xy+direction*gap;\n        // First project the ordinary silhouette. A second pass redirects\n        // the same triangles through the glass onto the receiving plane.\n        if(pass==3){\n            vec3 incident=normalize(vec3(direction,-1.));\n            vec3 ray=refract(incident,normal,1./1.495);\n            emitter=vec3(receiver*scope*halfSize,-dot(incident,normal));\n            receiver+=gap*(ray.xy/max(.45,-ray.z)-direction)*1.68;\n        }\n        gl_Position=vec4(receiver*scope,0.,1.);\n    }else{\n        gl_Position=vec4(world.xy*.96,-world.z*.64,1.0-world.z*.09);\n    }\n}\n","studio":"uniform int material;\nuniform vec2 lamp;\nuniform float dark;\nuniform float tilt;\nuniform float floorDepth;\nuniform sampler2D shadow;\n\nvec2 orient(vec2 xy) {\n    return mat2(lamp.x,-lamp.y,lamp.y,lamp.x)*xy;\n}\nfloat bell(float x,float width){\n    x/=width;\n    return exp(-x*x);\n}\nvec3 backdrop(vec2 uv) {\n    vec2 p=orient(uv);\n    if(material==1){\n        // Side light falling across a warm grey surface.\n        float x=p.y+.64*p.x;\n        float sun=smoothstep(-.69,-.32,x)-.83*smoothstep(.254,.379,x);\n        float fill=bell(x-.31,.42);\n        float shade=bell(x+.52,.37);\n        vec3 base=vec3(.617,.637,.64)+vec3(.263,.214,.186)*sun-.12*shade+.09*fill;\n        base+=.032*p.y-.052*p.x-.023*dot(p,p);\n        return mix(base,vec3(.121,.129,.138)+.19*sun-.068*shade+.13*fill+.022*p.y-.044*p.x,dark);\n    }\n    // A wide softbox on matte warm grey keeps the silver edges legible.\n    float x=p.y+.60*p.x;\n    float wash=bell(x-.19,.69);\n    float bounce=bell(x+.86,.5);\n    vec3 base=vec3(.633,.632,.617)+vec3(.21,.203,.193)*wash+.025*bounce;\n    base+=.081*p.y-.126*p.x-.019*dot(p,p);\n    return mix(base,vec3(.103,.105,.112)+.193*wash+.068*bounce+.047*p.y-.072*p.x-.011*dot(p,p),dark);\n}\n\n// Sample the same light field through the glass and outside its edges.\nvec3 glassPlate(vec2 uv){\n    vec2 beam=textureLod(shadow,uv*(.5/1.4)+.5,0.).rg;\n    vec3 base=backdrop(uv);\n    float strength=1.-.59*tilt;\n    base*=1.-vec3(.204,.19,.181)*beam.r*strength;\n    base+=vec3(.608,.651,.61)*beam.g*strength;\n    return base;\n}\n\n// Reflect a studio of white scrims, black flags and two narrow strip lights.\n// The apparent position of each reflection varies across the object.\nvec3 studio(vec3 ray,vec3 pos,float blur) {\n    vec3 dir=normalize(ray+pos*.21);\n    vec2 r=orient(dir.xy);\n    float x=r.x,y=r.y,z=dir.z;\n    float h=y+.26*x+.10*z+.06*x*z;\n    float v=x-.38*y;\n    float width=blur+min(.035,fwidth(h)*.35);\n    float l=.31+.14*y;\n    l+=.42*bell(h-.62,.30+blur);\n    l+=.368*bell(h+.43,.28+blur);\n    l-=.31*bell(h-.06,.18+blur);\n    l-=.34*bell(h+.67,.095+width);\n    l+=.72*bell(h-.37,.085+width);\n    l+=.54*bell(h+.32,.047+width);\n    l+=.31*bell(h-.19,.023+width);\n    l+=.75*bell(v+.84,.082+width);\n    l-=.24*bell(v-.75,.142+width);\n    l+=.72*bell(v-.95,.056+width);\n    float rim=smoothstep(.37,.92,-z);\n    l=mix(l,.13+.74*bell(h+.12,.29+width)+.84*bell(h-.47,.13+width),rim);\n    return vec3(max(.008,l))+vec3(.008,.018,.033);\n}\n\n// Soft shoulder and toe keep the dark flags and bright cards legible.\nvec3 silver(vec3 R,vec3 world,float edge) {\n    vec3 light=studio(R,world,.0);\n    float x=orient(R.xy).x;\n    float l=light.g+.045+.125*bell(x-.33,.34)+.18*bell(x+.52,.13)-.056*bell(x+.12,.24);\n    l+=.035*world.z;\n    l+=.19*edge;\n    if(l>.76) l=.76+.255*(1.-exp(-4.35*(l-.76)));\n    return vec3(.997,1.,1.008)*l+vec3(-.008,.0,.019);\n}\n","glass":"// One folded surface atlas describes both halves of the solid. Follow the\n// refracted ray in object space to the far face or back to a curved rim.\nuniform sampler2D surface;\nuniform mat3 rotation;\nvec4 sampleShell(vec3 p){\n    return textureLod(surface,p.xy*.5+.5,0.);\n}\nfloat traverse(inout vec3 p,vec3 d,out vec3 outward){\n    // Bound the search by the two planes containing the entire relief.\n    float limit=min(1.8,(.12-p.z*sign(d.z))/max(.001,abs(d.z)));\n    float lo=0.,hi=limit;\n    for(int i=1;i<=18;i++){\n        float f=float(i)*(1./18.);\n        float t=limit*f*f;\n        vec3 q=p+d*t;\n        if(sampleShell(q).a*.15<=abs(q.z)){hi=t;break;}\n        lo=t;\n    }\n    for(int i=0;i<6;i++){\n        float t=.5*(lo+hi);\n        vec3 q=p+d*t;\n        if(sampleShell(q).a*.15>abs(q.z))lo=t;\n        else hi=t;\n    }\n    p+=d*lo;\n    vec3 n=sampleShell(p).xyz*2.-1.;\n    n.z*=p.z<0.?-1.:1.;\n    outward=normalize(n);\n    return lo;\n}\n\nvec3 transmitted(vec3 origin,vec3 ray){\n    vec2 r=orient(ray.xy);\n    float h=r.y+.36*r.x;\n    float g=r.x-.33*r.y;\n    vec2 screen=(origin.xy+ray.xy*(floorDepth+origin.z)/max(.24,-ray.z))*(.96/(1.+.09*floorDepth));\n    vec3 through=glassPlate(screen);\n    vec3 ceiling=vec3(.061,.070,.073)+vec3(.59,.586,.569)*bell(h-.31,.41);\n    vec3 room=mix(through,ceiling,smoothstep(-.61,.02,ray.z));\n    room*=1.-.91*bell(g+.89,.10)*smoothstep(-.78,-.30,ray.z);\n    room+=vec3(1.04,1.025,1.)*bell(h-.94,.048);\n    room+=vec3(1.,1.01,1.02)*bell(g-.965,.065);\n    room+=vec3(.80,.81,.825)*bell(h+.76,.071)*smoothstep(-.88,.4,ray.z);\n    room*=1.-.67*bell(h+.525,.067)*smoothstep(-1.,-.56,ray.z);\n    room+=vec3(.59,.60,.61)*bell(h-.71,.047);\n    return max(room,vec3(.012));\n}\n\nvec3 crystal(vec3 pos,vec3 V,vec3 N,vec3 R,float facing,vec3 reflection){\n    const float ior=1.495;\n    vec3 dir=transpose(rotation)*refract(-V,N,1./ior);\n    float distanceInGlass=0.;\n    vec3 light=vec3(0.);\n    float weight=1.;\n    for(int i=0;i<4;i++){\n        vec3 outN;\n        distanceInGlass+=traverse(pos,dir,outN);\n        vec3 exitRay=refract(dir,-outN,ior);\n        if(dot(exitRay,exitRay)>.01){\n            vec3 wp=rotation*pos;\n            vec3 travel=rotation*exitRay;\n            float bounce=.04+.96*pow(1.-clamp(dot(outN,exitRay),0.,1.),5.);\n            vec3 tint=exp(-distanceInGlass*vec3(.327,.107,.14));\n            // Treat light still trapped after four bounces as a dark rim.\n    light+=weight*(1.-bounce)*transmitted(wp,travel)*tint;\n            weight*=bounce;\n            if(weight<.05)break;\n        }\n        dir=reflect(dir,outN);\n    }\n    // Treat light still trapped after four bounces as a dark rim.\n    light+=weight*vec3(.051,.09,.082);\n    float F=.04+.96*pow(1.-facing,5.);\n    vec2 r=orient(R.xy);\n    float h=r.y+.31*r.x-.12*R.z;\n    float key=3.03*bell(h-.62,.046)+1.75*bell(h+.497,.023)+2.27*bell(r.x+.82,.027);\n    key+=.39*bell(h+.64,.29)+2.51*bell(r.x-.91,.031);\n    key+=1.28*bell(r.y+.91,.028)+2.16*bell(h+.68,.017)*smoothstep(-.3,.68,r.x);\n    vec3 shine=reflection*.64+vec3(1.,.99,.975)*key;\n    return sqrt(mix(light*light,shine*shine,F));\n}\n","finish":"in vec3 model;\nin vec3 world;\nin vec3 normal;\nout vec4 color;\n\nvoid main(){\n    vec3 N=normalize(normal);\n    vec3 V=normalize(vec3(0.,0.,11.11)-world);\n    vec3 R=reflect(-V,N);\n    float facing=clamp(dot(N,V),0.,1.);\n    vec3 finish;\n    if(material==0) finish=silver(R,world,pow(1.-facing,4.));\n    else finish=crystal(model,V,N,R,facing,studio(R,world,.0));\n    color=vec4(finish,1.);\n}\n"}};
+const english=false;const assets={"finishes":[{"key":"glass","label":"玻璃","shader":1},{"key":"silver","label":"银铬","shader":0}],"stills":[[[{"sheet":"studies/glass.webp","stops":["studies/glass-0.webp","studies/glass-1.webp","studies/glass-2.webp","studies/glass-3.webp"]},{"sheet":"studies/glass-dark.webp","stops":["studies/glass-dark-0.webp","studies/glass-dark-1.webp","studies/glass-dark-2.webp","studies/glass-dark-3.webp"]}],[{"sheet":"studies/glass-side.webp","stops":["studies/glass-side-0.webp","studies/glass-side-1.webp","studies/glass-side-2.webp","studies/glass-side-3.webp"]},{"sheet":"studies/glass-side-dark.webp","stops":["studies/glass-side-dark-0.webp","studies/glass-side-dark-1.webp","studies/glass-side-dark-2.webp","studies/glass-side-dark-3.webp"]}]],[[{"sheet":"studies/silver.webp","stops":["studies/silver-0.webp","studies/silver-1.webp","studies/silver-2.webp","studies/silver-3.webp"]},{"sheet":"studies/silver-dark.webp","stops":["studies/silver-dark-0.webp","studies/silver-dark-1.webp","studies/silver-dark-2.webp","studies/silver-dark-3.webp"]}],[{"sheet":"studies/silver-side.webp","stops":["studies/silver-side-0.webp","studies/silver-side-1.webp","studies/silver-side-2.webp","studies/silver-side-3.webp"]},{"sheet":"studies/silver-side-dark.webp","stops":["studies/silver-side-dark-0.webp","studies/silver-side-dark-1.webp","studies/silver-side-dark-2.webp","studies/silver-side-dark-3.webp"]}]]],"outlines":[{"scale":0.92708,"origin":[93.25,103.25],"curves":[[25,49,80,60,99,7],[99,7,124,51,167,7,182,44],[182,44,131,36,126,86,104,91],[104,91,126,57,74,41,68,74],[68,74,25,49]]},{"scale":0.91376,"origin":[94,102.6],"curves":[[23,49,77,60,100,5],[100,5,125,48,164,12,183,42],[183,42,132,37,127,87,104,92],[104,92,121,61,79,46,70,76],[70,76,23,49]]},{"scale":0.90447,"origin":[97.7,101.6],"curves":[[14,45,79,65,100,3],[100,3,125,45,156,21,186,40],[186,40,145,42,126,84,104,91],[104,91,125,58,75,43,68,76],[68,76,14,45]]},{"scale":0.92324,"origin":[94.2,103.6],"curves":[[26,49,79,62,99,7],[99,7,132,54,160,1,185,45],[185,45,132,30,127,84,104,91],[104,91,122,57,72,34,64,73],[64,73,26,49]]}],"shaders":{"vertex":"layout(location=0) in vec3 startVertex;\nlayout(location=1) in vec3 startSlope;\nlayout(location=2) in vec3 endVertex;\nlayout(location=3) in vec3 endSlope;\nuniform float progress;\nuniform vec2 offset;\nuniform mat3 rotation;\nuniform vec2 lamp;\nuniform float floorDepth;\nuniform float halfSize;\nuniform int pass;\nout vec3 model;\nout vec3 world;\nout vec3 normal;\nout vec3 emitter;\nuniform int material;\n\nvoid main(){\n    // Reflect the relief across z=0. The other wings use the same surface.\n    int wing=gl_InstanceID%3;\n    float c=wing==0?1.0:-.5;\n    float s=wing==0?0.0:(wing==1?.8660254:-.8660254);\n    mat2 turn=mat2(c,s,-s,c);\n    float side=gl_InstanceID<3?1.0:-1.0;\n    vec3 vertex=mix(startVertex,endVertex,progress);\n    vec3 slope=normalize(mix(startSlope,endSlope,progress));\n    model=vec3(turn*vertex.xy+offset,side*vertex.z);\n    world=rotation*model;\n    normal=vec3(turn*slope.xy,side*slope.z);\n    if(pass==2){\n        // Build a height/normal atlas in model space for glass transmission.\n        gl_Position=vec4(model.xy,0.,1.);\n        return;\n    }\n    normal=rotation*normal;\n    if(pass==1||pass==3){\n        vec2 key=mat2(lamp.x,lamp.y,-lamp.y,lamp.x)*vec2(-.49,.72);\n        float gap=max(0.,world.z+floorDepth);\n        vec2 direction=-key*(material==1?1.12:.29);\n        float scope=material==1?.96/1.4/(1.+.09*floorDepth):.96/1.4;\n        vec2 receiver=world.xy+direction*gap;\n        // First project the ordinary silhouette. A second pass redirects\n        // the same triangles through the glass onto the receiving plane.\n        if(pass==3){\n            vec3 incident=normalize(vec3(direction,-1.));\n            vec3 ray=refract(incident,normal,1./1.495);\n            emitter=vec3(receiver*scope*halfSize,-dot(incident,normal));\n            receiver+=gap*(ray.xy/max(.45,-ray.z)-direction)*1.68;\n        }\n        gl_Position=vec4(receiver*scope,0.,1.);\n    }else{\n        gl_Position=vec4(world.xy*.96,-world.z*.64,1.0-world.z*.09);\n    }\n}\n","studio":"uniform int material;\nuniform vec2 lamp;\nuniform float dark;\nuniform float tilt;\nuniform float floorDepth;\nuniform sampler2D shadow;\n\nvec2 orient(vec2 xy) {\n    return mat2(lamp.x,-lamp.y,lamp.y,lamp.x)*xy;\n}\nfloat bell(float x,float width){\n    x/=width;\n    return exp(-x*x);\n}\nvec3 backdrop(vec2 uv) {\n    vec2 p=orient(uv);\n    if(material==1){\n        // Side light falling across a warm grey surface.\n        float x=p.y+.64*p.x;\n        float sun=smoothstep(-.69,-.32,x)-.83*smoothstep(.254,.379,x);\n        float fill=bell(x-.31,.42);\n        float shade=bell(x+.52,.37);\n        vec3 base=vec3(.617,.637,.64)+vec3(.263,.214,.186)*sun-.12*shade+.09*fill;\n        base+=.032*p.y-.052*p.x-.023*dot(p,p);\n        return mix(base,vec3(.121,.129,.138)+.19*sun-.068*shade+.13*fill+.022*p.y-.044*p.x,dark);\n    }\n    // A wide softbox on matte warm grey keeps the silver edges legible.\n    float x=p.y+.60*p.x;\n    float wash=bell(x-.19,.69);\n    float bounce=bell(x+.86,.5);\n    vec3 base=vec3(.633,.632,.617)+vec3(.21,.203,.193)*wash+.025*bounce;\n    base+=.081*p.y-.126*p.x-.019*dot(p,p);\n    return mix(base,vec3(.103,.105,.112)+.193*wash+.068*bounce+.047*p.y-.072*p.x-.011*dot(p,p),dark);\n}\n\n// Sample the same light field through the glass and outside its edges.\nvec3 glassPlate(vec2 uv){\n    vec2 beam=textureLod(shadow,uv*(.5/1.4)+.5,0.).rg;\n    vec3 base=backdrop(uv);\n    float strength=1.-.59*tilt;\n    base*=1.-vec3(.204,.19,.181)*beam.r*strength;\n    base+=vec3(.608,.651,.61)*beam.g*strength;\n    return base;\n}\n\n// Reflect a studio of white scrims, black flags and two narrow strip lights.\n// The apparent position of each reflection varies across the object.\nvec3 studio(vec3 ray,vec3 pos,float blur) {\n    vec3 dir=normalize(ray+pos*.21);\n    vec2 r=orient(dir.xy);\n    float x=r.x,y=r.y,z=dir.z;\n    float h=y+.26*x+.10*z+.06*x*z;\n    float v=x-.38*y;\n    float width=blur+min(.035,fwidth(h)*.35);\n    float l=.31+.14*y;\n    l+=.42*bell(h-.62,.30+blur);\n    l+=.368*bell(h+.43,.28+blur);\n    l-=.31*bell(h-.06,.18+blur);\n    l-=.34*bell(h+.67,.095+width);\n    l+=.72*bell(h-.37,.085+width);\n    l+=.54*bell(h+.32,.047+width);\n    l+=.31*bell(h-.19,.023+width);\n    l+=.75*bell(v+.84,.082+width);\n    l-=.24*bell(v-.75,.142+width);\n    l+=.72*bell(v-.95,.056+width);\n    float rim=smoothstep(.37,.92,-z);\n    l=mix(l,.13+.74*bell(h+.12,.29+width)+.84*bell(h-.47,.13+width),rim);\n    return vec3(max(.008,l))+vec3(.008,.018,.033);\n}\n\n// Soft shoulder and toe keep the dark flags and bright cards legible.\nvec3 silver(vec3 R,vec3 world,float edge) {\n    vec3 light=studio(R,world,.0);\n    float x=orient(R.xy).x;\n    float l=light.g+.045+.125*bell(x-.33,.34)+.18*bell(x+.52,.13)-.056*bell(x+.12,.24);\n    l+=.035*world.z;\n    l+=.19*edge;\n    if(l>.76) l=.76+.255*(1.-exp(-4.35*(l-.76)));\n    return vec3(.997,1.,1.008)*l+vec3(-.008,.0,.019);\n}\n","glass":"// One folded surface atlas describes both halves of the solid. Follow the\n// refracted ray in object space to the far face or back to a curved rim.\nuniform sampler2D surface;\nuniform mat3 rotation;\nvec4 sampleShell(vec3 p){\n    return textureLod(surface,p.xy*.5+.5,0.);\n}\nfloat traverse(inout vec3 p,vec3 d,out vec3 outward){\n    // Bound the search by the two planes containing the entire relief.\n    float limit=min(1.8,(.12-p.z*sign(d.z))/max(.001,abs(d.z)));\n    float lo=0.,hi=limit;\n    for(int i=1;i<=18;i++){\n        float f=float(i)*(1./18.);\n        float t=limit*f*f;\n        vec3 q=p+d*t;\n        if(sampleShell(q).a*.15<=abs(q.z)){hi=t;break;}\n        lo=t;\n    }\n    for(int i=0;i<6;i++){\n        float t=.5*(lo+hi);\n        vec3 q=p+d*t;\n        if(sampleShell(q).a*.15>abs(q.z))lo=t;\n        else hi=t;\n    }\n    p+=d*lo;\n    vec3 n=sampleShell(p).xyz*2.-1.;\n    n.z*=p.z<0.?-1.:1.;\n    outward=normalize(n);\n    return lo;\n}\n\nvec3 transmitted(vec3 origin,vec3 ray){\n    vec2 r=orient(ray.xy);\n    float h=r.y+.36*r.x;\n    float g=r.x-.33*r.y;\n    vec2 screen=(origin.xy+ray.xy*(floorDepth+origin.z)/max(.24,-ray.z))*(.96/(1.+.09*floorDepth));\n    vec3 through=glassPlate(screen);\n    vec3 ceiling=vec3(.061,.070,.073)+vec3(.59,.586,.569)*bell(h-.31,.41);\n    vec3 room=mix(through,ceiling,smoothstep(-.61,.02,ray.z));\n    room*=1.-.91*bell(g+.89,.10)*smoothstep(-.78,-.30,ray.z);\n    room+=vec3(1.04,1.025,1.)*bell(h-.94,.048);\n    room+=vec3(1.,1.01,1.02)*bell(g-.965,.065);\n    room+=vec3(.80,.81,.825)*bell(h+.76,.071)*smoothstep(-.88,.4,ray.z);\n    room*=1.-.67*bell(h+.525,.067)*smoothstep(-1.,-.56,ray.z);\n    room+=vec3(.59,.60,.61)*bell(h-.71,.047);\n    return max(room,vec3(.012));\n}\n\nvec3 crystal(vec3 pos,vec3 V,vec3 N,vec3 R,float facing,vec3 reflection){\n    const float ior=1.495;\n    vec3 dir=transpose(rotation)*refract(-V,N,1./ior);\n    float distanceInGlass=0.;\n    vec3 light=vec3(0.);\n    float weight=1.;\n    for(int i=0;i<4;i++){\n        vec3 outN;\n        distanceInGlass+=traverse(pos,dir,outN);\n        vec3 exitRay=refract(dir,-outN,ior);\n        if(dot(exitRay,exitRay)>.01){\n            vec3 wp=rotation*pos;\n            vec3 travel=rotation*exitRay;\n            float bounce=.04+.96*pow(1.-clamp(dot(outN,exitRay),0.,1.),5.);\n            vec3 tint=exp(-distanceInGlass*vec3(.327,.107,.14));\n            // Treat light still trapped after four bounces as a dark rim.\n    light+=weight*(1.-bounce)*transmitted(wp,travel)*tint;\n            weight*=bounce;\n            if(weight<.05)break;\n        }\n        dir=reflect(dir,outN);\n    }\n    // Treat light still trapped after four bounces as a dark rim.\n    light+=weight*vec3(.051,.09,.082);\n    float F=.04+.96*pow(1.-facing,5.);\n    vec2 r=orient(R.xy);\n    float h=r.y+.31*r.x-.12*R.z;\n    float key=3.03*bell(h-.62,.046)+1.75*bell(h+.497,.023)+2.27*bell(r.x+.82,.027);\n    key+=.39*bell(h+.64,.29)+2.51*bell(r.x-.91,.031);\n    key+=1.28*bell(r.y+.91,.028)+2.16*bell(h+.68,.017)*smoothstep(-.3,.68,r.x);\n    vec3 shine=reflection*.64+vec3(1.,.99,.975)*key;\n    return sqrt(mix(light*light,shine*shine,F));\n}\n","finish":"in vec3 model;\nin vec3 world;\nin vec3 normal;\nout vec4 color;\n\nvoid main(){\n    vec3 N=normalize(normal);\n    vec3 V=normalize(vec3(0.,0.,11.11)-world);\n    vec3 R=reflect(-V,N);\n    float facing=clamp(dot(N,V),0.,1.);\n    vec3 finish;\n    if(material==0) finish=silver(R,world,pow(1.-facing,4.));\n    else finish=crystal(model,V,N,R,facing,studio(R,world,.0));\n    color=vec4(finish,1.);\n}\n"}};
 // A saved URL and back/forward history can reopen a full page from an earlier
 // release. Revalidate just the page fingerprints, never poll or interrupt a film.
 function watchRelease(){
@@ -1109,7 +1155,11 @@ syncThemeButton()
 
 // Offline home links must open the document, not a folder listing.
 for(const link of all('a[href]')){
- if(location.protocol==='file:'&&link.getAttribute('href')==='./')link.href='index.html'
+ if(location.protocol==='file:'){
+  const raw=link.getAttribute('href')
+  if(['./','../','en/'].includes(raw))link.href+='index.html'
+  else if(/^[a-z0-9-]+\.html\?rev=[0-9a-f]{12}$/.test(raw))link.href=raw.split('?')[0]
+ }
  if(!document.body.dataset.accent)continue
  const url=new URL(link.href)
  if(url.origin!==location.origin||url.protocol!==location.protocol)continue
@@ -1191,12 +1241,13 @@ function updateLab(){
   preview.update()
   setView(view)
  }else{
-  canvas.setAttribute('aria-label',contours[version]+' · '+finishes[material].label+'立体标志')
+  canvas.setAttribute('aria-label',contours[version]+' · '+finishes[material].label+(english?' 3D mark':'立体标志'))
   setView(motion.preset())
   playButton.setAttribute('aria-pressed',String(motion.pose.playing))
   $('#orbit span').textContent=motion.pose.playing?'暂停旋转':'自动旋转'
+  playButton.setAttribute('aria-label',$('#orbit span').textContent)
   $('#light-angle').textContent=lamp.value+'°'
-  lamp.setAttribute('aria-valuetext',lamp.value+' 度')
+  lamp.setAttribute('aria-valuetext',lamp.value+(english?' degrees':' 度'))
   redraw()
  }
 }
@@ -1206,7 +1257,7 @@ function updateLab(){
 function prepareMeshes(){
  if(preparing||assets.outlines.every((_,i)=>meshes[i])||!window.Worker||location.protocol==='file:')return
  let worker
- try{worker=new Worker('studies/relief.js')}catch{return}
+ try{worker=new Worker((english?'../':'')+'studies/relief.js')}catch{return}
  preparing=true
  const timeout=setTimeout(finish,2000)
  function finish(){
@@ -1352,6 +1403,75 @@ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
  visible=entry.isIntersecting;lastTime=undefined;redraw()
 }).observe(canvas)
 initLab()
+
+// The links are real, localized documents even with JavaScript disabled.
+// Pass reading position and the visitor's choices only to the adjacent page.
+;(()=>{
+ const link=$('.language'),key='tj.languageSwitch'
+ const blocks=()=>all('#work .piece, #film, #notes>section, #jasper-os>section, #lab, #about')
+ const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-scrub','.af-track input','#af-spread']
+ const buttons=['[data-view]','[data-letter]','[data-tone]','#os-guides','#views button','[data-pass]','[data-take]']
+ link.addEventListener('click',e=>{
+  if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  const url=new URL(link.href)
+  const finish=new URLSearchParams(location.search).get('finish')
+  if(finish)url.searchParams.set('finish',finish)
+  else url.searchParams.delete('finish')
+  url.hash=location.hash
+  link.href=url.href
+  try{localStorage.setItem('tj.language',english?'zh':'en')}catch{}
+  const anchor=innerHeight*.36
+  const state={to:url.pathname,time:Date.now(),buttons:{},sliders:{}}
+  if(scrollY>4){
+   const i=blocks().findIndex(el=>el.getBoundingClientRect().bottom>anchor)
+   if(i!==-1){
+    const r=blocks()[i].getBoundingClientRect()
+    state.read=[i,(anchor-r.top)/Math.max(1,r.height)]
+   }else state.end=true
+  }
+  for(const sel of sliders){
+   const input=$(sel)
+   if(!input||input.hidden||sel==='#balance'&&$('#reset-light').disabled)continue
+   if(sel==='.af-track input'&&!input.dataset.started)continue
+   state.sliders[sel]=input.value
+  }
+  for(const sel of buttons)state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+  state.seam=$('.os-compare')?.getAttribute('aria-valuenow')
+  const film=$('.screening video')
+  if(film){state.position=film.currentTime;state.muted=film.muted}
+  try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
+ })
+ let state
+ try{
+  state=JSON.parse(sessionStorage.getItem(key))
+  if(!state||state.to!==location.pathname||Date.now()-state.time>60000)return
+  sessionStorage.removeItem(key)
+ }catch{return}
+ for(const sel of buttons){
+  const b=all(sel)[state.buttons[sel]]
+  if(b&&!b.hidden&&b.getAttribute('aria-pressed')!=='true')b.click()
+ }
+ for(const sel of sliders){
+  const input=$(sel),v=state.sliders[sel]
+  if(!input||v==null||!Number.isFinite(+v)||v===input.value&&!['#balance','.af-track input'].includes(sel))continue
+  input.value=v
+  input.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ if(state.seam)$('.os-compare')?.dispatchEvent(new CustomEvent('restoreseam',{detail:state.seam}))
+ const film=$('.screening video')
+ if(film){
+  film.muted=!!state.muted
+  if(state.position>0){
+   film.preload='metadata'
+   film.currentTime=state.position
+  }
+ }
+ if(state.read||state.end)requestAnimationFrame(()=>{
+  const r=state.read&&blocks()[state.read[0]]?.getBoundingClientRect()
+  const top=r?scrollY+r.top+r.height*state.read[1]-innerHeight*.36:document.documentElement.scrollHeight
+  window.scrollTo({top,behavior:'instant'})
+ })
+})()
 
 </script>
 </body>
