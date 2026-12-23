@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="认识汤健，也叫 Jasper。左右拨动光源，看同一件雕塑的影子在两面墙之间从 T 变成 J。">
+<meta name="theme-color" content="#f7f6f3">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="关于汤健 · Jasper">
+<meta property="og:description" content="认识汤健，也叫 Jasper。左右拨动光源，看同一件雕塑的影子在两面墙之间从 T 变成 J。">
+<title>关于汤健 · Jasper</title>
+
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDEwMCkgc2NhbGUoMC45MDQ0NykgdHJhbnNsYXRlKC05Ny43IC0xMDEuNikiPjxnIHRyYW5zZm9ybT0icm90YXRlKDAgMTAwIDEwMCkiPjxwYXRoIGQ9Ik0xNCw0NVE3OSw2NSAxMDAsM0MxMjUsNDUgMTU2LDIxIDE4Niw0MEMxNDUsNDIgMTI2LDg0IDEwNCw5MUMxMjUsNTggNzUsNDMgNjgsNzZaIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDEyMCAxMDAgMTAwKSI+PHBhdGggZD0iTTE0LDQ1UTc5LDY1IDEwMCwzQzEyNSw0NSAxNTYsMjEgMTg2LDQwQzE0NSw0MiAxMjYsODQgMTA0LDkxQzEyNSw1OCA3NSw0MyA2OCw3NloiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjQwIDEwMCAxMDApIj48cGF0aCBkPSJNMTQsNDVRNzksNjUgMTAwLDNDMTI1LDQ1IDE1NiwyMSAxODYsNDBDMTQ1LDQyIDEyNiw4NCAxMDQsOTFDMTI1LDU4IDc1LDQzIDY4LDc2WiIvPjwvZz48L2c+PC9zdmc+">
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{scroll-behavior:smooth}
+body{--bg:#f7f6f3;--ink:#171715;--muted:#595952;--line:#17171536;--accent:#815f51;--tile:#e9e8e4;--pad:clamp(24px,4.45vw,96px);margin:0;font:16px/1.5 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+body[data-theme=dark]{--bg:#131417;--ink:#fff;--muted:#c4c4c6;--line:#ffffff45;--accent:#c7a997;--tile:#222429;color-scheme:dark}
+body[data-theme=linen]{--bg:#eee6d8;--tile:#e1d7c6}
+body[data-accent=slate]{--accent:#526b80}
+body[data-accent=olive]{--accent:#656c50}
+body[data-accent=vermillion]{--accent:#cf311c}
+body[data-theme=dark][data-accent=slate]{--accent:#9bb7ce}
+body[data-theme=dark][data-accent=olive]{--accent:#b4bc99}
+body[data-theme=dark][data-accent=vermillion]{--accent:#ff5942}
+body[data-theme=linen][data-accent=slate]{--accent:#50687d}
+body[data-theme=linen][data-accent=olive]{--accent:#61684c}
+::selection{background:var(--accent);color:#fff}
+button,a{font:inherit;color:inherit;padding:0;background:none;text-decoration:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,.sculpture:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+a,button{transition:color .22s}a:hover,button:hover{color:var(--accent)}
+img,svg,canvas{display:block;width:100%}
+svg{fill:currentColor}
+.cover h1,.page-title,h3,p,figure{margin:0;font-weight:400}
+.cover{position:relative;overflow:hidden;display:grid;height:100vh;height:100svh;min-height:360px;grid-template-rows:auto minmax(0,1fr) auto;padding:0 var(--pad) max(4.7vh,26px)}
+.cover:before{position:absolute;inset:0;content:'';pointer-events:none;background:radial-gradient(ellipse 46% 58% at 69% 38%,#fff,transparent),radial-gradient(ellipse 64% 44% at 73% 100%,#c9cfd75e,transparent);z-index:-1}
+[data-theme=dark] .cover:before{background:radial-gradient(ellipse 48% 62% at 70% 47%,#393d45,transparent)}
+[data-theme=linen] .cover:before{opacity:.55}
+header,nav,.brand,.sectionhead,footer,.edge,.rotation,.title,.control,.slider,.disclose{display:flex;align-items:center;justify-content:space-between}
+header{height:clamp(76px,11.8svh,134px);z-index:2;position:relative}
+.brand{font-size:22px;font-weight:500;letter-spacing:-.05em;gap:14px}
+.brand .cn{font-size:15px;letter-spacing:.09em;margin-left:11px;vertical-align:2px}
+#mark{width:42px;color:#000}
+[data-theme=dark] #mark{color:#fff}
+nav{gap:clamp(23px,3.1vw,66px);font-size:15px}
+nav a,.sectionhead a{padding-block:12px}nav a span,.sectionhead span span{margin-right:4px}
+#night{width:44px;height:44px;display:grid;place-items:center;margin-inline:-11px}
+#night svg{width:23px;transition:transform .45s ease}
+[data-theme=dark] #night svg{transform:rotate(180deg)}
+.stage{position:relative;container-type:size;isolation:isolate}
+.cover h1{position:absolute;left:2.3%;width:min(44.4cqw,77cqh);top:49%;transform:translateY(-50%);pointer-events:none}
+.sculpture{position:absolute;left:72.7%;top:49%;width:min(49cqw,99cqh);aspect-ratio:1;transform:translate(-50%,-50%);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sculpture:active{cursor:grabbing}
+.sculpture>*{position:absolute;inset:0;pointer-events:none;height:100%;width:100%}
+.sculpture img{width:87%;height:87%;inset:6.5%}
+.sculpture.ready img{display:none}
+.sculpture:before{content:'';position:absolute;left:15%;bottom:-.3%;width:70%;height:8%;filter:blur(9px);background:radial-gradient(ellipse closest-side,#11172142,transparent)}
+.thread{overflow:visible;color:var(--accent);fill:none}
+.thread path{stroke:currentColor;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.thread circle{fill:currentColor}
+.edge{align-items:flex-end;position:relative;z-index:2}
+.feature{display:block;min-width:clamp(204px,17vw,302px)}
+.caption{font-size:14px;display:flex;align-items:center;gap:10px;color:var(--muted)}
+.title{margin-top:4px;font:normal clamp(30px,2.65vw,46px)/1.1 'Times New Roman',serif;letter-spacing:-.055em;justify-content:flex-start;gap:.16em}
+.cross{position:relative;display:inline-block;width:18px;height:18px;margin-left:24px;transition:transform .36s}
+.cross:before,.cross:after{content:'';background:currentColor;position:absolute;width:100%;height:1.5px;top:calc(50% - .75px);left:0}
+.cross:after{transform:rotate(90deg)}
+.feature:hover .cross,.disclose[aria-expanded=true] .cross{transform:rotate(135deg)}
+.rotation{gap:18px;font-size:14px}
+.instruction,.touch-hint{color:var(--muted)}
+.touch-hint{display:none}
+#degree{font-variant-numeric:tabular-nums;border-left:1px solid var(--line);padding-left:18px;font-family:ui-monospace,'SF Mono',monospace;min-width:56px}
+#play{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+#play svg{width:18px}
+#play[data-playing=true] .play,#play[data-playing=false] .pause{display:none}
+.section,footer{margin:0 var(--pad);border-top:1px solid var(--line)}
+.section{padding:0 0 clamp(72px,9vw,155px)}
+.sectionhead{min-height:89px;margin-bottom:clamp(20px,3.4vw,65px);font-size:15px}
+.sectionhead>a,footer{font-size:14px;color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:0 2.4%;max-width:1640px;margin:auto}
+.story{max-width:580px}
+.page-title{font:normal clamp(64px,7.6vw,136px)/.98 'Times New Roman',serif;letter-spacing:-.073em;margin-bottom:18px}
+h3{font-size:20px;margin-bottom:28px}
+p{font-size:16px;color:var(--muted);line-height:1.95}
+p+p{margin-top:1em}
+.case{position:relative;aspect-ratio:1.17;overflow:hidden;display:grid;place-items:center;background:var(--tile)}
+.case img{position:absolute;width:72%;height:81%;object-fit:contain}
+.labart{aspect-ratio:1}
+.labart img{width:100%;height:100%}
+.switch{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.switch button{font-size:15px;min-height:44px;color:var(--muted);border-bottom:1px solid transparent}
+.switch button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+.switch button:hover{color:var(--accent)}
+.disclose{border-bottom:1px solid var(--ink);padding:14px 0;margin-top:26px}
+.marks{display:grid;grid-template-columns:1fr 1fr;margin:5vw 0 18px}
+.marks figure{background:#fff;color:#000;text-align:center;padding:4vw 0 24px;font-size:14px}
+.marks figure:last-child{background:#0a0a0a;color:white}
+.marks svg{width:40%;max-width:270px;margin:0 auto 2.3vw}
+.control{justify-content:flex-start;gap:32px;border-bottom:1px solid var(--line);padding:6px 0}
+.control>span{font-size:14px;flex:none;color:var(--muted)}
+#labcontrols{margin:28px 0 15px}
+.letters svg{width:60%;max-height:85%;fill:var(--ink)}
+.slider{margin-top:12px;gap:20px}
+.slider button{font:italic 32px 'Times New Roman',serif;width:44px;height:48px}
+#turn{width:100%;cursor:ew-resize;accent-color:var(--accent);min-height:36px}
+footer{min-height:clamp(64px,8svh,86px);font-size:13px;padding-bottom:env(safe-area-inset-bottom)}
+.page-tools{display:flex;align-items:center;justify-content:flex-end;gap:clamp(18px,2vw,34px);min-height:clamp(44px,5.8svh,68px);margin:0 var(--pad);font-size:14px}
+.page-tools :is(button,a){display:inline-flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap}
+.page-tools .back-to-work{margin-right:auto}
+.home-link svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#paper:before{content:'';width:13px;height:15px;border:1px solid #17171566;background:#eee6d8;border-radius:2px}
+#paper[data-next=white]:before{background:#f7f6f3}
+[data-theme=dark] #paper:before{border-color:#ffffff80}
+@media(max-width:420px){
+ .page-tools{font-size:13px;gap:15px}
+ .page-tools :is(button,a){gap:5px}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ body{--pad:5.35vw}
+ .cover{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+ header{height:clamp(64px,9svh,98px)}
+ .brand{font-size:18px;gap:8px}
+ #mark{width:33px}
+ .brand .cn{font-size:14px;margin-left:8px}
+ nav{gap:clamp(14px,4.2vw,35px);font-size:14px}
+ nav a span{display:none}
+ #night{margin-right:-12px}
+ #night svg{width:21px}
+ .cover h1{width:min(81cqw,46cqh);left:0;top:18.5%}
+ .sculpture{width:min(95cqw,66cqh);top:66.5%;left:52%}
+ .thread path{stroke-width:.9}
+ .feature{min-width:0}.caption{font-size:13px;gap:6px}
+ .title{font-size:29px;margin-top:1px}
+ .cross{margin-left:15px;width:15px;height:15px}
+ .rotation{gap:10px}
+ #degree{font-size:13px}
+ #play{width:44px;height:44px}
+ .sectionhead{min-height:68px;margin-bottom:26px}
+ .pair{display:flex;flex-direction:column;gap:30px;padding:0;align-items:stretch}
+ .reverse{flex-direction:column-reverse}
+ .page-title{font-size:clamp(54px,14vw,92px);margin-bottom:12px}
+ h3{margin-bottom:18px;font-size:18px}
+ .section{padding-bottom:54px}
+ .disclose{margin-top:15px}
+ .control{gap:20px}
+ .switch{column-gap:15px}
+ .marks figure{padding:32px 0 18px;font-size:13px}
+ .marks svg{width:59%;margin-bottom:20px}
+ #labcontrols{margin:12px 0}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5),(pointer:coarse){
+ .sculpture{touch-action:pan-y pinch-zoom}
+ .instruction,.rotation:not([data-explored]) #degree{display:none}
+ .rotation:not([data-explored]) .touch-hint{display:inline;white-space:nowrap}
+ #degree{border:0;padding:0;min-width:0}
+}
+@media(max-width:370px){.brand .cn{display:none}nav{gap:13px}.caption{font-size:12px}}
+@media(max-height:550px) and (orientation:landscape){
+ .cover{min-height:250px;padding-bottom:max(clamp(10px,4svh,16px),env(safe-area-inset-bottom))}
+ header{height:clamp(48px,15svh,56px)}
+ .cover h1{width:min(42cqw,84cqh);top:50%;left:1%}
+ .sculpture{width:min(47cqw,100cqh);left:73%;top:50%}
+ .title{font-size:24px}
+ .brand{font-size:16px}#mark{width:30px}
+ .caption{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+/* One document per destination. Only longer articles need vertical scrolling. */
+#mark svg:last-child,[data-theme=dark] #mark svg:first-child{display:none}
+[data-theme=dark] #mark svg:last-child{display:block}
+nav [aria-current]{color:var(--accent);position:relative}
+nav [aria-current]:after{content:"";position:absolute;bottom:5px;left:0;right:0;height:1px;background:currentColor}
+main>header{position:sticky;top:0;z-index:5;background:var(--bg);margin:0;padding:0 var(--pad);height:clamp(72px,10svh,105px)}
+main>header:after{content:"";position:absolute;inset:auto var(--pad) 0;height:1px;background:var(--line)}
+main>.section{border-top:0;padding-top:clamp(9px,1.6svh,28px);padding-bottom:clamp(50px,8svh,96px)}
+body:not([data-page=home]) main{min-height:100svh;display:flex;flex-direction:column}
+body:not([data-page=home]) footer{margin-top:auto}
+main>.section :is(a,button,input,[id]){scroll-margin-block-start:116px}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ main>header{height:clamp(64px,9svh,88px)}
+ main>.section{padding-top:8px}
+ .page-tools{min-height:44px}
+ main>.section :is(a,button,input,[id]){scroll-margin-block-start:95px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+}
+@media(max-height:550px) and (orientation:landscape){
+ main>.section{padding-top:4px}
+}
+
+main>#about{padding-bottom:clamp(32px,4.5vw,94px)}
+.portrait{max-width:1640px;margin:auto;padding-left:2.14%;display:grid;grid-template-columns:minmax(0,1fr) 56%;grid-template-areas:"name art" "copy art";column-gap:6.5%;align-items:center}
+.signature{grid-area:name;align-self:end}
+.signature .page-title{font-size:clamp(50px,7.9vw,144px);margin:0;white-space:nowrap}
+.signature button{letter-spacing:inherit}
+.signature button:focus-visible{outline-offset:max(4px,.07em)}
+#about [data-lamp]{-webkit-tap-highlight-color:transparent}
+#about .intro span{white-space:nowrap}
+.signature h2{margin:clamp(12px,1.65vw,26px) 0 0;font-size:clamp(16px,1.87vw,22px);font-weight:400}
+.signature h2 span{color:var(--accent);padding-inline:.65em;font-weight:300}
+#about .intro{grid-area:copy;align-self:start;margin-top:clamp(22px,3.5vw,54px);font-size:clamp(16px,1.25vw,20px);line-height:1.91;text-wrap:balance;max-width:27em}
+.installation{grid-area:art;min-width:0}
+.light-stage{position:relative;aspect-ratio:1120/790;isolation:isolate;background:var(--tile);cursor:ew-resize;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.light-stage>*{position:absolute;inset:0;width:100%;height:100%;margin:0;pointer-events:none}
+#balance{opacity:0}
+.light-stage:has(:focus-visible){outline:2px solid var(--accent);outline-offset:4px}
+#light-print,#light-print:before,#light-print:after{background-size:100% 100%}
+#light-print{background-image:url('projections/dual.webp')}
+#light-print[data-sides]:before,#light-print[data-sides]:after{content:'';position:absolute;inset:0}
+#light-print:before{background-image:url('projections/t.webp');opacity:var(--t,0)}
+#light-print:after{background-image:url('projections/j.webp');opacity:var(--j,0)}
+[data-theme=dark] #light-print{background-image:url('projections/dual-dark.webp')}
+[data-theme=dark] #light-print:before{background-image:url('projections/t-dark.webp')}
+[data-theme=dark] #light-print:after{background-image:url('projections/j-dark.webp')}
+.installation figcaption,.installation button,.light-hint{display:flex;align-items:center;gap:9px}
+.installation figcaption{margin-top:5px;justify-content:space-between;font-size:clamp(14px,1.15vw,16px)}
+.installation button{min-height:44px;min-width:44px;justify-content:center}
+.installation i{font:italic clamp(26px,2.5vw,34px)/1 'Times New Roman',serif}
+#about [data-lit=true]{color:var(--accent)}
+.installation [aria-pressed=true] i{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.installation .light-hint{gap:7px;color:var(--muted);font-size:14px;padding-inline:6px}
+.light-hint:disabled{cursor:inherit;opacity:1;-webkit-text-fill-color:currentColor}
+.light-hint:enabled:hover{color:var(--accent)}
+.light-hint svg{width:26px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.light-hint span,.light-hint:disabled svg:last-of-type,.light-hint:enabled svg:first-of-type{display:none}
+.light-hint:disabled span:first-of-type,.light-hint:enabled span:last-child{display:inline}
+.installation:has(#balance:focus-visible) .light-hint:disabled span:first-of-type{display:none}
+.installation:has(#balance:focus-visible) .light-hint:disabled span:nth-of-type(2){display:inline}
+#light-help{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(min-width:761px) and (min-aspect-ratio:3/2){
+ main>#about{padding-bottom:clamp(22px,4.6svh,76px)}
+ .portrait{max-width:clamp(960px,155svh,1640px)}
+ .signature .page-title{font-size:min(7.9vw,max(76px,13.4svh),144px)}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ main>#about{padding-bottom:clamp(30px,7.7vw,60px)}
+ .portrait{padding:0;grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "art" "copy";max-width:640px}
+ .signature{display:flex;gap:0 4vw;align-items:baseline;flex-wrap:wrap;margin-bottom:5.7%}
+ .signature .page-title{font-size:clamp(42px,13.3vw,88px)}
+ .signature h2{margin:0;font-size:clamp(14px,3.9vw,18px)}
+ .signature h2 span{padding-inline:.3em}
+ #about .intro{margin-top:4%;line-height:1.82;max-width:none}
+ .installation figcaption{margin-top:1px}
+}
+@media(max-width:539px) and (min-height:720px){
+ main>#about{padding-top:1.5svh}
+ .signature{margin-bottom:3.8svh}
+ #about .intro{margin-top:3.8svh}
+}
+@media(max-height:550px) and (orientation:landscape) and (min-width:540px),(min-width:540px) and (max-width:760px) and (orientation:landscape){
+ main>#about{padding:4px 0 24px}
+ .portrait{padding:0;max-width:clamp(510px,263svh - 302px,980px);grid-template-areas:"name art" "copy art";grid-template-columns:minmax(0,1fr) 53%;column-gap:5%}
+ .signature{display:block;margin:0}
+ .signature .page-title{font-size:clamp(41px,7.8vw,74px)}
+ .signature h2{font-size:15px;margin-top:6px}
+ #about .intro{margin-top:14px;line-height:1.67;font-size:clamp(14px,1.95vw,16px)}
+ .installation figcaption{margin:0;font-size:14px}
+}
+@media(max-height:550px) and (orientation:landscape) and (min-width:540px){
+ main>header{height:48px}
+}
+@media(min-width:540px) and (max-width:760px) and (orientation:portrait) and (max-height:760px){
+ .portrait{max-width:min(100%,125svh - 286px)}
+}
+</style>
+</head>
+<body data-page="about">
+<script>// Apply saved colours before the first visible element on every page.
+const previewTone=new URLSearchParams(location.search).get('accent')
+if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
+let paper=0,dark=false
+function applyTheme(){
+ document.body.dataset.theme=dark?'dark':paper?'linen':'light'
+ document.querySelector('meta[name="theme-color"]').content=dark?'#131417':paper?'#eee6d8':'#f7f6f3'
+}
+function restoreTheme(){
+ try{
+  paper=Number(localStorage.getItem('tj.paper')==='1')
+  dark=localStorage.getItem('tj.dark')==='true'
+ }catch{}
+ applyTheme()
+}
+restoreTheme()
+</script>
+<main>
+<header>
+<a class="brand" href="./" aria-label="汤健的作品集首页"><span id="mark"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.90447) translate(-97.7 -101.6)"><g transform="rotate(0 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(120 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(240 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g></g></svg><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.92324) translate(-94.2 -103.6)"><g transform="rotate(0 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(120 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(240 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g></g></svg></span><span>Jasper<span class="cn">汤健</span></span></a>
+<nav aria-label="主导航">
+<a href="work.html"><span>Work</span> 作品</a>
+<a href="lab.html"><span>Lab</span> 实验</a>
+<a aria-current="page" href="about.html"><span>About</span> 关于</a>
+<button id="night" aria-label="切换深浅色" title="切换深浅色" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.5a9.5 9.5 0 0 1 0 19Z"/></svg></button>
+</nav>
+</header>
+<div class="page-tools" role="group" aria-label="页面操作">
+
+<button id="paper" type="button">切换至亚麻</button>
+<a class="home-link" href="./"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h10a4 4 0 0 1 0 8h-2M7 4 3 8l4 4"/></svg>回到首页</a>
+</div>
+<section class="section" id="about">
+<div class="portrait">
+<div class="signature">
+<h1 class="page-title" aria-label="Tang Jian"><button type="button" data-lamp="-100" aria-controls="balance" aria-label="Tang，照亮左侧的 T">Tang</button> <button type="button" data-lamp="100" aria-controls="balance" aria-label="Jian，照亮右侧的 J"><i>Jian</i></button></h1>
+<h2>汤健 <span>/</span> Jasper</h2>
+</div>
+<p class="intro">我喜欢看一件衣服的剪裁，也喜欢看一束光<span>怎样改变</span>物体的轮廓。最近我开始<span>用 AI 做作品</span>，把这些观察做成能用<span>手指拨动</span>的东西。</p>
+<figure class="installation">
+<div class="light-stage">
+<div id="light-print" aria-hidden="true"></div>
+<canvas id="projection" aria-hidden="true" hidden></canvas>
+<input type="range" id="balance" min="-100" max="100" step="1" value="0" aria-label="投影光源角度" aria-describedby="light-help">
+</div>
+<span id="light-help">左右拖动光源，影子从左墙的 T 转到右墙的 J。点击姓名或字母切换，再点一次恢复双灯。左右方向键调光，按住 Shift 键微调，空格或回车恢复双灯。</span>
+<figcaption>
+<button type="button" data-lamp="-100" aria-label="T，汤，照亮左侧" aria-controls="balance"><i>T</i>汤</button>
+<button type="button" class="light-hint" id="reset-light" aria-controls="balance" disabled>
+<svg viewBox="0 0 32 16" aria-hidden="true"><path d="M6 4 2 8l4 4M26 4l4 4-4 4M2 8h9m10 0h9"/><circle cx="16" cy="8" r="2.2"/></svg>
+<svg viewBox="0 0 32 16" aria-hidden="true"><circle cx="10" cy="8" r="5"/><circle cx="22" cy="8" r="5"/></svg>
+<span>左右拖动光源</span><span>方向键调光</span><span>恢复双灯</span>
+</button>
+<button type="button" data-lamp="100" aria-label="J，健，照亮右侧" aria-controls="balance">健<i>J</i></button>
+</figcaption>
+</figure>
+</div>
+</section>
+<footer>© 2026 汤健</footer>
+</main>
+<script>
+const assets={"fragment":"#version 300 es\nprecision highp float;\nuniform highp sampler2D plaster, silver, visibility;\nuniform vec2 resolution;\nuniform float seam, night;\nuniform mat3x2 leftPlane, rightPlane, fillPlane;\n// Coordinates in the room / metal atlas, the second lamp intensity and side.\nuniform vec3 lighting;\n// Lamp-space silhouette, main and return shadow strengths.\nuniform vec3 occlusion;\nout vec4 color;\n\nvec2 tile(float index, float columns, vec2 uv) {\n    return (vec2(mod(index, columns), floor(index / columns)) + uv) / columns;\n}\n\n// Only the incident light is interpolated in camera space. The solid and\n// camera stay fixed and the projected contour is positioned in lamp space.\nvec4 response(highp sampler2D atlas, vec2 uv) {\n    float i = min(22., floor(lighting.x));\n    vec4 a = texture(atlas, tile(i, 5., uv));\n    vec4 b = texture(atlas, tile(i + 1., 5., uv));\n    vec4 pair = texture(atlas, tile(24., 5., uv));\n    return mix(mix(a, b, lighting.x - i), pair, lighting.y);\n}\nfloat shade(float pose, vec2 lampUV) {\n    vec2 uv = clamp(lampUV, .012, .988);\n    float i = min(62., floor(pose));\n    float a = textureLod(visibility, tile(i, 8., uv), 0.).r;\n    float b = textureLod(visibility, tile(i + 1., 8., uv), 0.).r;\n    return 1. - mix(a, b, pose - i);\n}\nvoid main() {\n    vec2 uv = gl_FragCoord.xy / resolution;\n    uv.y = 1. - uv.y;\n    vec3 p = vec3(uv, 1.);\n    bool right = uv.x > seam;\n    vec2 point = right ? rightPlane * p : leftPlane * p;\n    float shadow = occlusion.y * shade(occlusion.x, point);\n    if (occlusion.z > .0001 && right == (lighting.z > .5))\n        shadow += occlusion.z * shade(63. * lighting.z, fillPlane * p);\n\n    vec3 room = response(plaster, clamp(uv, .002, .998)).rgb;\n    room *= 1. - min(.79, shadow);\n    room = mix(room, room * .59 + vec3(.018, .023, .038), night);\n    // The satin finish and bevel are captured separately with premultiplied alpha.\n    vec2 local = (uv * vec2(2240.,1580.) - vec2(804.,488.)) / vec2(672.,800.);\n    vec4 object = response(silver, clamp(local, .007, .993));\n    object.rgb *= mix(vec3(1.), .91 + .089 * object.rgb, night);\n    // A stationary, sub-code-value dither keeps broad plaster gradients quiet.\n    float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715))));\n    color = vec4(room * (1. - object.a) + object.rgb + (grain - .5) / 255., 1.);\n}\n","large":["projections/room.webp","projections/silver.webp","projections/occlusion.webp"],"small":["projections/room-small.webp","projections/silver-small.webp","projections/occlusion-small.webp"]};
+// Fixed orthographic camera and two perpendicular walls, in the film's metres.
+const lightRig={height:3.395363677,cx:.14,cz:.223,tilt:.2168,left:-1.83,right:2.21}
+const wallSeam=.5+((lightRig.left+lightRig.right)*Math.SQRT1_2-lightRig.cx)/(lightRig.height*1120/790)
+
+// Each receiver is planar. Reconstruct its world point, then project it into
+// the moving lamp's own coordinates. Both matrices agree at the wall corner.
+function lampPlane(angle,right){
+ const {height,cx,cz,tilt,left:L,right:R}=lightRig
+ const a=angle*Math.PI/2,c=Math.cos(a),s=Math.sin(a)
+ const slope=Math.tan((1.14-.69*Math.sin(Math.PI*angle))*Math.PI/180)
+ function at(u,v){
+  const axis=(cx+(u-.5)*height*1120/790)*Math.SQRT2
+  const x=right?axis-R:L,y=right?R:axis-L
+  const z=(cz+(.5-v)*height-Math.sin(tilt)*(y-x)*Math.SQRT1_2)/Math.cos(tilt)
+  return [.5+.5*(s*x+c*y),.5-.5*(z-slope*(c*x-s*y))]
+ }
+ const [x,y]=at(0,0),[u,v]=at(1,0),[r,t]=at(0,1)
+ return [u-x,v-y,r-x,t-y,x,y]
+}
+
+// The original light studies are closer together near the end stops and
+// along the brightest reflection. Index 24 is the two-lamp resting exposure.
+const lightAngles=[0,3,6,9,12,15,17,19,21,23,25,27,28,30,32,34,36,38,40,43,46,49,52,55]
+ .map(n=>{const f=n/55;return f*f*(3-2*f)})
+// Invert the projection of the centre of the crossbar (model X = .395).
+// This keeps the head of the shadow under the fingertip on both walls.
+function angleAt(u){
+ const {height,cx,left,right}=lightRig
+ const axis=(cx+(u-.5)*height*1120/790)*Math.SQRT2
+ const x=u<wallSeam?left:axis-right,y=u<wallSeam?axis-left:right
+ return Math.max(0,Math.min(1,Math.atan2(y,.395-x)*2/Math.PI))
+}
+const fillPlanes=[lampPlane(0,false),lampPlane(1,true)]
+function projectLight(angle,duo,other){
+ let i=0
+ while(i<22&&angle>lightAngles[i+1])i++
+ const pose=i+(angle-lightAngles[i])/(lightAngles[i+1]-lightAngles[i])
+ const distance=Math.abs(angle-.5)
+ const strength=.598+.10*Math.exp(-distance*distance/.011)+(.080+.045*angle)*4*distance*distance
+ const dimmed=other ? .527 : .576
+ return {
+  pose,duo,other,
+  left:lampPlane(angle,false),right:lampPlane(angle,true),extra:fillPlanes[other],
+  profile:63*angle,primary:strength*(1-duo)+dimmed*duo,secondary:duo*(other ? .576 : .527)
+ }
+}
+
+function projectionRenderer(canvas,fragment,images,software=false){
+ // File previews cannot upload local images as WebGL textures. Canvas uses
+ // exactly the same two planes, model, and light directions without a server.
+ const gl=software||location.protocol==='file:' ? null : canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,failIfMajorPerformanceCaveat:true})
+ const paint=gl?projectionGL(gl,fragment,images):projection2D(canvas,images)
+ if(!paint)throw Error('无法创建光影画布')
+ return function draw(angle,duo,other,dark,width){
+  const height=Math.round(width*790/1120)
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+  paint(projectLight(angle,duo,other),dark,width,height)
+ }
+}
+function projectionGL(gl,fragment,images){
+ const program=gl.createProgram()
+ function attach(type,source){
+  const shader=gl.createShader(type)
+  gl.shaderSource(shader,source)
+  gl.compileShader(shader)
+  gl.attachShader(program,shader)
+  gl.deleteShader(shader)
+ }
+ attach(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.);}')
+ attach(gl.FRAGMENT_SHADER,fragment)
+ gl.linkProgram(program)
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS)){
+  const log=gl.getAttachedShaders(program).map(s=>gl.getShaderInfoLog(s))
+  throw Error([...log,gl.getProgramInfoLog(program)].join('\n'))
+ }
+ gl.useProgram(program)
+ const u={}
+ for(const key of ['resolution','seam','night','leftPlane','rightPlane','fillPlane','lighting','occlusion']){
+  u[key]=gl.getUniformLocation(program,key)
+ }
+ gl.uniform1f(u.seam,wallSeam)
+ gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true)
+ const samplers=['plaster','silver','visibility']
+ images.forEach((image,i)=>{
+  gl.activeTexture(gl.TEXTURE0+i)
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,i===1?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR)
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image)
+  if(i===1)gl.generateMipmap(gl.TEXTURE_2D)
+  gl.uniform1i(gl.getUniformLocation(program,samplers[i]),i)
+ })
+ if(gl.getError()!==gl.NO_ERROR)throw Error('灯光分层未能载入')
+ return (f,dark,w,h)=>{
+  gl.viewport(0,0,w,h)
+  gl.uniform2f(u.resolution,w,h)
+  gl.uniform1f(u.night,dark?1:0)
+  gl.uniformMatrix3x2fv(u.leftPlane,false,f.left)
+  gl.uniformMatrix3x2fv(u.rightPlane,false,f.right)
+  gl.uniformMatrix3x2fv(u.fillPlane,false,f.extra)
+  gl.uniform3f(u.lighting,f.pose,f.duo,f.other)
+  gl.uniform3f(u.occlusion,f.profile,f.primary,f.secondary)
+  gl.drawArrays(gl.TRIANGLES,0,3)
+ }
+}
+
+// Canvas path for local files or devices without WebGL 2. Blend only the
+// small lighting maps. The cast itself is drawn through each inverse matrix.
+function projection2D(canvas,[room,metal,mask]){
+ const ctx=canvas.getContext('2d',{alpha:false})
+ if(!ctx)return null
+ function layer(image,cols){
+  const sheet=document.createElement('canvas')
+  const w=sheet.width=image.width/cols,h=sheet.height=image.height/cols
+  const c=sheet.getContext('2d')
+  function add(i,weight){
+   if(weight<=0)return
+   c.globalAlpha=weight
+   c.drawImage(image,i%cols*w,Math.floor(i/cols)*h,w,h,0,0,w,h)
+  }
+  return (pos,duo=0)=>{
+   const n=Math.floor(pos),v=pos-n
+   c.clearRect(0,0,w,h)
+   c.globalCompositeOperation='lighter'
+   add(n,(1-v)*(1-duo));add(n+1,v*(1-duo));add(24,duo)
+   return sheet
+  }
+ }
+ const walls=layer(room,5),solid=layer(metal,5),silhouette=layer(mask,8)
+ function cast(sheet,matrix,right,strength,w,h){
+  const [a,b,c,d,x,y]=matrix,k=a*d-b*c
+  // A grazing lamp misses this wall entirely. Skip near-singular transforms.
+  if(Math.abs(k)<.001||(right?a*wallSeam+x>1:a*wallSeam+x<0))return
+  const seam=Math.round(w*wallSeam)
+  ctx.save()
+  ctx.beginPath()
+  ctx.rect(right?seam:0,0,right?w-seam:seam,h)
+  ctx.clip()
+  ctx.globalCompositeOperation='multiply'
+  ctx.globalAlpha=strength
+  ctx.setTransform(w*d/k,-h*b/k,-w*c/k,h*a/k,w*(c*y-d*x)/k,h*(b*x-a*y)/k)
+  ctx.drawImage(sheet,0,0,1,1)
+  ctx.restore()
+ }
+ return (f,dark,w,h)=>{
+  ctx.drawImage(walls(f.pose,f.duo),0,0,w,h)
+  const shade=silhouette(f.profile)
+  cast(shade,f.left,false,f.primary,w,h)
+  cast(shade,f.right,true,f.primary,w,h)
+  if(f.secondary)cast(silhouette(f.other*63),f.extra,f.other,f.secondary,w,h)
+  if(dark){
+   ctx.fillStyle='rgba(11,14,24,.41)'
+   ctx.fillRect(0,0,w,h)
+  }
+  ctx.drawImage(solid(f.pose,f.duo),804*w/2240,488*h/1580,672*w/2240,800*h/1580)
+ }
+}
+
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+function showChoices(){
+ $('#night').setAttribute('aria-pressed',String(dark))
+ const control=$('#paper')
+ if(control){
+  control.textContent=paper?'切换至冷白':'切换至亚麻'
+  control.dataset.next=paper?'white':'linen'
+ }
+}
+function paint(){
+ applyTheme()
+ showChoices()
+ try{localStorage.setItem('tj.paper',paper);localStorage.setItem('tj.dark',dark)}catch{}
+}
+$('#night').onclick=()=>{dark=!dark;paint()}
+if($('#paper'))$('#paper').onclick=()=>{dark=false;paper=1-paper;paint()}
+showChoices()
+
+// Offline home links must open the document, not a folder listing.
+for(const link of all('a[href]')){
+ if(location.protocol==='file:'&&link.getAttribute('href')==='./')link.href='index.html'
+ if(!document.body.dataset.accent)continue
+ const url=new URL(link.href)
+ if(url.origin!==location.origin||url.protocol!==location.protocol)continue
+ url.searchParams.set('accent',document.body.dataset.accent)
+ link.href=url.href
+}
+window.addEventListener('pageshow',event=>{
+ if(!event.persisted)return
+ restoreTheme()
+ showChoices()
+})
+
+const stage=$('.light-stage'),canvas=$('#projection'),proof=$('#light-print')
+const balance=$('#balance'),lights=all('[data-lamp]'),resetLight=$('#reset-light')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let surface=canvas
+let target=0,paired=true,frame=0,drag=null,render=null,images,visible=true
+// The idle pair and a single lamp aimed at 45 degrees are distinct states.
+let angle=0,duo=1,other=1,turn=null,fade=null
+
+function labelLights(){
+ balance.value=String(target)
+ const solo=target===-100?'左墙 T':target===100?'右墙 J':'光源角度 '+Math.round((target+100)*.45)+' 度'
+ balance.setAttribute('aria-valuetext',paired?'两侧同亮':solo)
+ resetLight.disabled=paired
+ for(const b of lights){
+  const side=Number(b.dataset.lamp)
+  b.dataset.lit=String(!paired&&side*target>0)
+  b.setAttribute('aria-pressed',String(!paired&&side===target))
+ }
+}
+function cue(start,end,ms){
+ return start===end||reduced.matches||!ms?null:{start,end,ms}
+}
+function advance(cue,now){
+ if(cue.t0==null)cue.t0=now-1000/60
+ const u=Math.min(1,Math.max(0,(now-cue.t0)/cue.ms))
+ return u===1||reduced.matches?cue.end:cue.start+(cue.end-cue.start)*u*u*(3-2*u)
+}
+function aim(value,animated=false,gesture=null){
+ const next=Math.max(0,Math.min(1,(value+100)/200))
+ // The slider reports whole steps. A finger can stop between those steps.
+ target=next===0?-100:next===1?100:Math.max(-99,Math.min(99,Math.round(value)))
+ if(paired&&duo===1){
+  angle=gesture?gesture.source:(next<.5?0:1)
+  other=1-angle
+ }
+ if(paired){
+  fade=cue(duo,0,animated?400:175)
+  if(!fade)duo=0
+ }
+ paired=false
+ // On a grab away from the existing shadow, pick it up briefly, then
+ // follow the pointer without damping. A new drag interrupts a button turn.
+ if(gesture&&turn?.finger===gesture)turn.end=next
+ else{
+  const gap=Math.abs(angle-next)
+  const pickup=gesture?.first&&gap>.055
+  turn=cue(angle,next,animated?210+710*gap:pickup?155:0)
+  if(turn&&gesture)turn.finger=gesture
+  if(!turn)angle=next
+ }
+ labelLights()
+ redraw()
+}
+function restoreLights(){
+ if(paired)return
+ if(document.activeElement===resetLight)balance.focus({preventScroll:true})
+ paired=true
+ target=0
+ if(duo===0)other=angle<.5?1:0
+ const end=1-other
+ turn=cue(angle,end,250+600*Math.abs(angle-end))
+ fade=cue(duo,1,420+360*Math.abs(angle-end))
+ if(!turn)angle=end
+ if(!fade)duo=1
+ labelLights()
+ redraw()
+}
+function redraw(){
+ if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(drawLight)
+}
+function showPrint(error){
+ if(error)console.warn('光影装置使用备用画面',error)
+ render=null
+ surface.hidden=true
+ proof.hidden=false
+ redraw()
+}
+function drawLight(now){
+ frame=0
+ if(!visible||document.hidden||!stage.clientWidth)return
+ if(turn){angle=advance(turn,now);if(angle===turn.end)turn=null}
+ if(fade){duo=advance(fade,now);if(duo===fade.end)fade=null}
+ if(render){
+  try{
+   const width=Math.min(1792,Math.round(stage.clientWidth*Math.min(2.5,window.devicePixelRatio||1)))
+   render(angle,duo,other,document.body.dataset.theme==='dark',width)
+   surface.hidden=false
+   proof.hidden=true
+  }catch(error){if(surface===canvas)startProjection(true);else showPrint(error)}
+ }
+ if(!render){
+  if(duo<1)proof.dataset.sides=''
+  proof.style.setProperty('--t',Math.max(0,1-2*angle)*(1-duo))
+  proof.style.setProperty('--j',Math.max(0,2*angle-1)*(1-duo))
+ }
+ if(turn||fade)redraw()
+}
+function startProjection(software=false){
+ if(!images)return
+ try{
+  // A canvas with a lost WebGL context cannot be reused for 2D drawing.
+  const next=software?document.createElement('canvas'):canvas
+  const draw=projectionRenderer(next,assets.fragment,images,software)
+  if(surface!==canvas)surface.remove()
+  if(software){
+   next.setAttribute('aria-hidden','true')
+   stage.append(next)
+   canvas.hidden=true
+  }
+  surface=next
+  render=draw
+  redraw()
+ }catch(error){
+  if(!software)startProjection(true)
+  else showPrint(error)
+ }
+}
+function loadMap(url){
+ return new Promise((resolve,reject)=>{
+  const image=new Image()
+  image.onload=()=>resolve(image)
+  image.onerror=()=>reject(Error('无法加载 '+url))
+  image.src=url
+ })
+}
+
+for(const b of lights)b.onclick=()=>{
+ const side=Number(b.dataset.lamp)
+ if(!paired&&target===side)restoreLights()
+ else aim(side,true)
+}
+resetLight.onclick=restoreLights
+balance.oninput=()=>aim(Number(balance.value))
+balance.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='ArrowDown'){
+  e.preventDefault()
+  const sign=e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:1
+  if(paired)aim(sign*100,true)
+  else aim(target+sign*(e.shiftKey?1:10))
+ }else if(e.key==='Home'||e.key==='End'){
+  e.preventDefault()
+  aim(e.key==='Home'?-100:100,true)
+ }else if(e.key===' '||e.key==='Enter'){
+  e.preventDefault()
+  restoreLights()
+ }
+}
+
+// Touch targets follow the actual shadows, well inside the picture edges.
+function steer(x){
+ const rect=stage.getBoundingClientRect()
+ const u=(x-rect.left)/rect.width
+ if(drag.first){
+  const start=(drag.x-rect.left)/rect.width
+  drag.source=start<.35?0:start>.65?1:x>drag.x?0:1
+ }
+ aim(200*angleAt(u)-100,false,drag)
+ drag.first=false
+}
+stage.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||drag)return
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,active:false,first:true}
+ stage.setPointerCapture(e.pointerId)
+ if(e.pointerType==='mouse')balance.focus({preventScroll:true})
+}
+stage.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return
+ if(!drag.active){
+  const x=Math.abs(e.clientX-drag.x),y=Math.abs(e.clientY-drag.y)
+  if(Math.max(x,y)<(e.pointerType==='touch'?7:3))return
+  if(e.pointerType==='touch'&&y>x){drag=null;return}
+  drag.active=true
+ }
+ steer(e.clientX)
+}
+function release(e){
+ if(drag?.id!==e.pointerId)return
+ if(e.type==='pointerup'){
+  if(drag.active)steer(e.clientX)
+  else{
+   const rect=stage.getBoundingClientRect()
+   const u=(e.clientX-rect.left)/rect.width
+   if(Math.abs(u-wallSeam)<.14)restoreLights()
+   else aim(u<wallSeam?-100:100,true)
+  }
+ }
+ drag=null
+}
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=release
+
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();startProjection(true)})
+canvas.addEventListener('webglcontextrestored',()=>startProjection())
+canvas.addEventListener('contextrestored',()=>startProjection())
+reduced.addEventListener?.('change',redraw)
+window.addEventListener('pageshow',redraw)
+window.addEventListener('resize',redraw)
+document.addEventListener('visibilitychange',()=>{drag=null;redraw()})
+if('MutationObserver' in window)new MutationObserver(redraw).observe(document.body,{attributes:true,attributeFilter:['data-theme']})
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+ visible=entry.isIntersecting
+ redraw()
+}).observe(stage)
+if(typeof Image!=='undefined'){
+ const maps=matchMedia('(max-width: 760px), (max-height: 540px)').matches?assets.small:assets.large
+ Promise.all(maps.map(loadMap)).then(loaded=>{
+  images=loaded
+  startProjection()
+ }).catch(showPrint)
+}
+labelLights()
+redraw()
+
+</script>
+</body>
+</html>

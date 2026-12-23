@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Jasper OS 是汤健的交互式个人网站。查看银铬三叶结与深浅背景下的标志。">
+<meta name="theme-color" content="#f7f6f3">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Jasper OS · 作品 · 汤健">
+<meta property="og:description" content="Jasper OS 是汤健的交互式个人网站。查看银铬三叶结与深浅背景下的标志。">
+<title>Jasper OS · 作品 · 汤健</title>
+
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDEwMCkgc2NhbGUoMC45MDQ0NykgdHJhbnNsYXRlKC05Ny43IC0xMDEuNikiPjxnIHRyYW5zZm9ybT0icm90YXRlKDAgMTAwIDEwMCkiPjxwYXRoIGQ9Ik0xNCw0NVE3OSw2NSAxMDAsM0MxMjUsNDUgMTU2LDIxIDE4Niw0MEMxNDUsNDIgMTI2LDg0IDEwNCw5MUMxMjUsNTggNzUsNDMgNjgsNzZaIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDEyMCAxMDAgMTAwKSI+PHBhdGggZD0iTTE0LDQ1UTc5LDY1IDEwMCwzQzEyNSw0NSAxNTYsMjEgMTg2LDQwQzE0NSw0MiAxMjYsODQgMTA0LDkxQzEyNSw1OCA3NSw0MyA2OCw3NloiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjQwIDEwMCAxMDApIj48cGF0aCBkPSJNMTQsNDVRNzksNjUgMTAwLDNDMTI1LDQ1IDE1NiwyMSAxODYsNDBDMTQ1LDQyIDEyNiw4NCAxMDQsOTFDMTI1LDU4IDc1LDQzIDY4LDc2WiIvPjwvZz48L2c+PC9zdmc+">
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{scroll-behavior:smooth}
+body{--bg:#f7f6f3;--ink:#171715;--muted:#595952;--line:#17171536;--accent:#815f51;--tile:#e9e8e4;--pad:clamp(24px,4.45vw,96px);margin:0;font:16px/1.5 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+body[data-theme=dark]{--bg:#131417;--ink:#fff;--muted:#c4c4c6;--line:#ffffff45;--accent:#c7a997;--tile:#222429;color-scheme:dark}
+body[data-theme=linen]{--bg:#eee6d8;--tile:#e1d7c6}
+body[data-accent=slate]{--accent:#526b80}
+body[data-accent=olive]{--accent:#656c50}
+body[data-accent=vermillion]{--accent:#cf311c}
+body[data-theme=dark][data-accent=slate]{--accent:#9bb7ce}
+body[data-theme=dark][data-accent=olive]{--accent:#b4bc99}
+body[data-theme=dark][data-accent=vermillion]{--accent:#ff5942}
+body[data-theme=linen][data-accent=slate]{--accent:#50687d}
+body[data-theme=linen][data-accent=olive]{--accent:#61684c}
+::selection{background:var(--accent);color:#fff}
+button,a{font:inherit;color:inherit;padding:0;background:none;text-decoration:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,.sculpture:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+a,button{transition:color .22s}a:hover,button:hover{color:var(--accent)}
+img,svg,canvas{display:block;width:100%}
+svg{fill:currentColor}
+.cover h1,.page-title,h3,p,figure{margin:0;font-weight:400}
+.cover{position:relative;overflow:hidden;display:grid;height:100vh;height:100svh;min-height:360px;grid-template-rows:auto minmax(0,1fr) auto;padding:0 var(--pad) max(4.7vh,26px)}
+.cover:before{position:absolute;inset:0;content:'';pointer-events:none;background:radial-gradient(ellipse 46% 58% at 69% 38%,#fff,transparent),radial-gradient(ellipse 64% 44% at 73% 100%,#c9cfd75e,transparent);z-index:-1}
+[data-theme=dark] .cover:before{background:radial-gradient(ellipse 48% 62% at 70% 47%,#393d45,transparent)}
+[data-theme=linen] .cover:before{opacity:.55}
+header,nav,.brand,.sectionhead,footer,.edge,.rotation,.title,.control,.slider,.disclose{display:flex;align-items:center;justify-content:space-between}
+header{height:clamp(76px,11.8svh,134px);z-index:2;position:relative}
+.brand{font-size:22px;font-weight:500;letter-spacing:-.05em;gap:14px}
+.brand .cn{font-size:15px;letter-spacing:.09em;margin-left:11px;vertical-align:2px}
+#mark{width:42px;color:#000}
+[data-theme=dark] #mark{color:#fff}
+nav{gap:clamp(23px,3.1vw,66px);font-size:15px}
+nav a,.sectionhead a{padding-block:12px}nav a span,.sectionhead span span{margin-right:4px}
+#night{width:44px;height:44px;display:grid;place-items:center;margin-inline:-11px}
+#night svg{width:23px;transition:transform .45s ease}
+[data-theme=dark] #night svg{transform:rotate(180deg)}
+.stage{position:relative;container-type:size;isolation:isolate}
+.cover h1{position:absolute;left:2.3%;width:min(44.4cqw,77cqh);top:49%;transform:translateY(-50%);pointer-events:none}
+.sculpture{position:absolute;left:72.7%;top:49%;width:min(49cqw,99cqh);aspect-ratio:1;transform:translate(-50%,-50%);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sculpture:active{cursor:grabbing}
+.sculpture>*{position:absolute;inset:0;pointer-events:none;height:100%;width:100%}
+.sculpture img{width:87%;height:87%;inset:6.5%}
+.sculpture.ready img{display:none}
+.sculpture:before{content:'';position:absolute;left:15%;bottom:-.3%;width:70%;height:8%;filter:blur(9px);background:radial-gradient(ellipse closest-side,#11172142,transparent)}
+.thread{overflow:visible;color:var(--accent);fill:none}
+.thread path{stroke:currentColor;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.thread circle{fill:currentColor}
+.edge{align-items:flex-end;position:relative;z-index:2}
+.feature{display:block;min-width:clamp(204px,17vw,302px)}
+.caption{font-size:14px;display:flex;align-items:center;gap:10px;color:var(--muted)}
+.title{margin-top:4px;font:normal clamp(30px,2.65vw,46px)/1.1 'Times New Roman',serif;letter-spacing:-.055em;justify-content:flex-start;gap:.16em}
+.cross{position:relative;display:inline-block;width:18px;height:18px;margin-left:24px;transition:transform .36s}
+.cross:before,.cross:after{content:'';background:currentColor;position:absolute;width:100%;height:1.5px;top:calc(50% - .75px);left:0}
+.cross:after{transform:rotate(90deg)}
+.feature:hover .cross,.disclose[aria-expanded=true] .cross{transform:rotate(135deg)}
+.rotation{gap:18px;font-size:14px}
+.instruction,.touch-hint{color:var(--muted)}
+.touch-hint{display:none}
+#degree{font-variant-numeric:tabular-nums;border-left:1px solid var(--line);padding-left:18px;font-family:ui-monospace,'SF Mono',monospace;min-width:56px}
+#play{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+#play svg{width:18px}
+#play[data-playing=true] .play,#play[data-playing=false] .pause{display:none}
+.section,footer{margin:0 var(--pad);border-top:1px solid var(--line)}
+.section{padding:0 0 clamp(72px,9vw,155px)}
+.sectionhead{min-height:89px;margin-bottom:clamp(20px,3.4vw,65px);font-size:15px}
+.sectionhead>a,footer{font-size:14px;color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:0 2.4%;max-width:1640px;margin:auto}
+.story{max-width:580px}
+.page-title{font:normal clamp(64px,7.6vw,136px)/.98 'Times New Roman',serif;letter-spacing:-.073em;margin-bottom:18px}
+h3{font-size:20px;margin-bottom:28px}
+p{font-size:16px;color:var(--muted);line-height:1.95}
+p+p{margin-top:1em}
+.case{position:relative;aspect-ratio:1.17;overflow:hidden;display:grid;place-items:center;background:var(--tile)}
+.case img{position:absolute;width:72%;height:81%;object-fit:contain}
+.labart{aspect-ratio:1}
+.labart img{width:100%;height:100%}
+.switch{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.switch button{font-size:15px;min-height:44px;color:var(--muted);border-bottom:1px solid transparent}
+.switch button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+.switch button:hover{color:var(--accent)}
+.disclose{border-bottom:1px solid var(--ink);padding:14px 0;margin-top:26px}
+.marks{display:grid;grid-template-columns:1fr 1fr;margin:5vw 0 18px}
+.marks figure{background:#fff;color:#000;text-align:center;padding:4vw 0 24px;font-size:14px}
+.marks figure:last-child{background:#0a0a0a;color:white}
+.marks svg{width:40%;max-width:270px;margin:0 auto 2.3vw}
+.control{justify-content:flex-start;gap:32px;border-bottom:1px solid var(--line);padding:6px 0}
+.control>span{font-size:14px;flex:none;color:var(--muted)}
+#labcontrols{margin:28px 0 15px}
+.letters svg{width:60%;max-height:85%;fill:var(--ink)}
+.slider{margin-top:12px;gap:20px}
+.slider button{font:italic 32px 'Times New Roman',serif;width:44px;height:48px}
+#turn{width:100%;cursor:ew-resize;accent-color:var(--accent);min-height:36px}
+footer{min-height:clamp(64px,8svh,86px);font-size:13px;padding-bottom:env(safe-area-inset-bottom)}
+.page-tools{display:flex;align-items:center;justify-content:flex-end;gap:clamp(18px,2vw,34px);min-height:clamp(44px,5.8svh,68px);margin:0 var(--pad);font-size:14px}
+.page-tools :is(button,a){display:inline-flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap}
+.page-tools .back-to-work{margin-right:auto}
+.home-link svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#paper:before{content:'';width:13px;height:15px;border:1px solid #17171566;background:#eee6d8;border-radius:2px}
+#paper[data-next=white]:before{background:#f7f6f3}
+[data-theme=dark] #paper:before{border-color:#ffffff80}
+@media(max-width:420px){
+ .page-tools{font-size:13px;gap:15px}
+ .page-tools :is(button,a){gap:5px}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ body{--pad:5.35vw}
+ .cover{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+ header{height:clamp(64px,9svh,98px)}
+ .brand{font-size:18px;gap:8px}
+ #mark{width:33px}
+ .brand .cn{font-size:14px;margin-left:8px}
+ nav{gap:clamp(14px,4.2vw,35px);font-size:14px}
+ nav a span{display:none}
+ #night{margin-right:-12px}
+ #night svg{width:21px}
+ .cover h1{width:min(81cqw,46cqh);left:0;top:18.5%}
+ .sculpture{width:min(95cqw,66cqh);top:66.5%;left:52%}
+ .thread path{stroke-width:.9}
+ .feature{min-width:0}.caption{font-size:13px;gap:6px}
+ .title{font-size:29px;margin-top:1px}
+ .cross{margin-left:15px;width:15px;height:15px}
+ .rotation{gap:10px}
+ #degree{font-size:13px}
+ #play{width:44px;height:44px}
+ .sectionhead{min-height:68px;margin-bottom:26px}
+ .pair{display:flex;flex-direction:column;gap:30px;padding:0;align-items:stretch}
+ .reverse{flex-direction:column-reverse}
+ .page-title{font-size:clamp(54px,14vw,92px);margin-bottom:12px}
+ h3{margin-bottom:18px;font-size:18px}
+ .section{padding-bottom:54px}
+ .disclose{margin-top:15px}
+ .control{gap:20px}
+ .switch{column-gap:15px}
+ .marks figure{padding:32px 0 18px;font-size:13px}
+ .marks svg{width:59%;margin-bottom:20px}
+ #labcontrols{margin:12px 0}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5),(pointer:coarse){
+ .sculpture{touch-action:pan-y pinch-zoom}
+ .instruction,.rotation:not([data-explored]) #degree{display:none}
+ .rotation:not([data-explored]) .touch-hint{display:inline;white-space:nowrap}
+ #degree{border:0;padding:0;min-width:0}
+}
+@media(max-width:370px){.brand .cn{display:none}nav{gap:13px}.caption{font-size:12px}}
+@media(max-height:550px) and (orientation:landscape){
+ .cover{min-height:250px;padding-bottom:max(clamp(10px,4svh,16px),env(safe-area-inset-bottom))}
+ header{height:clamp(48px,15svh,56px)}
+ .cover h1{width:min(42cqw,84cqh);top:50%;left:1%}
+ .sculpture{width:min(47cqw,100cqh);left:73%;top:50%}
+ .title{font-size:24px}
+ .brand{font-size:16px}#mark{width:30px}
+ .caption{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+/* One document per destination. Only longer articles need vertical scrolling. */
+#mark svg:last-child,[data-theme=dark] #mark svg:first-child{display:none}
+[data-theme=dark] #mark svg:last-child{display:block}
+nav [aria-current]{color:var(--accent);position:relative}
+nav [aria-current]:after{content:"";position:absolute;bottom:5px;left:0;right:0;height:1px;background:currentColor}
+main>header{position:sticky;top:0;z-index:5;background:var(--bg);margin:0;padding:0 var(--pad);height:clamp(72px,10svh,105px)}
+main>header:after{content:"";position:absolute;inset:auto var(--pad) 0;height:1px;background:var(--line)}
+main>.section{border-top:0;padding-top:clamp(9px,1.6svh,28px);padding-bottom:clamp(50px,8svh,96px)}
+body:not([data-page=home]) main{min-height:100svh;display:flex;flex-direction:column}
+body:not([data-page=home]) footer{margin-top:auto}
+main>.section :is(a,button,input,[id]){scroll-margin-block-start:116px}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ main>header{height:clamp(64px,9svh,88px)}
+ main>.section{padding-top:8px}
+ .page-tools{min-height:44px}
+ main>.section :is(a,button,input,[id]){scroll-margin-block-start:95px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+}
+@media(max-height:550px) and (orientation:landscape){
+ main>.section{padding-top:4px}
+}
+
+.caseintro,.case-note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.5vw,55px)}
+.caseintro{align-items:center;margin-bottom:clamp(24px,2.5vw,60px)}
+.caseintro .page-title{font-size:clamp(56px,8vw,128px);margin:0 0 17px -.04em;line-height:.94}
+.credits{font-size:14px;color:var(--accent);letter-spacing:.04em}
+.brief p,.brief h2{text-wrap:balance}
+.brief,.case-note>div{max-width:33em}
+#jasper-os h2{font-size:clamp(22px,2vw,36px);font-weight:400;margin:0 0 14px;line-height:1.4;letter-spacing:-.035em}
+.material-view{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#fff4,transparent 72%) #d3d6da;height:clamp(280px,min(34vw,49svh),670px)}
+.material-view:after{content:'';position:absolute;inset:88% 36% 2%;background:radial-gradient(ellipse closest-side,#14141938,transparent);filter:blur(4px)}
+.material-view img{position:absolute;height:84%;width:94%;left:3%;top:6%;object-fit:contain}
+.case-note{margin:clamp(54px,6vw,110px) 0 clamp(32px,3vw,60px)}
+.case-note .work-link,#identity .work-link{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid var(--line);font-size:15px;margin-top:8px}
+#jasper-os .disclose{width:100%;padding-block:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(42px,5vw,90px)}
+#jasper-os .marks{margin-top:30px}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .caseintro,.case-note{grid-template-columns:1fr;gap:24px}
+ .caseintro .page-title{font-size:clamp(59px,16vw,106px);margin-bottom:12px}
+ #jasper-os h2{font-size:20px;margin-bottom:10px}
+ .material-view{height:auto;aspect-ratio:1.33}
+ .case-note{gap:0;margin:30px 0 36px}
+}
+@media(min-width:540px) and (max-height:550px) and (orientation:landscape){
+ main>header{height:48px}
+ .material-view{height:56svh;aspect-ratio:auto}
+}
+</style>
+</head>
+<body data-page="jasper-os">
+<script>// Apply saved colours before the first visible element on every page.
+const previewTone=new URLSearchParams(location.search).get('accent')
+if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
+let paper=0,dark=false
+function applyTheme(){
+ document.body.dataset.theme=dark?'dark':paper?'linen':'light'
+ document.querySelector('meta[name="theme-color"]').content=dark?'#131417':paper?'#eee6d8':'#f7f6f3'
+}
+function restoreTheme(){
+ try{
+  paper=Number(localStorage.getItem('tj.paper')==='1')
+  dark=localStorage.getItem('tj.dark')==='true'
+ }catch{}
+ applyTheme()
+}
+restoreTheme()
+</script>
+<main>
+<header>
+<a class="brand" href="./" aria-label="汤健的作品集首页"><span id="mark"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.90447) translate(-97.7 -101.6)"><g transform="rotate(0 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(120 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(240 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g></g></svg><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.92324) translate(-94.2 -103.6)"><g transform="rotate(0 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(120 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(240 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g></g></svg></span><span>Jasper<span class="cn">汤健</span></span></a>
+<nav aria-label="主导航">
+<a aria-current="location" href="work.html"><span>Work</span> 作品</a>
+<a href="lab.html"><span>Lab</span> 实验</a>
+<a href="about.html"><span>About</span> 关于</a>
+<button id="night" aria-label="切换深浅色" title="切换深浅色" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.5a9.5 9.5 0 0 1 0 19Z"/></svg></button>
+</nav>
+</header>
+<div class="page-tools" role="group" aria-label="页面操作">
+<a class="back-to-work" href="work.html">← 全部作品</a>
+<button id="paper" type="button">切换至亚麻</button>
+<a class="home-link" href="./"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h10a4 4 0 0 1 0 8h-2M7 4 3 8l4 4"/></svg>回到首页</a>
+</div>
+<article class="section" id="jasper-os">
+<div class="caseintro">
+<div><h1 class="page-title">Jasper <i>OS</i></h1>
+<div class="credits">2026　/　交互式个人网站</div></div>
+<div class="brief">
+<h2>我的第一件作品，就是这个网站。</h2>
+<p>首页是我的署名。Tang 直立，Jian 向右倾斜。字母 i 上的那一点烟茶棕，也出现在扭结的轨道上。</p>
+</div>
+</div>
+<div class="material-view">
+<img src="1.webp" alt="银铬三叶结，明暗交界勾出三段弧线的前后关系。">
+</div>
+<div class="case-note">
+<h2>沿着弧线移动的光</h2>
+<div><p>我喜欢转动它时，光沿着弧线滑过去，消失一瞬，又从另一边冒出来。即便只在首页停留几秒，你也能伸手拨一拨，看看这道光会去哪儿。</p>
+<a class="work-link" href="./">回到首页转一转</a></div>
+</div>
+<button class="disclose" aria-expanded="false" aria-controls="identity">看深浅背景下的标志<span class="cross" aria-hidden="true"></span></button>
+<div id="identity" hidden>
+<div class="marks"><figure><div><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.90447) translate(-97.7 -101.6)"><g transform="rotate(0 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(120 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(240 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g></g></svg></div><figcaption>浅底黑标</figcaption></figure><figure><div><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.92324) translate(-94.2 -103.6)"><g transform="rotate(0 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(120 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(240 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g></g></svg></div><figcaption>深底白标</figcaption></figure></div>
+<p>深色背景上的白标，翼尖更圆，三瓣之间的空隙也稍宽。</p>
+<a class="work-link" href="lab.html">去材质实验室看立体标志</a>
+</div>
+</article>
+<footer>© 2026 汤健</footer>
+</main>
+<script>
+
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+function showChoices(){
+ $('#night').setAttribute('aria-pressed',String(dark))
+ const control=$('#paper')
+ if(control){
+  control.textContent=paper?'切换至冷白':'切换至亚麻'
+  control.dataset.next=paper?'white':'linen'
+ }
+}
+function paint(){
+ applyTheme()
+ showChoices()
+ try{localStorage.setItem('tj.paper',paper);localStorage.setItem('tj.dark',dark)}catch{}
+}
+$('#night').onclick=()=>{dark=!dark;paint()}
+if($('#paper'))$('#paper').onclick=()=>{dark=false;paper=1-paper;paint()}
+showChoices()
+
+// Offline home links must open the document, not a folder listing.
+for(const link of all('a[href]')){
+ if(location.protocol==='file:'&&link.getAttribute('href')==='./')link.href='index.html'
+ if(!document.body.dataset.accent)continue
+ const url=new URL(link.href)
+ if(url.origin!==location.origin||url.protocol!==location.protocol)continue
+ url.searchParams.set('accent',document.body.dataset.accent)
+ link.href=url.href
+}
+window.addEventListener('pageshow',event=>{
+ if(!event.persisted)return
+ restoreTheme()
+ showChoices()
+})
+
+const toggleMarks=$('.disclose'),marks=$('#identity')
+toggleMarks.onclick=()=>{
+ marks.hidden=!marks.hidden
+ toggleMarks.setAttribute('aria-expanded',String(!marks.hidden))
+ if(marks.hidden)return
+ // Reveal the artwork without moving its close button behind the sticky header.
+ const room=toggleMarks.getBoundingClientRect().top-$('header').getBoundingClientRect().bottom-12
+ const remaining=Math.max(0,marks.getBoundingClientRect().bottom-window.innerHeight+12)
+ const top=Math.min(room,remaining)
+ if(top)window.scrollBy({top})
+}
+
+</script>
+</body>
+</html>
