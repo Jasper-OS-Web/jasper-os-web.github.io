@@ -299,6 +299,174 @@ main>.film{display:grid;flex:1;align-content:center;grid-template-columns:minmax
 @media(max-height:296px){
  .transport .elapsed{display:none}
 }
+
+/* The film stays in its original two columns. Notes have their own page rhythm. */
+#film,#notes,#motion{scroll-margin-top:clamp(72px,10svh,105px)}
+#film{flex:none}
+@media(min-width:901px) and (min-aspect-ratio:1/1) and (min-height:660px){
+ #film{min-height:calc(100svh - clamp(72px,10svh,105px) - clamp(44px,5.8svh,68px) - 7svh)}
+}
+.film-note .study-jump,.tea-end a{display:inline-flex;align-items:center;gap:22px;min-height:44px;font-size:14px;border-bottom:1px solid var(--line)}
+.study-jump span,.tea-end a span{font-size:18px}
+.tea{--space:clamp(76px,9.7vw,170px);--gutter:clamp(18px,2.15vw,42px);--song:"Songti SC",STSong,"Noto Serif CJK SC",serif;width:calc(100% - 2 * var(--pad));max-width:1640px;margin:0 auto}
+.tea *{min-width:0}
+.tea :is(button,a,input){scroll-margin-block:118px 20px}
+.tea h3{font:400 clamp(32px,3.3vw,64px)/1.29 var(--song);letter-spacing:-.035em;margin:0 0 clamp(17px,1.85vw,32px) -.04em;text-wrap:balance}
+.tea p{max-width:32em;font-size:clamp(16px,1.22vw,20px);line-height:1.97;text-wrap:pretty}
+.tea img{height:auto}
+.tea-index,.tea-level,.tea-end,.tea-compare figcaption{display:flex;align-items:center;justify-content:space-between}
+.tea-index{font-size:14px;min-height:clamp(63px,5.4vw,88px);border-top:1px solid var(--line);color:var(--muted)}
+.tea-index h2{margin:0;font:inherit;color:var(--ink)}
+.tea>section{margin-bottom:var(--space)}
+.tea figcaption,.tea .tea-fine,.tea-level{font-size:14px;color:var(--muted);line-height:1.75}
+.tea figcaption{margin-top:13px}
+.tea-lead,.tea-pair{display:grid;align-items:end;grid-template-columns:4fr 7fr;gap:var(--gutter)}
+.tea-lead{align-items:center;margin:clamp(32px,4.6vw,80px) 0 clamp(36px,4.75vw,84px)}
+.tea-lead h3{font-size:clamp(45px,5.2vw,91px);margin-bottom:0;line-height:1.16}
+.tea-lead p{max-width:30em}
+.tea-pair>figure:first-child{width:91%}
+.tea-pair img,.tea-split img{aspect-ratio:16/9;object-fit:cover}
+.tea-swatch{display:grid;grid-template-columns:1fr 1.42fr;align-items:center;gap:clamp(34px,6vw,120px);max-width:91%;margin:0 auto clamp(36px,4vw,76px)}
+.tea-crop{position:relative;overflow:hidden;aspect-ratio:2/1}
+.tea-crop img{position:absolute;max-width:none;width:400%;left:-105%;top:-213%}
+.tea-paper{color:#495768;background:#f7f8f9;padding:2.9% 4.1% 2.5%}
+[data-theme=dark] .tea-paper{color:#c3cfdb;background:#282f36}
+.tea-guides{position:relative}
+.tea-guides:before,.tea-guides:after{content:"";position:absolute;inset:8.8% -1.5% 8.6%;border-block:1px dashed #7590a271}
+.tea-guides:after{inset-block:56.4% 35.6%;opacity:.62}
+.tea-guides img{position:relative;z-index:1}
+.tea-angles{display:flex;text-align:center;font-size:14px;letter-spacing:.09em;margin:0 0 .6%}
+.tea-angles span{flex:1}
+.tea-revision,.tea-study{display:grid;align-items:center;gap:clamp(32px,6.4vw,115px);grid-template-columns:1fr 1.84fr}
+.tea-revision{grid-template-columns:1.84fr 1fr}
+.tea-compare{grid-column:1;grid-row:1}
+.tea-split{position:relative;--split:50%}
+.tea-split.direct{touch-action:pan-y pinch-zoom;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tea-split.direct :is(input,img,.tea-divider){pointer-events:none}
+.tea-split .tea-old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.tea-split:has(.tea-wipe:focus-visible){outline:2px solid var(--accent);outline-offset:5px}
+.tea-divider{position:absolute;inset:0 auto 0 var(--split);width:2px;transform:translateX(-1px);background:#fff;box-shadow:0 0 6px #24160838}
+.tea-divider svg{width:42px;height:42px;position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);background:#fffffff5;color:#261810;box-shadow:0 2px 10px #2f1c151f;border-radius:50%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tea input{cursor:ew-resize;appearance:none;margin:0;touch-action:none;touch-action:pinch-zoom}
+.tea-wipe{position:absolute;inset:0;height:100%;width:100%;opacity:0}
+.tea-wipe::-webkit-slider-thumb{appearance:none;width:1px;height:44px}
+.tea-wipe::-moz-range-thumb{width:1px;height:44px;border:0}
+.tea-divider svg{display:none}
+.tea.ready .tea-divider svg{display:block}
+.tea-compare figcaption{color:var(--ink)}
+.tea-prompt{font-size:13px;color:var(--muted)}
+.tea-study{align-items:start;border-top:1px solid var(--line);padding-top:clamp(40px,5.2vw,88px)}
+.tea-study .tea-copy{padding-top:clamp(22px,3.5vw,60px)}
+.tea-stops{margin:clamp(20px,2.4vw,44px) 0;border-top:1px solid var(--line)}
+.tea-stops button{font-size:15px;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:clamp(46px,4vw,64px);border-bottom:1px solid var(--line);text-align:left}
+.tea-stops span{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:12px}
+.tea-stops span:after{content:"";width:8px;height:8px;border:1px solid var(--accent);border-radius:50%}
+.tea-stops button[aria-pressed=true] span:after{background:var(--accent)}
+@media(hover:hover){.tea-stops button:hover span:after{background:var(--accent)}}
+.tea-stops button[aria-pressed=true]{color:var(--accent)}
+.tea-level{margin-bottom:11px;min-height:44px;font-variant-numeric:tabular-nums}
+.tea-views{display:flex;gap:24px}
+.tea-views button{min-width:44px;height:44px;position:relative;font-size:16px}
+.tea-views button[aria-pressed=true]{color:var(--ink)}
+.tea-views button[aria-pressed=true]:after{content:"";position:absolute;bottom:1px;left:0;right:0;height:2px;background:var(--accent)}
+.tea-stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#f7f5ef}
+.tea-stage :is(img,video){position:absolute;display:block;inset:0;width:100%;height:200%;object-fit:fill}
+.tea-stage.color :is(img,video){transform:translateY(-50%)}
+.tea-stage video{pointer-events:none;opacity:0}
+.tea-stage.loaded video{opacity:1}
+.tea-stage.loaded img{visibility:hidden}
+.tea-screen{position:absolute;inset:0;width:100%;height:100%}
+.tea-screen:focus-visible{outline-offset:-5px}
+.tea-stage.busy:after{content:"载入中";position:absolute;top:12px;right:12px;background:#242126db;color:white;padding:5px 10px;font-size:13px;pointer-events:none;animation:tea-wait .45s step-end}
+@keyframes tea-wait{from{visibility:hidden}to{visibility:visible}}
+.tea-transport{display:flex;align-items:center;gap:6px;margin:5px -10px 12px}
+.tea-transport button{width:44px;height:44px;display:grid;place-items:center;flex:none}
+.tea-transport svg{width:22px}
+.tea-transport :is(.tea-next,.tea-prev) svg{width:17px;fill:currentColor;stroke:currentColor;stroke-width:1.65}
+.tea-transport button:disabled{color:var(--line);cursor:default}
+.tea-toggle .tea-pause,.tea-toggle.playing .tea-play{display:none}
+.tea-toggle.playing .tea-pause{display:block}
+.tea-counter{font:13px/1.4 ui-monospace,"SFMono-Regular",Menlo,monospace;min-width:9ch;text-align:center;white-space:nowrap}
+.tea-scrub{flex:1;height:44px;width:0;background:linear-gradient(to right,var(--accent) var(--pos),var(--line) var(--pos)) center/100% 2px no-repeat}
+.tea-scrub::-webkit-slider-thumb{appearance:none;height:12px;width:12px;border-radius:50%;background:var(--accent)}
+.tea-scrub::-moz-range-thumb{height:12px;width:12px;border:0;border-radius:50%;background:var(--accent)}
+.tea-shots{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1vw,18px)}
+.tea-shots button{position:relative;font-size:13px;color:var(--muted);min-height:44px}
+.tea-shots img{opacity:.66}
+.tea-shots span{display:block;padding-top:9px}
+.tea-shots button[aria-pressed=true],.tea-shots button:hover{color:var(--ink)}
+.tea-shots button[aria-pressed=true] img,.tea-shots button:hover img{opacity:1}
+.tea-shots button[aria-pressed=true] img{outline:1.5px solid var(--accent);outline-offset:3px}
+.tea-status:empty{display:none}
+.tea-end{border-top:1px solid var(--line);padding:clamp(48px,6vw,100px) 0 clamp(54px,8vw,150px);gap:32px;align-items:flex-end}
+.tea-end p{font:400 clamp(24px,2.65vw,52px)/1.6 var(--song);color:var(--ink);letter-spacing:-.025em}
+.tea-end a{flex:none}
+@media(max-width:1070px){
+ .tea-revision,.tea-study{gap:4.5vw;grid-template-columns:1fr 1.55fr}
+ .tea-revision{grid-template-columns:1.55fr 1fr}
+ .tea-study .tea-copy{padding-top:0}
+ .tea-stops{margin-block:18px}
+ .tea p{line-height:1.83}
+}
+@media(max-width:860px){
+ #film,#notes,#motion{scroll-margin-top:clamp(64px,9svh,88px)}
+ .tea :is(button,a,input){scroll-margin-block-start:94px}
+ .tea-study,.tea-revision{grid-template-columns:minmax(0,1fr);gap:26px}
+ .tea-copy{max-width:39em}
+ .tea-compare{grid-area:auto}
+ .tea p{max-width:38em}
+ .tea-swatch{max-width:none;gap:5vw;grid-template-columns:1fr 1.25fr}
+ .tea-swatch .tea-crop{aspect-ratio:1.44}
+ .tea-swatch .tea-crop img{width:490%;top:-179%;left:-138%}
+ .tea-study h3 br{display:none}
+ .tea-stops{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0 16px;gap:3vw;border-top:none}
+ .tea-stops button{min-height:58px;align-items:start;justify-content:center;gap:4px;flex-direction:column-reverse;padding-block:8px;font-size:13px}
+ .tea-stops span{font-size:16px;color:var(--ink);gap:9px}
+ .tea-divider svg{width:34px;height:34px}
+}
+@media(max-width:640px){
+ .tea{--space:72px}
+ .tea-index{min-height:58px;font-size:13px}
+ .tea-lead{display:block;margin:22px 0 28px}
+ .tea h3{font-size:clamp(27px,7.55vw,38px);margin-bottom:16px}
+ .tea-lead h3{font-size:clamp(32px,9.4vw,52px);line-height:1.25;margin-bottom:22px}
+ .tea p{font-size:15px;line-height:1.92}
+ .tea :is(figcaption,.tea-fine,.tea-level){font-size:13px}
+ .tea figcaption{margin-top:9px}
+ .tea-pair{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+ .tea-pair>figure:first-child{width:67%}
+ .tea-swatch{display:flex;flex-direction:column-reverse;align-items:start;gap:22px;margin-bottom:14px}
+ .tea-swatch .tea-crop{width:100%;aspect-ratio:2.35}
+ .tea-swatch .tea-crop img{width:400%;left:-105%;top:-262%}
+ .tea-paper{padding:6.5% 1.2% 5.2%}
+ .tea-guides:before,.tea-guides:after{left:0;right:0}
+ .tea-angles{font-size:12px;margin-top:4px}
+ .tea-study{padding-top:42px;gap:12px}
+ .tea-stops{gap:3vw}
+ .tea-stops button{font-size:12px}
+ .tea-level{margin-bottom:9px}
+ .tea-views{gap:15px}
+ .tea-views button{font-size:15px}
+ .tea-transport{gap:0;margin:0 -11px 9px}
+ .tea-shots{gap:9px}
+ .tea-shots span{font-size:12px;padding-top:7px}
+ .tea-end{align-items:flex-start;flex-direction:column;gap:20px;padding-block:40px}
+ .tea-end p{font-size:clamp(20px,5.25vw,28px);text-wrap:pretty}
+}
+@media(max-width:359px){
+ .tea-stops{gap:7px}
+ .tea-stops button{font-size:11px}
+ .tea-counter{font-size:11px}
+ .tea-study h3{font-size:26px}
+ .tea-shots{gap:7px}
+ .tea-shots button[aria-pressed=true] img{outline-offset:2px}
+}
+.tea-restart{font-size:14px;display:inline-flex;align-items:center;gap:7px;min-height:44px}
+.tea-restart svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tea:not(.ready) .tea-split{display:flex;gap:6px}
+.tea:not(.ready) .tea-split img{flex:1;width:0}
+.tea:not(.ready) .tea-split .tea-old{position:static;clip-path:none;order:-1}
+.tea:not(.ready) .tea-divider,.tea:not(.ready) .tea-level{display:none}
 </style>
 </head>
 <body data-page="work-winter-tea">
@@ -330,7 +498,7 @@ restoreTheme()
 <a class="back-to-work" href="work.html">← 全部作品</a>
 <a class="home-link" href="./"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h10a4 4 0 0 1 0 8h-2M7 4 3 8l4 4"/></svg>回到首页</a>
 </div>
-<article class="section film">
+<article id="film" class="section film">
 <div class="film-title">
 <h1 class="page-title">冬日暖茶</h1>
 <div class="credits">2026　/　轻松熊同人动画</div>
@@ -354,7 +522,113 @@ restoreTheme()
 <figcaption id="synopsis" hidden>无对白。雪夜的小屋里，轻松熊在风声中打了两个寒颤，挪到茶杯旁，闭眼闻了闻，枕着前爪睡着了。钢琴和吉他声中，可以听见炉火、毯子的摩擦声和轻轻的呼吸声。</figcaption>
 <p class="film-error" role="status" hidden>短片暂时无法播放，请重新加载。</p>
 </figure>
-<div class="film-note"><p>今天的事，等雪停了再说。</p></div>
+<div class="film-note"><p>今天的事，等雪停了再说。</p><a class="study-jump" href="#notes">制作手记 <span aria-hidden="true">↓</span></a></div>
+</article>
+
+<article id="notes" class="tea" aria-labelledby="notes-title">
+<div class="tea-index"><h2 id="notes-title">制作手记</h2><span>冬日暖茶　/　汤健</span></div>
+
+<section class="tea-story" aria-labelledby="tea-story-title">
+<div class="tea-lead">
+<h3 id="tea-story-title">茶还没喝，<br>先睡着了。</h3>
+<div>
+<p>试剪的时候，雪景后面接了个倒茶的特写。我还特地等到壶嘴上最后一滴茶落下来，才切到下一镜。</p>
+<p>可我想早点看见那只熊。索性把倒茶这一镜剪掉，茶先泡好，放在窗边。省下来的几秒，够它打两个寒颤。</p>
+</div>
+</div>
+<div class="tea-pair">
+<figure>
+<img loading="lazy" decoding="async" width="1008" height="568" src="cases/winter-tea/trial.webp" alt="试剪里，壶嘴流出的茶水落进了带花纹的茶杯。">
+<figcaption>试剪　/　倒茶的特写</figcaption>
+</figure>
+<figure>
+<img loading="lazy" decoding="async" width="1536" height="864" src="cases/winter-tea/window.webp" alt="定稿里，蓝色爪印杯早已摆在轻松熊身边，窗外在下雪。">
+<figcaption>定稿　/　进屋时，茶已经在窗边了。</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="tea-coat" aria-labelledby="tea-coat-title">
+<div class="tea-swatch">
+<div class="tea-crop"><img loading="lazy" decoding="async" width="1920" height="1080" src="work-winter-tea.poster.webp" alt="开场的窗户局部，从屋外能看见一个系着红围巾的小小背影。"></div>
+<div>
+<h3 id="tea-coat-title">隔着窗户认出它</h3>
+<p>开场只能看见一个小小的后脑勺。我给它系了条红围巾，底下露一截蓝披肩。切进屋里，才看得清围巾上的结。</p>
+</div>
+</div>
+<figure class="tea-model">
+<div class="tea-paper">
+<div class="tea-guides"><img width="2160" height="820" loading="lazy" decoding="async" src="cases/winter-tea/turn.webp" alt="轻松熊冬装三视图。正面围巾结靠左肩，侧面露出短尾巴，背面能看见披肩的白色绒边。"></div>
+<div class="tea-angles" aria-hidden="true"><span>正面</span><span>侧面</span><span>背面</span></div>
+</div>
+<figcaption>冬装三视图　/　按成片造型补绘</figcaption>
+</figure>
+</section>
+
+<section class="tea-revision" aria-labelledby="tea-revision-title">
+<div class="tea-copy">
+<h3 id="tea-revision-title">另一只爪子呢？</h3>
+<p>看到第四版，我才发现轻松熊的头已经凑到茶杯前了，爪子还留在原地。脸一低，怎么看都只剩一只。</p>
+<p>我把两只前爪的动作错开。靠杯子的那只先往前探，另一只撑在毯子上，等身体跟过来再挪。</p>
+</div>
+<figure class="tea-compare">
+<div class="tea-split">
+<img loading="lazy" decoding="async" width="1472" height="828" src="cases/winter-tea/after.webp" alt="定稿里两只前爪都能看清了。靠杯子的那只刚刚落下，另一只开始抬起。">
+<img class="tea-old" loading="lazy" decoding="async" width="1472" height="828" src="cases/winter-tea/before.webp" alt="第四版的同一帧，靠近观众的前爪藏到了衣袖里。">
+<span class="tea-divider" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M17 16l-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+<input type="range" class="tea-wipe" min="0" max="100" value="39" aria-label="左右对照第四版和定稿" hidden>
+</div>
+<figcaption><span>第四版</span><span class="tea-prompt" hidden>左右拖动对照</span><span>定稿</span></figcaption>
+</figure>
+</section>
+
+<section id="motion" class="tea-study" aria-labelledby="tea-study-title">
+<div class="tea-copy">
+<h3 id="tea-study-title">这一步，<br>跨了两个镜头。</h3>
+<p>从上往下看，靠茶杯的那只爪子刚伸出去，镜头就切到了壁炉前。再过五帧，爪子才碰到毯子。</p>
+<div class="tea-stops" role="group" aria-label="停在动作的关键帧" hidden>
+<button type="button" data-frame="188">俯拍末帧<span>伸爪</span></button>
+<button type="button" data-frame="189">换个机位<span>悬着</span></button>
+<button type="button" data-frame="194">五帧之后<span>落下</span></button>
+<button type="button" data-frame="206">再过半秒<span>跟上</span></button>
+</div>
+<p class="tea-fine">我用原来的画稿补做了这段二维动检，每秒 24 帧。蓝线那只爪子先落下，红线那只晚了半秒。</p>
+</div>
+<figure class="tea-player" data-film="cases/winter-tea/motion.mp4">
+<div class="tea-level">
+<div class="tea-views" role="group" aria-label="切换同一帧的画面" hidden>
+<button type="button" data-pass="rough" aria-pressed="true">动检</button>
+<button type="button" data-pass="final" aria-pressed="false">成片</button>
+</div>
+<button type="button" class="tea-restart" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></svg>从头播放</button>
+</div>
+<div class="tea-stage">
+<img width="1280" height="1440" loading="lazy" decoding="async" src="cases/winter-tea/paired.webp" alt="俯拍最后一帧，轻松熊从右侧探过头，靠茶杯的前爪还悬着。">
+<button class="tea-screen" type="button" aria-label="播放动检" hidden></button>
+</div>
+<div class="tea-transport" hidden>
+<button class="tea-toggle" type="button" aria-label="播放动检">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tea-play" d="M6 4l14 8-14 8Z"/><path class="tea-pause" d="M5.5 4h4.5v16H5.5zM14 4h4.5v16H14z"/></svg>
+</button>
+<input class="tea-scrub" type="range" min="0" max="354" step="1" value="188" aria-label="逐帧查看动作">
+<button type="button" class="tea-prev" aria-label="上一帧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7Z"/></svg></button>
+<span class="tea-counter">189 / 355</span>
+<button type="button" class="tea-next" aria-label="下一帧"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button>
+</div>
+<div class="tea-shots" role="group" aria-label="按分镜查看" hidden>
+<button type="button" data-start="0" data-pose="28"><img width="544" height="306" loading="lazy" decoding="async" src="cases/winter-tea/shot-1.webp" alt=""><span>雪夜</span></button>
+<button type="button" data-start="53" data-pose="72"><img width="544" height="306" loading="lazy" decoding="async" src="cases/winter-tea/shot-2.webp" alt=""><span>打颤</span></button>
+<button type="button" data-start="143" data-pose="171" aria-pressed="true"><img width="544" height="306" loading="lazy" decoding="async" src="cases/winter-tea/shot-3.webp" alt=""><span>伸爪</span></button>
+<button type="button" data-start="189" data-pose="226"><img width="544" height="306" loading="lazy" decoding="async" src="cases/winter-tea/shot-4.webp" alt=""><span>闻茶</span></button>
+<button type="button" data-start="286" data-pose="321"><img width="544" height="306" loading="lazy" decoding="async" src="cases/winter-tea/shot-5.webp" alt=""><span>睡着</span></button>
+</div>
+<figcaption class="tea-status" role="status"></figcaption>
+</figure>
+</section>
+<div class="tea-end">
+<p>原本只想做八到十秒。<br>可它挪得这么慢，还是让它慢慢挪吧。</p>
+<a href="#film">回到正片 <span aria-hidden="true">↑</span></a>
+</div>
 </article>
 <footer>© 2026 汤健</footer>
 </main>
@@ -557,6 +831,160 @@ showSound()
 showProgress()
 movie.controls=false
 bar.hidden=false
+
+// Keep the first view a still. Even switching passes works before downloading the movie.
+;(()=>{
+ const split=$('.tea-split'),wipe=$('.tea-wipe')
+ function compare(){
+  split.style.setProperty('--split',wipe.value+'%')
+  wipe.setAttribute('aria-valuetext','第四版 '+wipe.value+'%，定稿 '+(100-wipe.value)+'%')
+ }
+ wipe.oninput=compare
+ wipe.hidden=$('.tea-prompt').hidden=false
+ compare()
+ // A broad picture is part of the scrolling surface. Leave vertical swipes to
+ // the browser and wait for a horizontal intent before moving the seam.
+ if('PointerEvent' in window){
+  split.classList.add('direct')
+  let gesture
+  function moveSeam(x){
+   const bounds=split.getBoundingClientRect()
+   wipe.value=String(Math.round(100*(x-bounds.left)/bounds.width))
+   compare()
+  }
+  split.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0||gesture)return
+   e.preventDefault()
+   split.setPointerCapture(e.pointerId)
+   const touch=e.pointerType==='touch'
+   gesture={id:e.pointerId,x:e.clientX,y:e.clientY,touch}
+   if(!touch){wipe.focus({preventScroll:true});moveSeam(e.clientX)}
+  }
+  split.onpointermove=e=>{
+   if(e.pointerId!==gesture?.id)return
+   if(!gesture.drag&&!startsSlide(gesture,e,1))return
+   gesture.drag=true
+   moveSeam(e.clientX)
+  }
+  split.onpointerup=split.onpointercancel=split.onlostpointercapture=e=>{
+   if(e.pointerId!==gesture?.id)return
+   if(e.type==='pointerup'&&(gesture.drag||!gesture.moved))moveSeam(e.clientX)
+   gesture=null
+  }
+ }
+ const panel=$('.tea-player'),stage=$('.tea-stage'),screen=$('.tea-screen')
+ const play=$('.tea-toggle'),restart=$('.tea-restart'),scrub=$('.tea-scrub')
+ const count=$('.tea-counter'),prev=$('.tea-prev'),next=$('.tea-next'),message=$('.tea-status')
+ const shots=all('[data-start]'),stops=all('[data-frame]'),passes=all('[data-pass]')
+ const fps=24,last=Number(scrub.max)
+ let position=-1,media,animation,pass='rough'
+ // When a phone only shows the shortcuts, bring the resulting pose into view too.
+ function frameInView(){
+  const head=$('main>header').getBoundingClientRect().bottom+10
+  const keys=$('.tea-stops').getBoundingClientRect(),image=stage.getBoundingClientRect()
+  const low=window.innerHeight-12
+  const top=Math.min(keys.top,image.top),bottom=Math.max(keys.bottom,image.bottom)
+  if(bottom-top<=low-head){
+   if(top<head||bottom>low)window.scrollBy({top:top-head})
+  }else if(image.top<head||image.bottom>low){
+   window.scrollBy({top:image.top-head})
+  }
+ }
+ function buttons(){
+  const playing=media&&!media.paused&&!media.ended
+  const label=(playing?'暂停':position===last?'重新播放':'播放')+(pass==='rough'?'动检':'成片对照')
+  play.classList.toggle('playing',!!playing)
+  for(const b of [play,screen])b.setAttribute('aria-label',label)
+ }
+ function mark(list,chosen){
+  for(const b of list)b.setAttribute('aria-pressed',String(chosen===b))
+ }
+ function show(frame){
+  if(position===frame)return
+  position=frame
+  scrub.value=frame
+  scrub.style.setProperty('--pos',frame*100/last+'%')
+  scrub.setAttribute('aria-valuetext','第 '+(frame+1)+' 帧，共 '+(last+1)+' 帧')
+  count.textContent=(frame+1)+' / '+(last+1)
+  prev.disabled=!frame
+  next.disabled=frame===last
+  mark(shots,shots.filter(b=>Number(b.dataset.start)<=frame).pop())
+  mark(stops,stops.find(b=>Number(b.dataset.frame)===frame))
+ }
+ for(const button of passes)button.onclick=()=>{
+  pass=button.dataset.pass
+  stage.classList.toggle('color',pass==='final')
+  mark(passes,button)
+  buttons()
+ }
+ function follow(){
+  if(!media.seeking)show(Math.min(last,Math.floor(media.currentTime*fps+.001)))
+  if(!media.paused&&!media.ended)animation=requestAnimationFrame(follow)
+ }
+ function failed(){
+  stage.classList.remove('busy')
+  message.textContent='这段动检没能加载。点播放再试一次。'
+  buttons()
+ }
+ function reveal(){
+  if(media.seeking||media.readyState<2)return
+  stage.classList.add('loaded')
+  stage.classList.remove('busy')
+ }
+ function prepare(){
+  if(media&&!media.error)return
+  if(!media){
+   // One silent stream contains both passes. A crop changes, the playback clock never does.
+   media=document.createElement('video')
+   media.muted=media.defaultMuted=media.playsInline=true
+   media.disablePictureInPicture=media.disableRemotePlayback=true
+   media.setAttribute('aria-hidden','true')
+   media.preload='auto'
+   stage.insertBefore(media,screen)
+   media.onloadedmetadata=()=>{media.currentTime=(position+.25)/fps}
+   media.onloadeddata=media.onseeked=media.oncanplay=reveal
+   media.onwaiting=()=>stage.classList.add('busy')
+   media.onplaying=()=>{reveal();cancelAnimationFrame(animation);follow()}
+   media.onplay=()=>{movie.pause();buttons()}
+   media.onpause=()=>{cancelAnimationFrame(animation);buttons()}
+   media.onended=()=>{show(last);buttons()}
+   media.onerror=failed
+   window.addEventListener('pagehide',()=>media.pause())
+   movie.addEventListener('play',()=>media.pause())
+  }
+  stage.classList.add('busy')
+  media.src=panel.dataset.film
+  media.load()
+ }
+ function jump(n){
+  message.textContent=''
+  media?.pause()
+  show(Math.max(0,Math.min(n,last)))
+  prepare()
+  // Seek inside a frame rather than exactly on a compressed sample boundary.
+  if(media.readyState>=1)media.currentTime=(position+.25)/fps
+  buttons()
+ }
+ async function toggle(){
+  message.textContent=''
+  if(media&&!media.paused){media.pause();return}
+  if(position===last)jump(0)
+  prepare()
+  try{await media.play()}
+  catch(error){if(error.name!=='AbortError')failed()}
+ }
+ for(const b of stops)b.onclick=()=>{jump(Number(b.dataset.frame));frameInView()}
+ for(const b of shots)b.onclick=()=>jump(Number(b.dataset.pose))
+ prev.onclick=()=>jump(position-1)
+ next.onclick=()=>jump(position+1)
+ scrub.oninput=()=>jump(Number(scrub.value))
+ play.onclick=screen.onclick=toggle
+ restart.onclick=()=>{jump(0);toggle()}
+ show(Number(scrub.value))
+ buttons()
+ for(const el of [screen,restart,$('.tea-views'),$('.tea-transport'),$('.tea-shots'),$('.tea-stops')])el.hidden=false
+ $('#notes').classList.add('ready')
+})()
 
 </script>
 </body>
