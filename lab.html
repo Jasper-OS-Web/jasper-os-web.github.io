@@ -15,6 +15,12 @@
 <style>*{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{scroll-behavior:smooth}
+/* Single-finger drags belong to the control where they start. Keep pinch zoom. */
+.sculpture,#relief,.timeline,.light-stage,#light,.transport input{touch-action:none;touch-action:pinch-zoom}
+@media(pointer:coarse){
+ :root,body{overscroll-behavior-y:none}
+ body[data-fits],body[data-fits] .cover{touch-action:pan-x pinch-zoom}
+}
 body{--bg:#eff1f4;--ink:#16171a;--muted:#484d55;--line:#161b233a;--accent:#795749;--tile:#dce0e6;--pad:clamp(24px,4.45vw,96px);margin:0;font:16px/1.5 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 body[data-theme=dark]{--bg:#14161a;--ink:#fff;--muted:#c8c9cd;--line:#ffffff45;--accent:#d8b9a7;--tile:#222429;color-scheme:dark}
 body[data-accent=slate]{--accent:#495f71}
@@ -70,7 +76,7 @@ nav a,.sectionhead a{padding-block:12px}nav a span,.sectionhead span span{margin
 [data-theme=dark] #night svg{transform:rotate(180deg)}
 .stage{position:relative;container-type:size;isolation:isolate}
 .cover h1{position:absolute;left:2.3%;width:min(44.4cqw,77cqh);top:49%;transform:translateY(-50%);pointer-events:none}
-.sculpture{position:absolute;left:72.7%;top:49%;width:min(49cqw,99cqh);aspect-ratio:1;transform:translate(-50%,-50%);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sculpture{position:absolute;left:72.7%;top:49%;width:min(49cqw,99cqh);aspect-ratio:1;transform:translate(-50%,-50%);cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .sculpture:active{cursor:grabbing}
 .sculpture>*{position:absolute;inset:0;pointer-events:none;height:100%;width:100%}
 .sculpture img{width:87%;height:87%;inset:6.5%}
@@ -167,7 +173,6 @@ footer{min-height:clamp(64px,8svh,86px);font-size:13px;padding-bottom:env(safe-a
  #labcontrols{margin:12px 0}
 }
 @media(max-width:760px),(max-aspect-ratio:4/5),(pointer:coarse){
- .sculpture{touch-action:pan-y pinch-zoom}
  .instruction,.rotation:not([data-explored]) #degree{display:none}
  .rotation:not([data-explored]) .touch-hint{display:inline;white-space:nowrap}
  #degree{border:0;padding:0;min-width:0}
@@ -245,7 +250,7 @@ main>#lab{padding-bottom:clamp(24px,4.2svh,80px)}
 #specimen img,#relief{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #sample{pointer-events:none;z-index:1}
 #sequence{pointer-events:none;position:absolute;inset:0;background-size:500% 500%;z-index:2}
-#relief{outline-offset:4px;cursor:grab;touch-action:pan-y pinch-zoom}
+#relief{outline-offset:4px;cursor:grab}
 #relief:active{cursor:grabbing}
 #relief:focus-visible{outline:2px solid var(--accent)}
 #gesture,.grip,#reset-lab,#orbit{display:flex;align-items:center}
@@ -271,7 +276,7 @@ main>#lab{padding-bottom:clamp(24px,4.2svh,80px)}
 #lab #contourrow{align-items:flex-start;padding-bottom:clamp(11px,1.5svh,18px)}
 #contourrow label{line-height:44px}
 .progression{min-width:0;flex:1}
-.timeline{position:relative;cursor:grab;touch-action:pan-y pinch-zoom;display:flex;align-items:center;gap:clamp(16px,1.6vw,28px);height:44px;font-size:15px;user-select:none;-webkit-user-select:none}
+.timeline{position:relative;cursor:grab;display:flex;align-items:center;gap:clamp(16px,1.6vw,28px);height:44px;font-size:15px;user-select:none;-webkit-user-select:none}
 .timeline span{flex:none}
 .rail{--at:100%;position:relative;flex:1;height:1px;background:linear-gradient(to right,var(--accent) var(--at),var(--line) var(--at))}
 .rail i,.rail b{position:absolute;top:50%;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%)}
@@ -295,7 +300,7 @@ main>#lab{padding-bottom:clamp(24px,4.2svh,80px)}
 #orbit svg{width:13px}
 #orbit[aria-pressed=false] .stop,#orbit[aria-pressed=true] .start{display:none}
 #orbit[aria-pressed=true]{color:var(--accent)}
-#light{flex:1;min-width:0;margin:0;appearance:none;-webkit-appearance:none;height:44px;cursor:ew-resize;accent-color:var(--accent);background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat;touch-action:pan-y}
+#light{flex:1;min-width:0;margin:0;appearance:none;-webkit-appearance:none;height:44px;cursor:ew-resize;accent-color:var(--accent);background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
 #light::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--accent)}
 #light::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--accent)}
 #light-angle{min-width:5ch;text-align:right}
@@ -914,9 +919,7 @@ function contourControl(input,rail,reduced,show){
  track.onpointermove=e=>{
   if(e.pointerId!==gesture?.id)return
   if(!gesture.drag){
-   const dx=Math.abs(e.clientX-gesture.x),dy=Math.abs(e.clientY-gesture.y)
-   if(Math.max(dx,dy)<(gesture.touch?6:2))return
-   if(gesture.touch&&dy>dx){gesture=null;return}
+   if(!startsSlide(gesture,e,2))return
    gesture.drag=true
    cancelAnimationFrame(animation)
    animation=0
@@ -925,7 +928,7 @@ function contourControl(input,rail,reduced,show){
  }
  track.onpointerup=track.onpointercancel=track.onlostpointercapture=e=>{
   if(e.pointerId!==gesture?.id)return
-  const release=e.type==='pointerup',drag=gesture.drag
+  const drag=gesture.drag,release=e.type==='pointerup'&&(drag||!gesture.moved)
   gesture=null
   if(release||drag)settle(Math.round(release?locate(e.clientX):position))
  }
@@ -977,6 +980,63 @@ function labPreview(poster,strip){
 }
 
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+
+// Native scrolling remains in charge between the two ends of a long page.
+if(window.navigator?.maxTouchPoints){
+ const main=$('main'),root=document.scrollingElement||document.documentElement
+ const viewport=window.visualViewport
+ const zoomed=()=>viewport?.scale>1
+ const limit=()=>root.scrollHeight-root.clientHeight
+ function checkHeight(){
+  document.body.toggleAttribute('data-fits',limit()<=0&&!zoomed())
+ }
+ if('ResizeObserver' in window)new ResizeObserver(checkHeight).observe(main)
+ window.addEventListener('resize',checkHeight)
+ window.addEventListener('pageshow',checkHeight)
+ viewport?.addEventListener('resize',checkHeight)
+ checkHeight()
+
+ // Some embedded browsers still rubber-band the outer view. Only intercept
+ // a new outward pull at a boundary, never a swipe starting in the article.
+ let lastX,lastY
+ function releaseEdge(){
+  main.removeEventListener('touchmove',checkPull)
+ }
+ function checkPull(e){
+  if(e.touches.length!==1||zoomed()||!e.cancelable)return releaseEdge()
+  const {clientX,clientY}=e.touches[0],dx=clientX-lastX,dy=clientY-lastY
+  if(Math.abs(dy)<=Math.abs(dx))return
+  if(dy>0?root.scrollTop>0:root.scrollTop<limit()-0.5)return releaseEdge()
+  // Reverse from here without having to retrace the blocked part of the swipe.
+  lastX=clientX
+  lastY=clientY
+  e.preventDefault()
+ }
+ main.addEventListener('touchstart',e=>{
+  releaseEdge()
+  if(e.touches.length!==1||zoomed()||e.target.closest('.sculpture,#relief,.timeline,.light-stage,input,video[controls]'))return
+  if(root.scrollTop>0&&root.scrollTop<limit()-0.5)return
+  lastX=e.touches[0].clientX
+  lastY=e.touches[0].clientY
+  main.addEventListener('touchmove',checkPull,{passive:false})
+ },{passive:true})
+ main.addEventListener('touchend',releaseEdge,{passive:true})
+ main.addEventListener('touchcancel',releaseEdge,{passive:true})
+}
+
+// Absorb finger jitter on each axis without locking a rotation to either one.
+function touchTravel(distance){
+ return Math.sign(distance)*Math.max(0,Math.abs(distance)-6)
+}
+
+// A vertical start on a horizontal control is neither a tap nor a lost drag.
+function startsSlide(start,e,threshold){
+ const dx=Math.abs(e.clientX-start.x),dy=Math.abs(e.clientY-start.y)
+ if(!start.touch)return Math.max(dx,dy)>=threshold
+ if(Math.max(dx,dy)>6)start.moved=true
+ return dx>6&&dy<=dx*1.5
+}
+
 function syncThemeButton(){
  $('#night').setAttribute('aria-pressed',String(dark))
 }
@@ -1154,15 +1214,13 @@ canvas.onpointermove=e=>{
  if(hold?.id!==e.pointerId)return
  const dx=e.clientX-hold.x,dy=e.clientY-hold.y
  if(!dragging){
-  // Wait for intent before the browser takes over a vertical scroll.
-  if(Math.hypot(dx,dy)<(hold.touch?7:3))return
-  if(hold.touch&&Math.abs(dy)>Math.abs(dx)){hold=null;return}
+  if(hold.touch?Math.max(Math.abs(dx),Math.abs(dy))<7:Math.hypot(dx,dy)<3)return
   dragging=true
   motion.begin(hold.x,hold.y,hold.t,canvas.clientWidth)
   updateLab()
  }
- const slack=hold.touch?Math.sign(dy)*Math.min(9,Math.abs(dy)):0
- motion.move(e.clientX,e.clientY-slack,e.timeStamp*.001)
+ if(hold.touch)motion.move(hold.x+touchTravel(dx),hold.y+touchTravel(dy),e.timeStamp*.001)
+ else motion.move(e.clientX,e.clientY,e.timeStamp*.001)
  redraw()
 }
 function finishDrag(e){

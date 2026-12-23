@@ -15,6 +15,12 @@
 <style>*{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{scroll-behavior:smooth}
+/* Single-finger drags belong to the control where they start. Keep pinch zoom. */
+.sculpture,#relief,.timeline,.light-stage,#light,.transport input{touch-action:none;touch-action:pinch-zoom}
+@media(pointer:coarse){
+ :root,body{overscroll-behavior-y:none}
+ body[data-fits],body[data-fits] .cover{touch-action:pan-x pinch-zoom}
+}
 body{--bg:#eff1f4;--ink:#16171a;--muted:#484d55;--line:#161b233a;--accent:#795749;--tile:#dce0e6;--pad:clamp(24px,4.45vw,96px);margin:0;font:16px/1.5 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 body[data-theme=dark]{--bg:#14161a;--ink:#fff;--muted:#c8c9cd;--line:#ffffff45;--accent:#d8b9a7;--tile:#222429;color-scheme:dark}
 body[data-accent=slate]{--accent:#495f71}
@@ -70,7 +76,7 @@ nav a,.sectionhead a{padding-block:12px}nav a span,.sectionhead span span{margin
 [data-theme=dark] #night svg{transform:rotate(180deg)}
 .stage{position:relative;container-type:size;isolation:isolate}
 .cover h1{position:absolute;left:2.3%;width:min(44.4cqw,77cqh);top:49%;transform:translateY(-50%);pointer-events:none}
-.sculpture{position:absolute;left:72.7%;top:49%;width:min(49cqw,99cqh);aspect-ratio:1;transform:translate(-50%,-50%);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sculpture{position:absolute;left:72.7%;top:49%;width:min(49cqw,99cqh);aspect-ratio:1;transform:translate(-50%,-50%);cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .sculpture:active{cursor:grabbing}
 .sculpture>*{position:absolute;inset:0;pointer-events:none;height:100%;width:100%}
 .sculpture img{width:87%;height:87%;inset:6.5%}
@@ -167,7 +173,6 @@ footer{min-height:clamp(64px,8svh,86px);font-size:13px;padding-bottom:env(safe-a
  #labcontrols{margin:12px 0}
 }
 @media(max-width:760px),(max-aspect-ratio:4/5),(pointer:coarse){
- .sculpture{touch-action:pan-y pinch-zoom}
  .instruction,.rotation:not([data-explored]) #degree{display:none}
  .rotation:not([data-explored]) .touch-hint{display:inline;white-space:nowrap}
  #degree{border:0;padding:0;min-width:0}
@@ -436,7 +441,7 @@ restoreTheme()
 <g transform="rotate(-24 500 500)"><path d="M1093 500A593 178 0 0 1 -93 500" fill="none" stroke="#d8b9a7" stroke-width="3"/><circle cx="8" cy="599" r="10" fill="#d8b9a7"/></g></g>
 <text x="22" y="778" font-size="13">Featured Work　精选作品</text>
 <text x="21" y="812" font-size="29" font-family="Times New Roman,serif">Jasper <tspan font-style="italic">OS</tspan>　+</text>
-<text x="310" y="800" font-size="14" text-anchor="end">横向拨动</text><circle cx="348" cy="794" r="21" stroke="#aaa" fill="none"/><path stroke="#fff" stroke-width="3" d="M345 787v14m6-14v14"/></svg>
+<text x="310" y="800" font-size="14" text-anchor="end">自由拖动</text><circle cx="348" cy="794" r="21" stroke="#aaa" fill="none"/><path stroke="#fff" stroke-width="3" d="M345 787v14m6-14v14"/></svg>
 </div></div>
 <div class="legend">
 <h2><a href="jasper-os.html" aria-label="查看 Jasper OS 作品详情">Jasper <i>OS</i><span class="cross" aria-hidden="true"></span></a></h2>
@@ -450,6 +455,63 @@ restoreTheme()
 <script>
 
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+
+// Native scrolling remains in charge between the two ends of a long page.
+if(window.navigator?.maxTouchPoints){
+ const main=$('main'),root=document.scrollingElement||document.documentElement
+ const viewport=window.visualViewport
+ const zoomed=()=>viewport?.scale>1
+ const limit=()=>root.scrollHeight-root.clientHeight
+ function checkHeight(){
+  document.body.toggleAttribute('data-fits',limit()<=0&&!zoomed())
+ }
+ if('ResizeObserver' in window)new ResizeObserver(checkHeight).observe(main)
+ window.addEventListener('resize',checkHeight)
+ window.addEventListener('pageshow',checkHeight)
+ viewport?.addEventListener('resize',checkHeight)
+ checkHeight()
+
+ // Some embedded browsers still rubber-band the outer view. Only intercept
+ // a new outward pull at a boundary, never a swipe starting in the article.
+ let lastX,lastY
+ function releaseEdge(){
+  main.removeEventListener('touchmove',checkPull)
+ }
+ function checkPull(e){
+  if(e.touches.length!==1||zoomed()||!e.cancelable)return releaseEdge()
+  const {clientX,clientY}=e.touches[0],dx=clientX-lastX,dy=clientY-lastY
+  if(Math.abs(dy)<=Math.abs(dx))return
+  if(dy>0?root.scrollTop>0:root.scrollTop<limit()-0.5)return releaseEdge()
+  // Reverse from here without having to retrace the blocked part of the swipe.
+  lastX=clientX
+  lastY=clientY
+  e.preventDefault()
+ }
+ main.addEventListener('touchstart',e=>{
+  releaseEdge()
+  if(e.touches.length!==1||zoomed()||e.target.closest('.sculpture,#relief,.timeline,.light-stage,input,video[controls]'))return
+  if(root.scrollTop>0&&root.scrollTop<limit()-0.5)return
+  lastX=e.touches[0].clientX
+  lastY=e.touches[0].clientY
+  main.addEventListener('touchmove',checkPull,{passive:false})
+ },{passive:true})
+ main.addEventListener('touchend',releaseEdge,{passive:true})
+ main.addEventListener('touchcancel',releaseEdge,{passive:true})
+}
+
+// Absorb finger jitter on each axis without locking a rotation to either one.
+function touchTravel(distance){
+ return Math.sign(distance)*Math.max(0,Math.abs(distance)-6)
+}
+
+// A vertical start on a horizontal control is neither a tap nor a lost drag.
+function startsSlide(start,e,threshold){
+ const dx=Math.abs(e.clientX-start.x),dy=Math.abs(e.clientY-start.y)
+ if(!start.touch)return Math.max(dx,dy)>=threshold
+ if(Math.max(dx,dy)>6)start.moved=true
+ return dx>6&&dy<=dx*1.5
+}
+
 function syncThemeButton(){
  $('#night').setAttribute('aria-pressed',String(dark))
 }
