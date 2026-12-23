@@ -482,8 +482,6 @@ main>#jasper-os{padding-top:0}
 .os-index a:hover{color:#f1c7b3}
 .os-index a:focus-visible{outline-color:#eee}
 .os-rules path{stroke-dasharray:1100;stroke-dashoffset:calc(1100 * (1 - var(--rules,1)))}
-.os-plates figure:first-child{transform:translateY(calc(36px * var(--settle,0)))}
-.os-plates figure+figure{transform:translateY(calc(-36px * var(--settle,0)))}
 @container (max-aspect-ratio: 114/100){
  .os-focus .caseintro:before{inset:-55% -35%;background:radial-gradient(ellipse 53% 50% at center,#06070a 3%,#07080ae0 52%,transparent 98%)}
  .os-focus .caseintro{transform:translate3d(0,calc(-4cqh - 29cqh * var(--title)),0) scale(calc(1 - .22 * var(--title)));gap:clamp(11px,2.3cqh,22px)}
@@ -511,6 +509,104 @@ main>#jasper-os{padding-top:0}
 .os-overture:not([data-pin]) .os-optic img{display:block!important}
 .os-overture:not([data-pin]) .os-optic canvas{display:none}
 
+/* The second exposure sits over the same camera. In the static layout both
+   views are independent figures, in their natural reading order. */
+.os-overture{position:relative;margin-bottom:0}
+.os-overture:not([data-pin]) .os-blueprint{margin:var(--os-space) var(--pad) 0}
+.os-overture[data-pin] .os-blueprint{position:absolute;inset:0;opacity:var(--transfer,0);visibility:hidden}
+.os-overture[data-pin] .os-blueprint[data-in]{visibility:visible}
+.os-overture[data-pin] .os-focus[data-out]{visibility:hidden}
+.os-overture[data-pin] .os-object{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%}
+.os-overture[data-pin] .material-view{height:auto;aspect-ratio:auto;min-height:0}
+.os-overture[data-pin] .os-object .os-controls{padding-inline:var(--pad)}
+.os-overture[data-pin] .os-index,.os-overture[data-pin] .caseintro{opacity:calc(1 - var(--depart,0))}
+.os-landing{position:absolute;inset:calc(.985 * var(--travel,0px)) 0 auto;height:1px;pointer-events:none;outline:none}
+#jasper-os .os-overture[data-pin] .os-landing{scroll-margin-top:calc(var(--lock) + 12px)}
+.os-object figcaption{color:var(--ink);background:var(--bg);padding-block:12px}
+.os-process{padding-top:clamp(28px,4vw,74px)}
+.os-process .os-opening{margin:0;align-items:center;padding-inline:3vw}
+.os-process .os-chapter h2{display:grid;justify-items:start;gap:12px}
+.os-process .os-chapter h2 i{font-size:clamp(86px,12vw,255px);line-height:1}
+.os-process .os-chapter h2 span{letter-spacing:.07em}
+.os-process .os-chapter h2 span:before{display:none}
+/* Letterpress and projection share the same dark room. */
+#signature{--ink:#f8f7f3;--line:#eee9e04a;--muted:#c5c6ca;--accent:#e7bfa5;color:var(--ink);margin-inline:calc(-1 * var(--pad));padding:clamp(60px,7.6vw,150px) var(--pad) clamp(36px,5vw,90px);background:#101114;border:0}
+#signature .os-chapter{padding-inline:3vw;align-items:center}
+#signature .os-chapter h2{display:grid;gap:20px}
+#signature .os-chapter h2 span:before{display:none}
+#signature .os-chapter h2 i{font-size:clamp(62px,10vw,225px)}
+#signature .os-booth{display:flex;flex-direction:column-reverse;gap:17px}
+#signature .os-diptych{position:relative;overflow:hidden;background:radial-gradient(ellipse at 30% 25%,#2d3137,#16171b 77%);isolation:isolate}
+#signature .os-type{color:#fff;background:none;--accent:#d8b9a7;z-index:1;overflow:visible;pointer-events:none}
+#signature .os-lettering{width:71%;pointer-events:auto}
+#signature .os-lettering button:focus-visible{outline-color:#efc49a}
+#signature .os-rules{opacity:.62;pointer-events:none;clip-path:inset(-30% -20%)}
+#signature .os-note{padding:0}
+#signature .os-lightshow[data-cue] .os-type{transform:translateX(calc(50% * (1 - var(--open,1)))) scale(calc(1.34 - .34 * var(--open,1)))}
+#signature .os-lightshow[data-cue] #os-shadows{clip-path:inset(0 0 0 calc(100% * (1 - var(--open,1))));transform:scale(calc(1.3 - .3 * var(--open,1)));transform-origin:right}
+.os-lightshow[data-cue] #os-shadows:before{opacity:var(--first);transition:none}
+.os-lightshow[data-cue] #os-shadows:after{opacity:var(--second);transition:none}
+.os-lightshow[data-cue] .os-lettering>svg+svg>g:first-child{opacity:var(--t-weight);transition:none}
+.os-lightshow[data-cue] .os-lettering>svg+svg>:is(g+g,circle){opacity:var(--j-weight);transition:none}
+@media(max-width:600px){
+ #signature .os-booth{gap:6px}
+ #signature .os-type{overflow:hidden;aspect-ratio:1.85}
+ #signature .os-lettering{width:56%}
+ #signature .os-diptych{max-width:59svh;width:100%;margin-inline:auto}
+ #signature .os-lightshow[data-cue] .os-type{transform:translateY(calc(62% * (1 - var(--open,1)))) scale(calc(1.42 - .42 * var(--open,1)))}
+ #signature .os-lightshow[data-cue] #os-shadows{clip-path:inset(calc(100% * (1 - var(--open,1))) 0 0);transform-origin:bottom}
+}
+/* Two real optical variants, one protractor. */
+#identity{border:0;padding-top:0}
+#identity .os-chapter{display:block;text-align:center}
+#identity .os-chapter h2{display:flex;flex-direction:column;align-items:center;gap:12px}
+#identity .os-chapter h2 i{font-size:clamp(78px,11vw,215px)}
+#identity .os-chapter h2 span:before{display:none}
+#identity .os-chapter>div{max-width:53em;margin:clamp(20px,3vw,57px) auto 0}
+.os-assembly{width:min(100%,162svh);margin:auto}
+.os-turn{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;font-size:clamp(15px,1.32vw,23px)}
+.os-angles{display:flex;gap:clamp(18px,3vw,52px)}
+.os-angles button{font:italic clamp(28px,3.5vw,63px)/1.18 var(--os-serif);min-width:44px;min-height:44px;letter-spacing:-.06em;color:var(--muted);opacity:.62;border-bottom:1px solid transparent}
+.os-angles button[aria-pressed=true]{opacity:1;color:var(--accent);border-color:currentColor}
+.os-angles button:hover{opacity:1}
+.os-assembly .os-guides{opacity:calc(.76 * var(--guide,.32))}
+.os-assembly .os-trace{opacity:calc(.42 * var(--guide,1) * var(--trace,0))}
+.os-assembly .os-build{justify-content:center;padding-top:clamp(12px,2.5svh,48px)}
+.os-assembly .os-wings-track{width:min(100%,630px)}
+#interface .os-chapter{grid-template-columns:1.22fr 1fr;align-items:center}
+#interface .os-chapter h2 i{font-size:clamp(62px,8.4vw,180px)}
+.os-responsive[data-pin] .os-proof{aspect-ratio:auto;height:clamp(350px,min(46vw,69svh),1024px)}
+.os-sign{margin:0 auto clamp(20px,3.8svh,64px);width:clamp(44px,5.5vw,115px);transform:rotate(calc(-120deg * (1 - var(--seal,1)))) scale(calc(.54 + .46 * var(--seal,1)))}
+@media(max-width:960px){
+ #interface .os-chapter{grid-template-columns:1fr 1fr}
+ #interface .os-chapter h2{flex-wrap:wrap}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #signature .os-chapter,.os-process .os-opening{padding-inline:0}
+ #interface .os-chapter{grid-template-columns:1fr}
+ .os-responsive[data-pin] .os-proof{height:clamp(205px,min(86vw,42svh),440px)}
+ .os-responsive .os-palette li{font-size:13px}
+ .os-process .os-chapter h2 i,#signature .os-chapter h2 i,#identity .os-chapter h2 i,#interface .os-chapter h2 i{font-size:min(18vw,96px)}
+ .os-turn{flex-direction:column;gap:6px;text-align:center}
+ .os-angles{justify-content:space-around;width:100%}
+ .os-angles button{font-size:31px}
+ .os-object figcaption{padding-block:8px}
+}
+@media(max-width:600px){
+ .os-responsive .os-settings{display:grid;grid-template-columns:1fr;gap:7px}
+ .os-responsive .os-scale{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;margin:0;padding:0}
+ .os-responsive .os-scale .os-key{grid-column:1;justify-content:start;gap:8px}
+ .os-responsive .os-track{grid-area:2/1/3/3}
+ .os-responsive #os-guides{grid-area:1/2;gap:5px}
+ .os-responsive .os-theme,.os-responsive .os-palette{margin:0}
+ .os-responsive .os-palette li:before{height:24px}
+}
+@media(max-width:370px){
+ .os-responsive .os-scale,.os-responsive .os-key,.os-responsive #os-guides{font-size:12px}
+ .os-responsive .os-palette li{font-size:12px}
+ .os-responsive #os-guides svg{width:16px}
+}
+
 /* A chapter owns its extra distance. Removing the attribute restores normal
    flow, including after a live change to Reduce Motion. */
 [data-pin]::after{content:"";display:block;height:var(--travel)}
@@ -534,9 +630,27 @@ main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--
  [data-pin]::after,main>header[data-reading]::before{display:none}
  [data-pin]>[data-still],main>header{position:relative;top:auto}
 }
+
+/* A short printed table of contents doubles as a set of deep links. */
+.chapter-keys{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 clamp(30px,4vw,86px);gap:1.8vw}
+.chapter-keys a{position:relative;display:flex;align-items:center;gap:.8em;min-height:52px;font-size:clamp(14px,1.13vw,18px);border-top:1px solid var(--line);scroll-margin:116px}
+.chapter-keys a:after{content:'↘';margin-left:auto;font-size:1.14em;line-height:1}
+.chapter-keys i{color:var(--accent);font:italic 1.3em/1 'Times New Roman',serif}
+@media(hover:hover){
+ .chapter-keys a:hover{border-color:var(--accent)}
+}
+@media(max-width:740px){
+ .chapter-keys{grid-template-columns:repeat(2,1fr);gap:0 5vw}
+ .chapter-keys a{font-size:13px;gap:6px;min-height:46px}
+}
+@media(max-width:359px){
+ .chapter-keys a{font-size:12px;gap:4px}
+ .chapter-keys a:after{display:none}
+}
+:root:has(.af :target,.tea :target,#jasper-os :target){scroll-behavior:auto}
 </style>
 </head>
-<body data-revision="672b9fd50c12" data-page="jasper-os">
+<body data-revision="54a602dbcda3" data-page="jasper-os">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -568,6 +682,7 @@ restoreTheme()
 </div>
 <article class="section" id="jasper-os">
 <section class="os-overture" aria-labelledby="os-title">
+<div class="os-camera">
 <div class="os-focus">
 <div class="os-optic" aria-hidden="true"><img src="1.webp" alt="" draggable="false"><canvas hidden></canvas></div>
 <div class="caseintro">
@@ -584,9 +699,7 @@ restoreTheme()
 <a href="#interface">界面</a>
 </div>
 </div>
-</section>
-
-<section id="form" aria-labelledby="knot-title">
+<div class="os-blueprint" id="form">
 <figure class="os-object">
 <div class="material-view">
 <div class="os-cast">
@@ -610,6 +723,11 @@ restoreTheme()
 </span>
 </figcaption>
 </figure>
+</div>
+</div>
+<span class="os-landing" aria-hidden="true"></span>
+</section>
+<section class="os-process" aria-labelledby="knot-title">
 <div class="os-chapter os-opening">
 <h2 id="knot-title"><i lang="en">Trefoil</i><span>三叶结</span></h2>
 <div><p>三叶结只有一条首尾相接的曲线。我给它选了椭圆形的截面，沿着线走一圈，椭圆的大小和倾角也跟着变。</p>
@@ -624,6 +742,8 @@ restoreTheme()
 <div><p>我叫汤健。取英文名的时候，先定下来的是「健」的 J，后来才有了 Jasper。</p>
 <p>首页上，我把 Tang Jian 写全了。到了「关于」那一页，只取 T 和 J，做成一件能投出两种影子的雕塑。</p></div>
 </div>
+<div class="os-lightshow">
+<div class="os-booth">
 <div class="os-controls os-note">
 <span class="os-invite" hidden>点 Tang 或 Jian 看投影</span>
 <a class="os-link" href="about.html">去「关于」调光 <span aria-hidden="true">↗</span></a>
@@ -654,6 +774,8 @@ restoreTheme()
 </div>
 <div id="os-shadows" role="img" aria-label="同一件金属雕塑在两面墙上投出 T 和 J" data-light="dual"></div>
 </div>
+</div>
+</div>
 </section>
 
 <section class="os-block" id="identity" aria-labelledby="mark-title">
@@ -662,6 +784,14 @@ restoreTheme()
 <div><p>Jasper OS 是网站的名字。左上角那枚小标志，我想用得更久一点。以后即便换了署名，也能用它落款。</p>
 <p>选稿时，白底上我更喜欢翼尖利落的那一版。换到黑底，反倒是另一版更好看，弧线圆一些，空隙也宽一些。最后两版都留了下来。</p>
 <a class="os-link" href="lab.html">去实验室看立体标志 <span aria-hidden="true">↗</span></a></div>
+</div>
+<div class="os-assembly">
+<div class="os-desk">
+<div class="os-turn">
+<span>同一片翼，旋转两次，每次 120°。</span>
+<div role="group" class="os-angles" aria-label="查看每一步旋转" hidden>
+<button type="button" aria-pressed="false">0°</button><button type="button" aria-pressed="false">120°</button><button type="button" aria-pressed="true">240°</button>
+</div>
 </div>
 <div class="os-plates">
 <figure><svg viewBox="-52 -52 304 304" aria-hidden="true">
@@ -674,11 +804,12 @@ restoreTheme()
  <g class="os-trace"><g transform="rotate(0 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(120 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(240 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g></g><g class="os-wings"><g transform="rotate(0 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(120 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(240 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g></g></g></svg><figcaption><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.92324) translate(-94.2 -103.6)"><g transform="rotate(0 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(120 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(240 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g></g></svg> 深底白标</figcaption></figure>
 </div>
 <div class="os-controls os-build">
-<span>同一片翼，旋转两次，每次 120°。</span>
 <div class="os-track os-wings-track" hidden>
 <button data-spread="0">合拢</button>
 <input id="os-spread" type="range" min="0" max="100" value="32" aria-label="三片翼的分开程度">
 <button data-spread="100">拆开</button>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -689,6 +820,7 @@ restoreTheme()
 <div><p>起初我想把电脑桌面搬进浏览器，OS 就是那时起的名字。后来只留了三个入口，「作品」「实验」「关于」各自打开一页。</p>
 <p>作品可以一直加，首页我只留一屏。电脑上，名字和三叶结并排。到手机上，结移到下半屏，单手握着也能拨动。</p></div>
 </div>
+<div class="os-responsive">
 <div class="os-viewer">
 <div class="os-proof">
 <iframe class="os-screen" tabindex="-1" aria-hidden="true" title="首页在不同屏宽下的排版示样" inert sandbox="allow-same-origin" loading="lazy" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;zh-CN&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;*{box-sizing:border-box}
@@ -1041,9 +1173,11 @@ body[data-rules=on][data-theme=dark] .cover{--guide:#ebc8b7d4;--wash:#ebc8b712}
 </ul>
 </div>
 </div>
+</div>
 </section>
 
 <section class="os-end" aria-labelledby="welcome">
+<div class="os-sign" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.90447) translate(-97.7 -101.6)"><g transform="rotate(0 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(120 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(240 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g></g></svg></div>
 <p>起初，我只是想给以后的作品留个地方。<br>等网站做完，第一件作品也有了。</p>
 <h2 id="welcome">欢迎，<wbr>就从这里开始<span>。</span></h2>
 <a class="os-link" href="work.html">继续看作品 <span aria-hidden="true">→</span></a>
@@ -1509,6 +1643,7 @@ function osLetters(){
  for(const button of buttons){
   button.hidden=false
   button.onclick=()=>{
+   stage.dataset.adjusted='yes'
    const letter=button.dataset.letter
    const selection=stage.dataset.light===letter?'dual':letter
    stage.dataset.light=signature.dataset.light=selection
@@ -1522,12 +1657,15 @@ function osLetters(){
 // Both labelled endpoints are buttons. A native range supplies touch, keyboard
 // and screen reader behaviour between them.
 function osRange(input,attr,render){
- const update=()=>render(+input.value)
+ const update=()=>{delete input.dataset.auto;render(+input.value)}
  input.oninput=update
+ input.addEventListener('preview',e=>{
+  if(input.dataset.auto&&+input.value!==e.detail){input.value=e.detail;render(+input.value)}
+ })
  for(const button of all('[data-'+attr+']'))button.onclick=()=>{
   input.value=button.dataset[attr];update()
  }
- update()
+ render(+input.value)
 }
 function osSymbol(){
  const sheet=$('.os-plates'),spread=$('#os-spread')
@@ -1602,10 +1740,11 @@ function closeUp(canvas,refresh){
   paint=gpu(canvas,`
    float rim=pow(1.-max(0.,n.z),3.);
    float strip=g(h-.29,440.)+.47*g(h+.38,80.)+.29*g(h+.01,940.);
-   float studioLight=.048+.19*l*l+.46*strip+.53*rim;
+   float streak=g(h+.56-exposure*1.14,76.)*smoothstep(.0,.2,exposure);
+   float studioLight=.048+.19*l*l+.46*strip+.53*rim+.67*streak;
    float bounce=.105*g(h+.685,490.)*smoothstep(-.6,.3,r);
    vec3 dusk=vec3(.82,.88,1.)*studioLight+vec3(1.,.69,.46)*bounce;
-   vec3 daylight=gl_FragColor.rgb*.94+vec3(.04,.036,.025)*rim;
+   vec3 daylight=gl_FragColor.rgb;
    gl_FragColor=vec4(mix(dusk,daylight,exposure),1.);
   `)
  }catch{return}
@@ -1613,27 +1752,171 @@ function closeUp(canvas,refresh){
   canvas.hidden=true;still.hidden=false;paint=null;refresh()
  },{once:true})
  let last,screen
- return (t,remeasure)=>{
-  if(!paint||last===t&&!remeasure)return
+ return (t,dock,fit,remeasure)=>{
+  if(!paint||last===t+dock&&!remeasure)return
   if(remeasure||!screen){
    const {clientWidth:w,clientHeight:h}=canvas.parentElement
    if(!w||!h)return
    screen={w,h}
   }
-  last=t
+  last=t+dock
   const {w,h}=screen
   const portrait=w/h<1.14
   const dpr=Math.min(devicePixelRatio||1,2,2200/Math.max(w,h),Math.sqrt(2250000/(w*h)))
   const start=Math.max(w*1.65,h*2.36),end=portrait?Math.min(w*.98,h*.61):Math.min(w*.51,h*.94)
-  const size=start*Math.pow(end/start,t)
-  paint(-.38*(1-t)+.10*t,-.19*(1-t),{
+  const object=start*Math.pow(end/start,t)
+  const size=object+(fit.size-object)*dock
+  const to=(x,final)=>x+(final-x)*dock
+  paint(to(-.38*(1-t)+.10*t,0),-.19*(1-t),{
    w:Math.ceil(w*dpr),h:Math.ceil(h*dpr),size:size*dpr,
-   x:.16*(1-t)+(portrait?0:.44)*t,
-   y:-.16*(1-t)+(portrait?-.245:.074)*t,
+   x:to(.16*(1-t)+(portrait?0:.44)*t,fit.x),
+   y:to(-.16*(1-t)+(portrait?-.245:.074)*t,fit.y),
    light:t
   })
   canvas.hidden=false;still.hidden=true
  }
+}
+
+
+// Hand the live mesh to its wireframe twin in exactly the same projection.
+// The landing marker lets a keyboard or a deep link skip the camera move.
+function identityScenes({scene,detail,part,set,remember},reflow){
+ const opener=$('.os-overture'),stage=$('.os-focus'),canvas=$('.os-optic canvas')
+ const plate=$('.os-blueprint'),landing=$('.os-landing'),cast=$('.os-cast')
+ const tool=$('.os-compare'),menu=$('.os-index')
+ let camera,dirty=true,fit
+ const position=x=>tool.dispatchEvent(new CustomEvent('approach',{detail:x}))
+ const path=scene(opener,2.64,(p,entry,exit,measure)=>{
+  const t=part(p,.01,.419),dock=part(p,.49,.697),fade=part(p,.654,.722)
+  set(stage,'dolly',t)
+  set(stage,'title',part(t,.04,.83))
+  set(stage,'shade',.98*part(t,.01,.38)*(1-part(t,.59,.88)))
+  set(stage,'depart',part(p,.5,.63))
+  menu.toggleAttribute('hidden',p>=.63)
+  set(plate,'transfer',fade)
+  stage.toggleAttribute('data-out',fade===1)
+  plate.toggleAttribute('data-in',fade>.01)
+  if(measure)dirty=true
+  if(exit<1&&fade<1){
+   if(camera===undefined)camera=closeUp(canvas,reflow)||null
+   camera?.(t,dock,fit,dirty)
+   dirty=false
+  }
+  position(97*part(p,.706,.843)-50*part(p,.858,.965))
+ })
+ path.measure=()=>{
+  // Mark up the ordinary, unpinned version as the default fragment target.
+  // When pinned, its natural location is at the end of the scroll sequence.
+  const target=path.active?landing:plate
+  if(!target.id){
+   ;(path.active?plate:landing).removeAttribute('id')
+   target.id='form'
+  }
+  if(!path.active)return
+  const box=stage.getBoundingClientRect(),view=cast.getBoundingClientRect()
+  fit={size:view.width,x:(view.left+view.width/2-box.left)*2/box.width-1,y:1-(view.top+view.height/2-box.top)*2/box.height}
+ }
+ path.reset=()=>{position(47);menu.hidden=false;stage.removeAttribute('data-out');plate.removeAttribute('data-in')}
+ // The fragment marker lies after the controls, outside the sticky panel.
+ // Focus the actual slider once the new scroll position has been painted.
+ function focusForm(){
+  if(location.hash!=='#form')return
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(location.hash!=='#form'||tool.hidden||path.active&&!plate.hasAttribute('data-in'))return
+   const r=tool.getBoundingClientRect()
+   if(r.bottom>0&&r.top<innerHeight)tool.focus({preventScroll:true})
+  }))
+ }
+ window.addEventListener('hashchange',focusForm)
+ window.addEventListener('load',focusForm,{once:true})
+
+ const show=$('.os-lightshow'),slides=$('#os-shadows'),letters=$('.os-lettering'),lines=$('.os-rules')
+ const stopLight=()=>{
+  show.removeAttribute('data-cue')
+  set(show,'open',1)
+  set(lines,'rules',1)
+ }
+ for(const b of all('[data-letter]'))b.addEventListener('click',stopLight)
+ function light(p){
+  if(slides.dataset.adjusted)return
+  show.toggleAttribute('data-cue',true)
+  set(show,'open',part(p,.042,.323))
+  set(lines,'rules',part(p,-.19,.27))
+  // Hold the first exposure under the second, then lift it entirely before
+  // the second one fades. The dual plate is only visible at the end.
+  const second=part(p,.406,.585),both=part(p,.73,.918)
+  set(show,'first',1-part(p,.58,.68))
+  set(show,'second',second*(1-both))
+  set(letters,'t-weight',1-.85*second*(1-both))
+  set(letters,'j-weight',1-.85*part(p,.05,.24)*(1-second))
+ }
+ const shadows=scene(show,1.55,light)
+ shadows.reset=stopLight
+ remember('lights',()=>!!slides.dataset.adjusted,v=>{
+  if(v){slides.dataset.adjusted='yes';stopLight()}
+ })
+
+ // Turn the original engraved wing about its own (100,100) construction
+ // centre. The outer group retains the distinct optical centring of B and C.
+ const plateSet=$('.os-plates'),ruler=$('.os-angles'),stops=all('.os-angles button')
+ const rotations=all('.os-wings').map(group=>[...group.children])
+ const gap=$('#os-spread')
+ let choice,firstAngle,secondAngle
+ ruler.hidden=false
+ gap.dataset.auto='true'
+ function preview(input,n){
+  if(input.dataset.auto&&+input.value!==n)input.dispatchEvent(new CustomEvent('preview',{detail:n}))
+ }
+ function fold(a,b){
+  if(a===firstAngle&&b===secondAngle)return
+  firstAngle=a
+  secondAngle=b
+  for(const group of rotations){
+   group[1].setAttribute('transform','rotate('+a.toFixed(2)+' 100 100)')
+   group[2].setAttribute('transform','rotate('+b.toFixed(2)+' 100 100)')
+  }
+  const index=b>180?2:a>60?1:0
+  stops.forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)))
+  set(plateSet,'guide',1-.66*b/240)
+ }
+ function step(i){
+  choice=i
+  fold(i>0?120:0,120*i)
+ }
+ stops.forEach((button,i)=>button.onclick=()=>{
+  step(i)
+  // Selecting an angle reassembles the wings even after a manual spread.
+  gap.dataset.auto='true'
+  preview(gap,i===2?0:24)
+ })
+ function separate(){
+  step(2)
+  delete gap.dataset.auto
+ }
+ gap.addEventListener('input',separate)
+ for(const b of all('[data-spread]'))b.addEventListener('click',separate)
+ const identity=scene($('.os-assembly'),1.37,p=>{
+  if(choice!=null)return
+  const lead=120*part(p,.08,.343)
+  fold(lead,lead+120*part(p,.37,.705))
+  preview(gap,Math.round(36+40*part(p,.15,.6)-76*part(p,.722,.953)))
+ })
+ identity.reset=()=>{if(choice==null){fold(120,240);preview(gap,32)}}
+ remember('turn',()=>choice==null?null:[choice,+gap.value],state=>{
+  if(!Array.isArray(state))return
+  const [i,n]=state
+  if(stops[i]&&Number.isFinite(n)){step(i);preview(gap,n)}
+ })
+
+ const width=$('#os-width'),narrow=matchMedia('(max-width:600px)')
+ width.dataset.auto='true'
+ const screen=scene($('.os-responsive'),1.02,p=>{
+  // Screen breakpoints are those of the real home page in the local frame.
+  const q=part(p,.08,.88)
+  preview(width,Math.round(390+1050*(narrow.matches?1-q:q)))
+ })
+ screen.reset=()=>preview(width,narrow.matches?390:1440)
+ detail($('.os-end'),p=>set($('.os-end'),'seal',part(p,0,.94)))
 }
 
 // The document remains the only vertical scroller. Measure the stationary
@@ -1654,6 +1937,7 @@ function closeUp(canvas,refresh){
  function scene(box,run,paint){
   const pin=box.firstElementChild
   pin.setAttribute('data-still','')
+  box.dataset.scene=box.id||box.dataset.work||box.classList[0]
   const s={box,pin,run,paint}
   scenes.push(s)
   return s
@@ -1674,7 +1958,7 @@ function closeUp(canvas,refresh){
   for(const s of scenes){
    s.height=s.pin.offsetHeight
    s.active=enabled&&s.height+top+12<=h
-   s.lock=s.box===opening?top:Math.max(top+4,Math.round((h+top-s.height)/2))
+   s.lock=s.box===opening?top:s.atTop?top+7:Math.max(top+4,Math.round((h+top-s.height)/2))
    s.travel=Math.round(h*(typeof s.run==='function'?s.run():s.run))
   }
   for(const s of scenes){
@@ -1695,7 +1979,11 @@ function closeUp(canvas,refresh){
    const r=d.el.getBoundingClientRect()
    d.top=r.top+y;d.height=r.height;d.last=null
   }
-  for(const s of scenes)s.measure?.()
+  for(const s of scenes){
+   s.measure?.()
+   if(!s.active)s.reset?.()
+  }
+  depth=root.scrollHeight-root.clientHeight
   header.toggleAttribute('data-reading',!collection&&!motion.matches&&depth>0)
   draw()
  }
@@ -1726,7 +2014,7 @@ function closeUp(canvas,refresh){
   for(const d of details){
    const span=Math.min(.65*h,.34*h+d.height*.52)
    const p=enabled?clamp(1-(Math.min(depth,d.top-h+span)-y)/span):1
-   if(d.last!==p){d.last=p;d.render(p)}
+   if(d.last!==p){d.last=p;d.render(p,enabled)}
   }
  }
  function update(){
@@ -1757,21 +2045,30 @@ function closeUp(canvas,refresh){
   for(const box of all('.piece')){
    const art=box.querySelector('.shot'),panes=[...art.querySelectorAll('.panels>div')]
    const snow=art.querySelector('.window-view'),os=art.querySelector('.pairshot')
-   scene(box,panes.length ? .34 : snow ? .5 : os ? .52 : .18,(p,entry,exit)=>{
+   scene(box,panes.length ? 1.14 : snow ? 1.18 : os ? .94 : .18,(p,entry,exit)=>{
     const t=part(entry,.15,1)
     set(box,'enter',t)
     set(box,'progress',.15*t+.85*p)
     set(box,'leave',ease(exit))
     set(box,'light',t*(1-part(exit,0,.78)))
     if(panes.length){
-     const join=part(p,.24,.91)
+     // Three independent film gates. Hold the faces before the first cut
+     // and end on the shared room, flanked by two details from the edit.
+     const join=part(p,0,.285)
      set(art,'join',join)
      set(art,'gap-x',1-join)
-     // Sally, who rides in last, settles a fraction after the other two.
-     panes.forEach((pane,i)=>set(pane,'offset',1-part(p,[.02,.10,.21][i],[.66,.78,.92][i])))
+     panes.forEach((pane,i)=>{
+      const side=i-1,start=[.28,.47,.365][i]
+      const gate=part(p,start,start+.38),flat=part(p,.59,.94)
+      set(pane,'offset',1-part(p,[0,.04,.102][i],.285))
+      set(pane,'feed',(i===1?-1:1)*gate*100,'%')
+      set(pane,'lift',1-(i===1?-.065:.14)*flat)
+      set(pane,'turn',-side*flat*15,'deg')
+      set(pane,'rise',Math.sin(Math.PI*gate))
+     })
     }else if(snow){
      // Track the window frame on the exterior still, not the full canvas.
-     const limit=5.96,z=Math.pow(limit,part(p,.01,.94)),aim=(1-1/z)/(1-1/limit)
+     const limit=5.96,z=Math.pow(limit,part(p,.05,.91)),aim=(1-1/z)/(1-1/limit)
      const x=39.4+10.6*aim,y=55.6-5.6*aim,inside=part(z,1.69,2.66)
      set(snow,'approach',z)
      set(snow,'dx',x-39.4,'%')
@@ -1786,14 +2083,24 @@ function closeUp(canvas,refresh){
      set(snow,'glow',.78*(1-part(z,2.05,2.98)))
      set(snow,'room',Math.min(1+.055*(1-part(z,4.4,limit)),.237*z))
     }else if(os){
-     set(os,'zoom',1-part(p,0,.59))
-     set(os,'screen',part(p,.29,.66))
-     set(os,'metal',1-part(p,.62,.74))
-     set(os,'handset',part(p,.50,.93))
+     set(os,'zoom',1-part(p,.027,.675))
+     set(os,'screen',part(p,.38,.704))
+     set(os,'metal',1-part(p,.661,.742))
+     set(os,'handset',part(p,.58,.92))
     }
    })
   }
  }
+ // A direct manipulation owns its control from then on. A return visit
+ // through the language link restores the same object and the same frame.
+ function remember(key,read,restore){
+  window.addEventListener('savechapter',e=>{e.detail[key]=read()})
+  window.addEventListener('restorechapter',e=>{
+   const value=e.detail[key]
+   if(value!=null)restore(value)
+  })
+ }
+ const tools={scene,detail,clamp,ease,part,set,remember}
  const reel=$('.af-reel')
  if(reel){
   const strip=$('.af-strip'),meter=$('.af-position')
@@ -1836,47 +2143,19 @@ function closeUp(canvas,refresh){
    max=Math.max(0,strip.scrollWidth-strip.clientWidth)
    set(meter,'length',strip.clientWidth/Math.max(1,strip.scrollWidth))
   }
-  const cels=all('.af-cels figure')
-  detail($('.af-cels'),p=>cels.forEach((el,i)=>{
-   const settle=part(p,i*.085,.56+i*.085)
-   set(el,'delay',Math.round((1-settle)*(30+i*4)))
-   set(el,'density',.52+.48*settle)
-  }))
+  afternoonScenes(tools)
  }
  const winter=$('.tea-journey')
  if(winter){
-  scene(winter,.72,p=>{
+  scene(winter,1.02,p=>{
    const push=part(p,.035,.91)
    set(winter,'push',push)
    set(winter,'lens',Math.pow(3.86,push))
   })
-  const photos=all('.tea-pair figure')
-  detail($('.tea-pair'),p=>photos.forEach((el,i)=>set(el,'align',(i?26:56)*(1-part(p,i*.18,.92)),'px')))
-  const sheet=$('.tea-guides'),ending=$('.tea-end')
-  detail(sheet,p=>set(sheet,'trace',part(p,.08,.89)))
-  detail(ending,p=>set(ending,'warmth',.52+.48*ease(p)))
+  winterScenes(tools)
  }
  const opening=$('.os-overture')
- if(opening){
-  const stage=$('.os-focus'),canvas=$('.os-optic canvas')
-  let camera,dirty=true
-  scene(opening,.9,(p,entry,exit,remeasure)=>{
-   const t=part(p,.015,.95)
-   set(stage,'dolly',t)
-   set(stage,'title',part(p,.04,.73))
-   set(stage,'shade',.95*part(p,.09,.42)*(1-part(p,.54,.85)))
-   if(remeasure)dirty=true
-   if(exit<1){
-    if(camera===undefined)camera=closeUp(canvas,reflow)||null
-    camera?.(t,dirty)
-    dirty=false
-   }
-  })
-  const tool=$('.os-compare'),lines=$('.os-rules'),plates=$('.os-plates')
-  detail($('.os-object'),p=>tool.dispatchEvent(new CustomEvent('approach',{detail:47+43*(1-part(p,.08,.9))})))
-  detail(lines,p=>set(lines,'rules',part(p,0,.79)))
-  detail(plates,p=>set(plates,'settle',1-part(p,.02,.96)))
- }
+ if(opening)identityScenes(tools,reflow)
  if('ResizeObserver' in window){
   const watcher=new ResizeObserver(reflow)
   for(const el of [measure,$('main'),header,...scenes.map(s=>s.pin)])watcher.observe(el)
@@ -1900,7 +2179,7 @@ function closeUp(canvas,refresh){
   const last=document.documentElement.scrollHeight-document.documentElement.clientHeight
   return [start,Math.min(last-start,parseFloat(el.style.getPropertyValue('--travel')))]
  }
- const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-scrub','.af-track input','#af-spread']
+ const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-slice','.tea-scrub','.af-track input','#af-spread']
  const buttons=['button[data-view]','[data-letter]','[data-tone]','#os-guides','#views button','[data-pass]','[data-take]']
  link.addEventListener('click',e=>{
   if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
@@ -1914,10 +2193,10 @@ function closeUp(canvas,refresh){
   const anchor=innerHeight*.36
   const state={to:url.pathname,time:Date.now(),buttons:{},sliders:{}}
   if(scrollY>4){
-   for(const [i,el] of all('[data-pin]').entries()){
+   for(const el of all('[data-pin]')){
     const [y,travel]=span(el)
     if(travel>0&&scrollY>=y&&scrollY<=y+travel){
-     state.scene=[i,(scrollY-y)/travel]
+     state.scene=[el.dataset.scene,(scrollY-y)/travel]
      const reel=el.querySelector('.af-strip')
      if(reel)state.filmstrip=reel.scrollLeft/Math.max(1,reel.scrollWidth-reel.clientWidth)
      break
@@ -1931,15 +2210,19 @@ function closeUp(canvas,refresh){
   }
   for(const sel of sliders){
    const input=$(sel)
-   if(!input||input.hidden||sel==='#balance'&&$('#reset-light').disabled)continue
+   if(!input||input.hidden||input.dataset.auto||sel==='#balance'&&$('#reset-light').disabled)continue
    if(sel==='.af-track input'&&!input.dataset.started)continue
    state.sliders[sel]=input.value
   }
-  for(const sel of buttons)state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+  for(const sel of buttons){
+   if(sel==='[data-pass]'&&$('.tea-views')?.dataset.auto)continue
+   state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+  }
   const compare=$('.os-compare')
   if(compare?.dataset.adjusted)state.seam=compare.getAttribute('aria-valuenow')
   const film=$('.screening video')
   if(film){state.position=film.currentTime;state.muted=film.muted}
+  window.dispatchEvent(new CustomEvent('savechapter',{detail:state}))
   try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
  })
  let state
@@ -1954,7 +2237,10 @@ function closeUp(canvas,refresh){
  }
  for(const sel of sliders){
   const input=$(sel),v=state.sliders[sel]
-  if(!input||v==null||!Number.isFinite(+v)||v===input.value&&!['#balance','.af-track input'].includes(sel))continue
+  if(!input||v==null||!Number.isFinite(+v))continue
+  // A manual stop can match the initial value. Still hand control back to
+  // the visitor before the restored scroll position drives the next frame.
+  if(v===input.value&&!input.dataset.auto&&!['#balance','.af-track input'].includes(sel))continue
   input.value=v
   input.dispatchEvent(new Event('input',{bubbles:true}))
  }
@@ -1967,10 +2253,11 @@ function closeUp(canvas,refresh){
    film.currentTime=state.position
   }
  }
+ window.dispatchEvent(new CustomEvent('restorechapter',{detail:state}))
  if(state.read||state.end)requestAnimationFrame(()=>{
   const r=state.read&&blocks()[state.read[0]]?.getBoundingClientRect()
   let top=r?scrollY+r.top+r.height*state.read[1]-innerHeight*.36:document.documentElement.scrollHeight
-  const pin=state.scene&&all('[data-pin]')[state.scene[0]]
+  const pin=state.scene&&all('[data-pin]').find(el=>el.dataset.scene===state.scene[0])
   if(pin){
    const [y,travel]=span(pin)
    top=y+travel*state.scene[1]

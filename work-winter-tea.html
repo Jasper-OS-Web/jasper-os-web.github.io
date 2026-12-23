@@ -348,7 +348,6 @@ html:lang(en) .film[data-format=landscape] .page-title{font-size:clamp(37px,5vw,
  html:lang(en) .film[data-format=landscape] .page-title{font-size:clamp(42px,12.7vw,84px)}
 }
 
-/* The film stays in its original two columns. Notes have their own page rhythm. */
 #film,#notes,#motion,#afterword{scroll-margin-top:clamp(72px,10svh,105px)}
 #film{flex:none}
 @media(min-width:901px) and (min-aspect-ratio:1/1) and (min-height:660px){
@@ -368,10 +367,7 @@ html:lang(en) .film[data-format=landscape] .page-title{font-size:clamp(37px,5vw,
 .tea>section{margin-bottom:var(--space)}
 .tea figcaption,.tea .tea-fine,.tea-level{font-size:14px;color:var(--muted);line-height:1.75}
 .tea figcaption{margin-top:13px}
-.tea-lead,.tea-pair{display:grid;align-items:end;grid-template-columns:4fr 7fr;gap:var(--gutter)}
-.tea-lead{align-items:center;margin:clamp(32px,4.6vw,80px) 0 clamp(36px,4.75vw,84px)}
-.tea-lead h3{font-size:clamp(45px,5.2vw,91px);margin-bottom:0;line-height:1.16}
-.tea-lead p{max-width:30em}
+.tea-pair{display:grid;align-items:end;grid-template-columns:4fr 7fr;gap:var(--gutter)}
 .tea-pair>figure:first-child{width:91%}
 .tea-pair img,.tea-split img{aspect-ratio:16/9;object-fit:cover}
 .tea-swatch{display:grid;grid-template-columns:1fr 1.42fr;align-items:center;gap:clamp(34px,6vw,120px);max-width:91%;margin:0 auto clamp(36px,4vw,76px)}
@@ -483,9 +479,7 @@ html:lang(en) .film[data-format=landscape] .page-title{font-size:clamp(37px,5vw,
 @media(max-width:640px){
  .tea{--space:72px}
  .tea-index{min-height:58px;font-size:13px}
- .tea-lead{display:block;margin:22px 0 28px}
  .tea h3{font-size:clamp(27px,7.55vw,38px);margin-bottom:16px}
- .tea-lead h3{font-size:clamp(32px,9.4vw,52px);line-height:1.25;margin-bottom:22px}
  .tea p{font-size:15px;line-height:1.92}
  .tea :is(figcaption,.tea-fine,.tea-level){font-size:13px}
  .tea figcaption{margin-top:9px}
@@ -540,14 +534,167 @@ html:lang(en) .tea h3{font-family:'Times New Roman',serif;letter-spacing:-.045em
 .tea-journey[data-pin] .tea-swatch{grid-template-columns:1.68fr 1fr;gap:clamp(36px,5.6vw,104px);max-width:none}
 .tea .tea-journey[data-pin] .tea-crop{aspect-ratio:16/9;background:#aab5d5}
 .tea .tea-journey[data-pin] .tea-crop img{width:100%;inset:0;transform-origin:35.5% 58%;transform:translate3d(calc(14.5% * var(--push)),calc(-8% * var(--push)),0) scale(var(--lens))}
-.tea-journey[data-pin] .tea-swatch:before{content:'';position:absolute;inset:-18% calc(-1 * var(--pad));z-index:-1;background:radial-gradient(ellipse 62% 50% at 40% 50%,#e9b57440,transparent);opacity:var(--push)}
-.tea-journey[data-pin] .tea-swatch>div+div{transform:translateY(calc(22px * (1 - var(--push))))}
 .tea-guides:before,.tea-guides:after{transform:scaleX(var(--trace,1));transform-origin:left}
-.tea-pair figure{transform:translateY(var(--align,0))}
 .tea-end p{opacity:var(--warmth,1)}
 @media(max-width:760px){
  .tea .tea-journey[data-pin] .tea-swatch{display:flex;flex-direction:column-reverse;align-items:stretch;gap:26px}
  .tea-journey{margin-bottom:26px}
+}
+
+/* Wide-screen opening. Leave the entire native composition and its transport visible. */
+@media(min-width:841px) and (min-height:641px){
+ main>#film{--theatre:min(100%,max(480px,(100svh - clamp(292px,41svh,480px)) * 16 / 9));grid-template-columns:1fr 1fr;align-content:center;gap:clamp(9px,1.3svh,24px) 4vw;padding-block:1svh 2.5svh}
+ #film .film-title{grid-column:1/3;grid-row:1;justify-self:center;width:var(--theatre);display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+ #film .film-title .page-title{font-size:clamp(46px,min(6.85vw,9.1svh),125px);line-height:1.12;margin:0 0 0 -.04em}
+ html:lang(en) #film .film-title .page-title{font-style:italic;font-size:clamp(52px,min(7.45vw,10.3svh),146px)}
+ #film .screening:not(:fullscreen){grid-column:1/3;grid-row:2;justify-self:center;width:var(--theatre)}
+ #film .screening:not(:fullscreen) video{box-shadow:0 22px 40px -22px #36406866}
+ #film .film-note{display:flex;align-items:baseline;justify-content:space-between;grid-column:1/-1;justify-self:center;width:var(--theatre);max-width:none;gap:20px}
+ #film .film-note a{margin-top:0}
+ #film .film-note p{font-size:clamp(16px,1.4vw,22px)}
+}
+.tea :is(#edit,#scarf,#turn,#paw){scroll-margin-block-start:calc(clamp(72px,10svh,105px) + 12px)}
+.tea-index{border:0}
+.tea-story{margin-top:clamp(50px,8vw,136px)}
+.tea-story h3#tea-story-title{font-size:clamp(49px,min(8vw,14svh),148px);line-height:1.11;text-align:center;letter-spacing:-.06em;margin:0 auto clamp(30px,5vw,91px)}
+html:lang(en) .tea-story h3#tea-story-title{font-style:italic;line-height:.98}
+.tea-iris:not(.lit) .tea-cut{margin-top:32px}
+.tea-iris:not(.lit) .tea-notes{display:grid;grid-template-columns:4fr 7fr;gap:var(--gutter)}
+.lit .tea-lightbox{width:min(100%,112svh);margin:auto}
+.lit .tea-pair{position:relative;display:grid;grid-template-columns:1fr;overflow:hidden;aspect-ratio:16/9;isolation:isolate;gap:0}
+.lit .tea-pair figure{margin:0;grid-area:1/1;width:100%;height:100%;position:relative;overflow:hidden;isolation:isolate}
+.lit .tea-pair img{width:100%;height:100%;position:absolute;inset:0}
+.lit .tea-pair figure:first-child img{transform-origin:45% 48%;transform:scale(calc(1 + var(--push-in,0) * .48))}
+.lit .tea-pair figure+figure{clip-path:circle(var(--aperture,0%) at 45% 48%)}
+.lit .tea-pair figure+figure img{transform:scale(calc(1 + .29 * var(--reverse,1)));transform-origin:41% 63%}
+.lit .tea-pair figcaption{position:absolute;inset:auto 0 0;color:white;padding:7% 4.5% 3%;margin:0;font-size:clamp(14px,1.22vw,21px);background:linear-gradient(transparent,#130c1094);text-shadow:0 1px 4px #2415147a;opacity:0}
+.lit .tea-pair:not([data-in-cut]) .visible figcaption{opacity:1}
+.lit .tea-pair[data-in-cut] figcaption{transition:none}
+.tea-iris.lit .tea-cut{margin:clamp(18px,3.5svh,56px) 0 0;display:grid;grid-template-columns:1fr 2.3fr;align-items:start;gap:6%}
+.tea-pass{display:flex;align-items:center;gap:clamp(18px,2.2vw,48px)}
+.tea-pass button,.tea-angles button{position:relative;min-height:44px;min-width:44px;color:var(--muted);font-size:clamp(15px,1.4vw,24px)}
+.tea-pass button[aria-pressed=true],.tea-angles button[aria-pressed=true]{color:var(--ink)}
+.tea-pass button:after,.tea-angles button:after{content:"";position:absolute;bottom:1px;height:2px;background:var(--accent);width:100%;inset-inline:0;transform:scaleX(0)}
+.tea-pass button[aria-pressed=true]:after,.tea-angles button[aria-pressed=true]:after{transform:scaleX(1)}
+.lit .tea-notes{display:grid;min-height:6em}
+.lit .tea-notes p{grid-area:1/1;opacity:0;visibility:hidden;max-width:none;font-size:clamp(16px,1.24vw,22px);line-height:1.8}
+.lit .tea-notes p.visible{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:no-preference){
+ .tea-iris.by-hand .tea-pair figure+figure{transition:clip-path .68s cubic-bezier(.38,0,.12,1)}
+ .tea-iris.by-hand .tea-pair img{transition:transform .68s cubic-bezier(.38,0,.12,1)}
+ .lit .tea-pair figcaption,.lit .tea-notes p{transition:opacity .25s}
+ .tea-pass button:after,.tea-angles button:after{transition:transform .22s}
+}
+@media(max-width:740px){
+ .tea-story h3#tea-story-title{font-size:clamp(42px,12.2vw,78px)}
+ .tea-iris:not(.lit) .tea-notes{display:block}
+ .lit .tea-pair{margin-inline:calc(-1 * var(--pad));aspect-ratio:1.38}
+ .lit .tea-pair figcaption{font-size:13px;padding:14% var(--pad) 4%}
+ .tea-iris.lit .tea-cut{grid-template-columns:1fr;margin-top:10px;gap:18px}
+ .lit .tea-notes p{font-size:16px}
+ .tea-pass{gap:26px}
+}
+.tea .tea-journey{margin-inline:calc(-1 * var(--pad));margin-bottom:clamp(30px,6vw,108px);background:#101c31;color:#fffafa}
+.tea .tea-journey .tea-swatch{max-width:none;gap:0;align-items:center}
+.tea-journey .tea-swatch>div+div{padding:clamp(30px,5vw,98px) 12%}
+.tea .tea-swatch h3{font-size:clamp(32px,3.6vw,77px);line-height:1.12}
+.tea .tea-swatch p{color:#e6e4e9;line-height:1.7}
+.tea .tea-journey[data-pin] .tea-swatch{gap:0;grid-template-columns:1.72fr 1fr}
+.tea .tea-journey[data-pin] .tea-crop{aspect-ratio:1.49;max-height:76svh}
+.tea .tea-journey[data-pin] .tea-crop img{height:100%;object-fit:cover}
+.tea .tea-journey[data-pin] .tea-swatch>div+div{transform:translateY(calc(45px * (1 - var(--push,1))));opacity:calc(.48 + .52 * var(--push,1))}
+@media(max-width:760px){
+ .tea .tea-journey .tea-swatch{display:flex;flex-direction:column;gap:0}
+ .tea .tea-journey .tea-swatch>div+div{padding:9vw var(--pad) 12vw}
+ .tea .tea-swatch h3{font-size:clamp(30px,8.1vw,50px)}
+}
+.tea-model{width:min(100%,140svh);margin:auto}
+.tea-scope{display:flex;align-items:center;justify-content:space-between;gap:6%;margin:0 0 12px;min-height:44px;font-size:clamp(13px,1.12vw,18px)}
+.tea-loupe-toggle{display:flex;align-items:center;gap:.45em;min-height:44px;flex:none;color:var(--muted);border-bottom:1px solid transparent}
+.tea-loupe-toggle[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+.tea-loupe-toggle svg{width:1.32em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:1.7}
+.tea-guides.inspect{touch-action:pan-y pinch-zoom;cursor:crosshair;user-select:none;-webkit-user-select:none;--diam:min(24%,36svh)}
+.tea-guides.inspect>img{pointer-events:none}
+.tea-model .tea-paper{overflow:clip;background:linear-gradient(155deg,#fffdfa,#eae4dc);padding:2.5% 5% 1.75%;color:#42271d}
+[data-theme=dark] .tea-model .tea-paper{overflow:clip;background:linear-gradient(155deg,#433d3b,#252321);color:#f4f1ee}
+.tea-loupe{
+ touch-action:inherit;position:absolute;top:0;left:0;width:var(--diam);aspect-ratio:1;border-radius:50%;cursor:grab;z-index:3;
+ isolation:isolate;overflow:hidden;background:#fffcf5;box-shadow:0 0 0 1px #37231e42,0 0 0 3px #fffc,0 0 0 4px #71473055,1px 16px 38px -6px #33201c57;transform-origin:center
+}
+.tea-loupe:active{cursor:grabbing}
+.tea-loupe:after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 4px #fff8,inset 0 1px 10px #4e342556;background:linear-gradient(127deg,#fff7 6%,#fff1 25%,transparent 25.4%,transparent 74%,#fff2)}
+.tea-loupe img{position:absolute;inset:0 auto auto 0;max-width:none;pointer-events:none}
+.tea-reticle{position:absolute;inset:0 auto auto 0;pointer-events:none;z-index:2}
+.tea-reticle:after{content:"";position:absolute;inset:-14px;box-shadow:0 0 0 1px #fff,0 0 0 2px #4a3136c9;border-radius:50%}
+.tea-guides[data-clear] .tea-loupe{pointer-events:none}
+.tea-model .tea-angles{margin-top:1.5%;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}
+.tea-angles button{font-size:clamp(14px,1.35vw,20px)}
+.tea-model figcaption{text-align:center;font-size:13px}
+@media(prefers-reduced-motion:no-preference){
+ .tea-optics.by-hand :is(.tea-loupe,.tea-loupe img,.tea-reticle){transition:opacity .28s,transform .58s cubic-bezier(.26,.72,.15,1)}
+}
+@media(max-width:700px){
+ .tea-model{width:100%}
+ .tea-scope{gap:4%;font-size:13px}
+ .tea-model .tea-paper{padding:5% 2% 2%}
+ .tea-guides.inspect{--diam:min(58%,26svh);margin-top:calc(var(--diam) + 24px)}
+ .tea-guides[data-clear]{margin-top:calc(var(--diam) * .5 + 12px);margin-bottom:calc(var(--diam) * .5 + 12px)}
+ .tea-model .tea-angles{margin-top:12px}
+ .tea-model figcaption{line-height:1.5}
+}
+.tea-revision{display:block}
+.tea-revision .tea-copy{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3vw;max-width:none;align-items:baseline;margin:0 auto clamp(30px,5vw,85px)}
+.tea-revision .tea-copy h3{font-size:clamp(33px,3.6vw,74px)}
+.tea .tea-compare{width:min(100%,118svh);margin:auto}
+.tea-study .tea-intertitle{grid-column:1/-1}
+.tea-study .tea-intertitle h3{font-size:clamp(42px,5.6vw,110px);margin:0;line-height:1.11}
+.tea .tea-study{--ink:#fff;--muted:#cad5e8;--line:#fff4;--accent:#eec3a2;background:#101c31;color:var(--ink);margin-inline:calc(-1 * var(--pad));padding:clamp(54px,6vw,120px) max(6%,var(--pad));gap:3.2vw 6vw;grid-template-columns:.9fr 1.9fr}
+.tea .tea-study .tea-copy{padding:0}
+.tea .tea-study .tea-intertitle h3 br{display:none}
+.tea .tea-study .tea-intertitle h3{max-width:19em}
+.tea-afterword>img{transform:scale(calc(.875 + .125 * var(--sleep,1)));transform-origin:50% 70%}
+.tea .tea-afterword{border:0;padding-top:0}
+.tea .tea-end{flex-direction:column;align-items:center;text-align:center;gap:2.8vw;margin:clamp(50px,7vw,116px) 0 0;padding-top:clamp(40px,6vw,90px);border-top:1px solid var(--line)}
+.tea .tea-end p{font-size:clamp(30px,4vw,78px);line-height:1.42;letter-spacing:-.04em;max-width:19em;text-wrap:balance}
+html:lang(en) .tea .tea-end p{line-height:1.1;font-family:'Times New Roman',serif}
+@media(max-width:980px){
+ .tea-revision .tea-copy{grid-template-columns:1fr 1fr;gap:16px 4vw}
+ .tea-revision .tea-copy h3{grid-column:1/-1;margin:0}
+ .tea .tea-study{grid-template-columns:1fr;gap:18px}
+ .tea .tea-study .tea-copy{max-width:none}
+}
+@media(max-width:680px){
+ .tea-revision .tea-copy{display:block}
+ .tea-revision .tea-copy h3{margin-bottom:17px}
+ .tea .tea-study .tea-intertitle h3 br{display:block}
+ .tea .tea-study .tea-intertitle h3{font-size:clamp(34px,9.8vw,50px)}
+ .tea .tea-end p{font-size:clamp(23px,6.1vw,38px)}
+ .tea .tea-study{padding-inline:var(--pad)}
+}
+
+/* One shared frame, two finishes. Only the 44 px grip captures a drag. */
+.tea-blend{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.tea-stage .tea-screen{z-index:2}
+.tea-stage.busy:after{z-index:4}
+.tea-seam{position:absolute;inset:0;z-index:3;pointer-events:none}
+.tea-seam:before{content:'';position:absolute;top:0;bottom:0;left:var(--mix,50%);box-shadow:0 0 3px #22160d82;background:white;width:2px;transform:translateX(-1px)}
+.tea-seam span{position:absolute;left:clamp(18px,var(--mix,50%),100% - 18px);top:68%;transform:translate(-50%,-50%);height:36px;width:36px;border-radius:50%;box-shadow:0 2px 12px #15192750;background:white;display:grid;place-items:center}
+.tea-seam svg{width:80%;stroke:#362b23;fill:none;stroke-width:1.7}
+.tea-seam .tea-slice{pointer-events:none;position:absolute;top:68%;left:calc(6% - 22px);transform:translateY(-50%);width:calc(88% + 44px);height:44px;opacity:0}
+.tea-slice::-webkit-slider-thumb{appearance:none;pointer-events:auto;cursor:ew-resize;width:44px;height:44px}
+.tea-slice::-moz-range-thumb{pointer-events:auto;cursor:ew-resize;width:44px;height:44px}
+.tea-seam:has(:focus-visible) span{outline:3px solid #0b274d;outline-offset:2px}
+@media(max-width:520px){
+ .tea-views{gap:14px}
+ html:lang(en) .tea-views{gap:12px}
+ html:lang(en) .tea-views button,html:lang(en) .tea-restart{font-size:14px}
+ .tea-restart{gap:4px}
+ .tea-seam span{width:31px;height:31px}
+}
+@media(max-width:389px){
+ html:lang(en) .tea-views,html:lang(en) .tea-level{gap:6px}
+ html:lang(en) .tea-views button,html:lang(en) .tea-restart{font-size:12px}
+ html:lang(en) .tea-restart svg{display:none}
 }
 
 /* A chapter owns its extra distance. Removing the attribute restores normal
@@ -573,9 +720,27 @@ main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--
  [data-pin]::after,main>header[data-reading]::before{display:none}
  [data-pin]>[data-still],main>header{position:relative;top:auto}
 }
+
+/* A short printed table of contents doubles as a set of deep links. */
+.chapter-keys{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 clamp(30px,4vw,86px);gap:1.8vw}
+.chapter-keys a{position:relative;display:flex;align-items:center;gap:.8em;min-height:52px;font-size:clamp(14px,1.13vw,18px);border-top:1px solid var(--line);scroll-margin:116px}
+.chapter-keys a:after{content:'↘';margin-left:auto;font-size:1.14em;line-height:1}
+.chapter-keys i{color:var(--accent);font:italic 1.3em/1 'Times New Roman',serif}
+@media(hover:hover){
+ .chapter-keys a:hover{border-color:var(--accent)}
+}
+@media(max-width:740px){
+ .chapter-keys{grid-template-columns:repeat(2,1fr);gap:0 5vw}
+ .chapter-keys a{font-size:13px;gap:6px;min-height:46px}
+}
+@media(max-width:359px){
+ .chapter-keys a{font-size:12px;gap:4px}
+ .chapter-keys a:after{display:none}
+}
+:root:has(.af :target,.tea :target,#jasper-os :target){scroll-behavior:auto}
 </style>
 </head>
-<body data-revision="5b66bd813eac" data-page="work-winter-tea">
+<body data-revision="02217d3ec21e" data-page="work-winter-tea">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -635,14 +800,14 @@ restoreTheme()
 <article id="notes" class="tea" aria-labelledby="notes-title">
 <div class="tea-index"><h2 id="notes-title">制作手记</h2><span>冬日暖茶　/　汤健</span></div>
 
-<section class="tea-story" aria-labelledby="tea-story-title">
-<div class="tea-lead">
+<div class="chapter-keys">
+<a href="#edit"><i>01</i>剪掉的一镜</a><a href="#scarf"><i>02</i>红围巾</a>
+<a href="#motion"><i>03</i>动检</a><a href="#afterword"><i>04</i>后记</a>
+</div>
+<section class="tea-story" id="edit" aria-labelledby="tea-story-title">
 <h3 id="tea-story-title">茶还没喝，<br>先睡着了。</h3>
-<div>
-<p>试剪时，我把倒茶的特写接在雪景后面，一直等到最后一滴茶落进杯子才切镜。</p>
-<p>我想让人先感觉到冷，这杯茶才显得暖。后来就剪掉了倒茶这一镜，进屋先看轻松熊打两个寒颤。</p>
-</div>
-</div>
+<div class="tea-iris">
+<div class="tea-lightbox">
 <div class="tea-pair">
 <figure>
 <img loading="lazy" decoding="async" width="1008" height="568" src="cases/winter-tea/trial.webp" alt="试剪里，壶嘴流出的茶水落进了带花纹的茶杯。">
@@ -653,9 +818,18 @@ restoreTheme()
 <figcaption>定稿　/　进屋时，茶已经在窗边了。</figcaption>
 </figure>
 </div>
+<div class="tea-cut">
+<div class="tea-pass" role="group" aria-label="剪掉的一镜" hidden>
+<button type="button" aria-pressed="true">试剪</button>
+<button type="button" aria-pressed="false">定稿</button>
+</div>
+<div class="tea-notes"><p>试剪时，我把倒茶的特写接在雪景后面，一直等到最后一滴茶落进杯子才切镜。</p><p>我想让人先感觉到冷，这杯茶才显得暖。后来就剪掉了倒茶这一镜，进屋先看轻松熊打两个寒颤。</p></div>
+</div>
+</div>
+</div>
 </section>
 
-<section class="tea-coat" aria-labelledby="tea-coat-title">
+<section id="scarf" class="tea-coat" aria-labelledby="tea-coat-title">
 <div class="tea-journey">
 <div class="tea-swatch">
 <div class="tea-crop"><img loading="lazy" decoding="async" width="1920" height="1080" src="work-winter-tea.poster.webp" alt="开场的窗户局部，从屋外能看见一个系着红围巾的小小背影。"></div>
@@ -665,21 +839,29 @@ restoreTheme()
 </div>
 </div>
 </div>
+<div class="tea-optics" id="turn">
 <figure class="tea-model">
+<div class="tea-scope">
+<span>冬装三视图　/　按成片造型补绘</span>
+<button type="button" class="tea-loupe-toggle" aria-pressed="false" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>放大镜</button>
+</div>
 <div class="tea-paper">
 <div class="tea-guides"><img width="2160" height="820" loading="lazy" decoding="async" src="cases/winter-tea/turn.webp" alt="轻松熊冬装三视图。正面围巾结靠左肩，侧面露出短尾巴，背面能看见披肩的白色绒边。"></div>
 <div class="tea-angles" aria-hidden="true"><span>正面</span><span>侧面</span><span>背面</span></div>
 </div>
-<figcaption>冬装三视图　/　按成片造型补绘</figcaption>
+<figcaption hidden>拖动放大镜，或选一个角度看细节</figcaption>
 </figure>
+</div>
 </section>
 
-<section class="tea-revision" aria-labelledby="tea-revision-title">
+<section id="paw" class="tea-revision" aria-labelledby="tea-revision-title">
 <div class="tea-copy">
 <h3 id="tea-revision-title">被挡住的前爪</h3>
 <p>第四版里，轻松熊的头已经凑到了茶杯前，两只前爪却留在原地。切到近景，其中一只几乎被挡住了。</p>
 <p>我把两只前爪的动作错开。靠杯子的那只先往前探，另一只撑在毯子上，等身体跟过来再挪。</p>
 </div>
+<div class="tea-sweep">
 <figure class="tea-compare">
 <div class="tea-split">
 <img loading="lazy" decoding="async" width="1472" height="828" src="cases/winter-tea/after.webp" alt="定稿里两只前爪都能看清了。靠杯子的那只刚刚落下，另一只开始抬起。">
@@ -689,11 +871,13 @@ restoreTheme()
 </div>
 <figcaption><span>第四版</span><span class="tea-prompt" hidden>左右拖动对照</span><span>定稿</span></figcaption>
 </figure>
+</div>
 </section>
 
 <section id="motion" class="tea-study" aria-labelledby="tea-study-title">
+<div class="tea-intertitle"><h3 id="tea-study-title">这一步，<br>跨了两个镜头。</h3>
+</div>
 <div class="tea-copy">
-<h3 id="tea-study-title">这一步，<br>跨了两个镜头。</h3>
 <p>从上往下看，靠茶杯的那只爪子刚伸出去，镜头就切到了壁炉前。再过五帧，爪子才碰到毯子。</p>
 <div class="tea-stops" role="group" aria-label="停在动作的关键帧" hidden>
 <button type="button" data-frame="188">俯拍末帧<span>伸爪</span></button>
@@ -708,6 +892,7 @@ restoreTheme()
 <div class="tea-views" role="group" aria-label="切换同一帧的画面" hidden>
 <button type="button" data-pass="rough" aria-pressed="true">动检</button>
 <button type="button" data-pass="final" aria-pressed="false">成片</button>
+<button type="button" data-pass="both" aria-pressed="false" hidden>分屏</button>
 </div>
 <button type="button" class="tea-restart" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></svg>从头播放</button>
 </div>
@@ -716,7 +901,12 @@ restoreTheme()
 <source media="(max-width: 520px)" srcset="cases/winter-tea/poses-small.webp">
 <img width="2880" height="3240" loading="lazy" decoding="async" src="cases/winter-tea/poses.webp" alt="俯拍最后一帧，轻松熊从右侧探过头，靠茶杯的前爪还悬着。">
 </picture>
+<canvas class="tea-blend" aria-hidden="true" hidden></canvas>
 <button class="tea-screen" type="button" aria-label="播放动检" hidden></button>
+<div class="tea-seam" hidden>
+<span aria-hidden="true"><svg viewBox="0 0 32 22"><path d="M12 6l-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+<input type="range" class="tea-slice" min="6" max="94" value="50" aria-label="拖动分界线，对照同一帧的动检与成片">
+</div>
 </div>
 <div class="tea-transport" hidden>
 <button class="tea-toggle" type="button" aria-label="播放动检">
@@ -1009,7 +1199,8 @@ bar.hidden=false
   split.style.setProperty('--split',wipe.value+'%')
   wipe.setAttribute('aria-valuetext',english?wipe.value+'% fourth pass, '+(100-wipe.value)+'% final':'第四版 '+wipe.value+'%，定稿 '+(100-wipe.value)+'%')
  }
- wipe.oninput=compare
+ wipe.oninput=()=>{delete wipe.dataset.auto;compare()}
+ wipe.addEventListener('comparepass',e=>{wipe.value=e.detail;compare()})
  wipe.hidden=$('.tea-prompt').hidden=false
  compare()
  // A broad picture is part of the scrolling surface. Leave vertical swipes to
@@ -1019,6 +1210,7 @@ bar.hidden=false
   let gesture
   function moveSeam(x){
    const bounds=split.getBoundingClientRect()
+   delete wipe.dataset.auto
    wipe.value=String(Math.round(100*(x-bounds.left)/bounds.width))
    compare()
   }
@@ -1064,7 +1256,7 @@ bar.hidden=false
  }
  function buttons(){
   const playing=media&&!media.paused&&!media.ended
-  const label=(playing?'暂停':position===last?'重新播放':'播放')+(pass==='rough'?'动检':'成片对照')
+  const label=(playing?'暂停':position===last?'重新播放':'播放')+(pass==='rough'?'动检':pass==='both'?'分屏对照':'成片对照')
   play.classList.toggle('playing',!!playing)
   for(const b of [play,screen])b.setAttribute('aria-label',label)
  }
@@ -1083,15 +1275,65 @@ bar.hidden=false
   mark(shots,shots.filter(b=>Number(b.dataset.start)<=frame).pop())
   mark(stops,stops.find(b=>Number(b.dataset.frame)===frame))
  }
- for(const button of passes)button.onclick=()=>{
+ // The two source images share a single exposure sheet and, in motion,
+ // a single video clock. Blit both crops together to avoid one-frame drift
+ // or a second decoder. Don't read back, re-encode or preload the film.
+ const divider=$('.tea-seam'),slice=$('.tea-slice'),blend=$('.tea-blend'),views=$('.tea-views')
+ const ctx=blend.getContext?.('2d'),source=$('.tea-stage img')
+ let rendered
+ function composite(){
+  if(pass!=='both'||!ctx)return
+  const image=onSheet?source:media
+  if(onSheet?!image.naturalWidth:!media||media.readyState<2||media.seeking)return
+  const pose=onSheet?poses.indexOf(position):-1
+  if(onSheet&&pose<0)return
+  const fraction=+slice.value/100
+  const w=onSheet?image.naturalWidth/3:image.videoWidth
+  const h=onSheet?image.naturalHeight/6:image.videoHeight/2
+  const x=onSheet?w*(pose%3):0,y=onSheet?h*2*Math.floor(pose/3):0
+  const key=[pose,w,position,fraction].join('-')
+  if(key===rendered&&!blend.hidden)return
+  const cut=Math.round(w*fraction)
+  if(blend.width!==w||blend.height!==h){blend.width=w;blend.height=h}
+  ctx.drawImage(image,x,y,cut,h,0,0,cut,h)
+  ctx.drawImage(image,x+cut,y+h,w-cut,h,cut,0,w-cut,h)
+  blend.hidden=false
+  rendered=key
+ }
+ function mix(n){
+  slice.value=n
+  stage.style.setProperty('--mix',n+'%')
+  slice.setAttribute('aria-valuetext',english?n+'% pencil test, '+(100-n)+'% final':'动检 '+n+'%，成片 '+(100-n)+'%')
+  composite()
+ }
+ function select(button){
   pass=button.dataset.pass
   stage.classList.toggle('color',pass==='final')
   mark(passes,button)
+  divider.hidden=pass!=='both'
+  if(pass==='both')mix(+slice.value)
+  else blend.hidden=true
   buttons()
+ }
+ const own=()=>{delete slice.dataset.auto;delete views.dataset.auto}
+ for(const button of passes)button.onclick=()=>{own();select(button)}
+ if(ctx){
+  const both=passes.find(b=>b.dataset.pass==='both')
+  both.hidden=false
+  views.dataset.auto=slice.dataset.auto='true'
+  slice.oninput=()=>{own();mix(+slice.value)}
+  source.addEventListener('load',composite)
+  views.addEventListener('develop',e=>{
+   if(!views.dataset.auto)return
+   if(e.detail==null){select(passes[0]);return}
+   if(pass!=='both')select(both)
+   mix(e.detail)
+  })
  }
  function follow(){
   if(onSheet)return
   if(!media.seeking)show(Math.min(last,Math.floor(media.currentTime*fps+.001)))
+  composite()
   if(!media.paused&&!media.ended)animation=requestAnimationFrame(follow)
  }
  function failed(){
@@ -1102,6 +1344,7 @@ bar.hidden=false
  }
  function reveal(){
   if(onSheet||media.seeking||media.readyState<2)return
+  composite()
   stage.classList.add('loaded')
   stage.classList.remove('busy')
  }
@@ -1120,8 +1363,8 @@ bar.hidden=false
    media.onwaiting=()=>{if(!onSheet)stage.classList.add('busy')}
    media.onplaying=()=>{reveal();cancelAnimationFrame(animation);follow()}
    media.onplay=()=>{movie.pause();buttons()}
-   media.onpause=()=>{cancelAnimationFrame(animation);buttons()}
-   media.onended=()=>{if(!onSheet)show(last);buttons()}
+   media.onpause=()=>{cancelAnimationFrame(animation);composite();buttons()}
+   media.onended=()=>{if(!onSheet)show(last);composite();buttons()}
    media.onerror=failed
    window.addEventListener('pagehide',()=>media.pause())
    movie.addEventListener('play',()=>media.pause())
@@ -1153,6 +1396,7 @@ bar.hidden=false
    stage.style.setProperty('--row',2*Math.floor(index/3))
    stage.classList.remove('loaded','busy')
   }
+  composite()
   buttons()
  }
  async function toggle(){
@@ -1177,6 +1421,167 @@ bar.hidden=false
  $('#notes').classList.add('ready')
 })()
 
+function winterScenes({scene,detail,set,part,clamp,remember}){
+ // The circular cut starts at the surface of the tea. Each still has its
+ // own paragraph and hold. Both cuts remain accessible without scrolling.
+ const box=$('.tea-iris'),pass=$('.tea-pass'),keys=all('.tea-pass button')
+ const pair=$('.tea-pair'),figs=all('.tea-pair figure'),notes=all('.tea-notes p')
+ pass.hidden=false
+ box.classList.add('lit')
+ let fixed,last,release
+ function iris(t,byHand=false){
+  const i=t>.4?1:0
+  if(byHand){
+   fixed=t
+   box.classList.add('by-hand')
+   clearTimeout(release)
+   release=setTimeout(()=>box.classList.remove('by-hand'),720)
+  }
+  set(pair,'aperture',t*85,'%')
+  set(pair,'reverse',1-t)
+  set(pair,'push-in',t)
+  pair.toggleAttribute('data-in-cut',t>.02&&t<.94)
+  if(last===i)return
+  last=i
+  for(const [j,button] of keys.entries()){
+   button.setAttribute('aria-pressed',String(j===i))
+   figs[j].classList.toggle('visible',j===i)
+   notes[j].classList.toggle('visible',j===i)
+  }
+ }
+ keys.forEach((b,i)=>b.onclick=()=>iris(i,true))
+ const transition=scene(box,1.24,p=>{if(fixed==null)iris(part(p,.16,.765))})
+ transition.reset=()=>iris(fixed??0)
+ remember('teaEdit',()=>fixed,t=>{if(t===1||t===0)iris(t,true)})
+
+ // Project a second, cropped copy of the original 2160px turnaround into
+ // the lens. On a phone the lens lifts clear of the artwork and the finger.
+ const glass=$('.tea-optics'),sheet=$('.tea-guides'),toggle=$('.tea-loupe-toggle')
+ const tabs=$('.tea-angles'),lens=document.createElement('div'),reticle=document.createElement('i')
+ const original=sheet.querySelector('img')
+ const enlarged=original.cloneNode()
+ enlarged.alt=''
+ enlarged.draggable=false
+ lens.className='tea-loupe'
+ reticle.className='tea-reticle'
+ lens.setAttribute('aria-hidden','true')
+ lens.append(enlarged)
+ sheet.append(reticle,lens)
+ sheet.classList.add('inspect')
+ toggle.hidden=$('.tea-model figcaption').hidden=false
+ tabs.removeAttribute('aria-hidden')
+ const views=[...tabs.children].map((node,i)=>{
+  const b=document.createElement('button')
+  b.type='button'
+  b.textContent=node.textContent
+  b.setAttribute('aria-pressed','false')
+  node.replaceWith(b)
+  b.onclick=()=>take([...knots[i],i,true],true)
+  return b
+ })
+ // The repeated feature connecting the back view to the front view is
+ // the red scarf. At the front the knot is on the character's left.
+ const knots=[[.238,.604],[.45,.603],[.818,.602]]
+ let w,h,r,lift,zoom,current,selected,manual,rest
+ function inspect(x,y,index,on,amount=1){
+  current=[x,y,index,on]
+  if(selected!==index){
+   selected=index
+   views.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)))
+  }
+  toggle.setAttribute('aria-pressed',String(on))
+  const d=on?amount:0
+  sheet.toggleAttribute('data-clear',!on)
+  lens.style.opacity=d
+  reticle.style.opacity=d
+  const tx=w*x,ty=h*y
+  const cx=Math.max(r,Math.min(w-r,tx))
+  const cy=lift?-r-15:Math.max(r-7,Math.min(h-r+7,ty))
+  const pixel=n=>n.toFixed(2)+'px'
+  lens.style.transform='translate3d('+pixel(cx-r)+','+pixel(cy-r)+',0) scale('+(.74+.26*d)+')'
+  reticle.style.transform='translate3d('+pixel(tx)+','+pixel(ty)+',0)'
+  enlarged.style.transform='translate3d('+pixel(r-tx*zoom)+','+pixel(r-ty*zoom)+',0)'
+ }
+ function take(values,smooth=false){
+  clearTimeout(rest)
+  glass.classList.toggle('by-hand',smooth)
+  manual=values
+  inspect(...values)
+  if(smooth)rest=setTimeout(()=>glass.classList.remove('by-hand'),650)
+ }
+ const study=scene(glass,1.38,(p,e)=>{
+  set(sheet,'trace',part(e,.12,1))
+  if(manual)return
+  const side=part(p,.212,.363),front=part(p,.587,.744)
+  const x=knots[2][0]+(knots[1][0]-knots[2][0])*side+(knots[0][0]-knots[1][0])*front
+  const y=.604-.046*Math.sin(Math.PI*(side+front))
+  const power=part(e+.2*p,.75,1.005)
+  inspect(x,y,side<.52?2:front<.52?1:0,power>0,power)
+ })
+ study.measure=()=>{
+  w=sheet.clientWidth
+  h=sheet.clientHeight
+  r=lens.offsetWidth/2
+  lift=matchMedia('(max-width:700px)').matches
+  zoom=lift?3.05:2.1
+  enlarged.style.width=w*zoom+'px'
+  if(manual)inspect(...manual)
+ }
+ study.reset=()=>{
+  set(sheet,'trace',1)
+  if(!manual)inspect(...knots[0],0,lift)
+ }
+ toggle.onclick=()=>{
+  const [x,y,i,on]=current
+  take([x,y,on?-1:Math.min(2,Math.floor(x*3)),!on],true)
+ }
+ remember('loupe',()=>manual,v=>{
+  if(Array.isArray(v)&&v.length===4&&v[0]>=0&&v[0]<=1&&v[1]>=0&&v[1]<=1)take(v)
+ })
+ if('PointerEvent' in window){
+  let grab
+  sheet.ondragstart=()=>false
+  function point(e){
+   const dx=(e.clientX-grab.x)/grab.bounds.width,dy=(e.clientY-grab.y)/grab.bounds.height
+   const x=clamp(grab.origin[0]+dx),y=clamp(grab.origin[1]+dy)
+   take([x,y,Math.min(2,Math.floor(x*3)),true])
+  }
+  sheet.onpointerdown=e=>{
+   if(e.button!==0||!e.isPrimary||grab)return
+   const bounds=sheet.getBoundingClientRect(),touch=e.pointerType==='touch'
+   const origin=lens.contains(e.target)&&current[3]?[current[0],current[1]]:[(e.clientX-bounds.left)/bounds.width,(e.clientY-bounds.top)/bounds.height]
+   grab={x:e.clientX,y:e.clientY,id:e.pointerId,bounds,origin,touch}
+   sheet.setPointerCapture(e.pointerId)
+   if(!touch)point(e)
+  }
+  sheet.onpointermove=e=>{
+   if(e.pointerId!==grab?.id)return
+   if(!grab.active&&!startsSlide(grab,e,1))return
+   grab.active=true
+   point(e)
+  }
+  sheet.onpointerup=sheet.onlostpointercapture=sheet.onpointercancel=e=>{
+   if(e.pointerId!==grab?.id)return
+   if(e.type==='pointerup'&&(grab.active||!grab.moved))point(e)
+   grab=null
+  }
+ }
+ const wipe=$('.tea-wipe')
+ wipe.dataset.auto='true'
+ const compare=n=>{
+  if(wipe.dataset.auto&&+wipe.value!==n)wipe.dispatchEvent(new CustomEvent('comparepass',{detail:n}))
+ }
+ const sweep=scene($('.tea-sweep'),.84,p=>compare(Math.round(92-84*part(p,.05,.62)+31*part(p,.71,.97))))
+ sweep.reset=()=>compare(39)
+ const player=$('.tea-views')
+ detail($('.tea-player'),(p,enabled)=>{
+  if(player.dataset.auto)player.dispatchEvent(new CustomEvent('develop',{detail:enabled?Math.round(94-31*part(p,.26,.92)):null}))
+ })
+ const end=$('.tea-end'),closing=$('.tea-afterword')
+ detail(closing,p=>set(closing,'sleep',part(p,.12,.94)))
+ detail(end,p=>set(end,'warmth',.23+.77*part(p,.03,.91)))
+}
+
 // The document remains the only vertical scroller. Measure the stationary
 // wrappers after layout, then update only changed frames on native scroll.
 ;(()=>{
@@ -1195,6 +1600,7 @@ bar.hidden=false
  function scene(box,run,paint){
   const pin=box.firstElementChild
   pin.setAttribute('data-still','')
+  box.dataset.scene=box.id||box.dataset.work||box.classList[0]
   const s={box,pin,run,paint}
   scenes.push(s)
   return s
@@ -1215,7 +1621,7 @@ bar.hidden=false
   for(const s of scenes){
    s.height=s.pin.offsetHeight
    s.active=enabled&&s.height+top+12<=h
-   s.lock=s.box===opening?top:Math.max(top+4,Math.round((h+top-s.height)/2))
+   s.lock=s.box===opening?top:s.atTop?top+7:Math.max(top+4,Math.round((h+top-s.height)/2))
    s.travel=Math.round(h*(typeof s.run==='function'?s.run():s.run))
   }
   for(const s of scenes){
@@ -1236,7 +1642,11 @@ bar.hidden=false
    const r=d.el.getBoundingClientRect()
    d.top=r.top+y;d.height=r.height;d.last=null
   }
-  for(const s of scenes)s.measure?.()
+  for(const s of scenes){
+   s.measure?.()
+   if(!s.active)s.reset?.()
+  }
+  depth=root.scrollHeight-root.clientHeight
   header.toggleAttribute('data-reading',!collection&&!motion.matches&&depth>0)
   draw()
  }
@@ -1267,7 +1677,7 @@ bar.hidden=false
   for(const d of details){
    const span=Math.min(.65*h,.34*h+d.height*.52)
    const p=enabled?clamp(1-(Math.min(depth,d.top-h+span)-y)/span):1
-   if(d.last!==p){d.last=p;d.render(p)}
+   if(d.last!==p){d.last=p;d.render(p,enabled)}
   }
  }
  function update(){
@@ -1298,21 +1708,30 @@ bar.hidden=false
   for(const box of all('.piece')){
    const art=box.querySelector('.shot'),panes=[...art.querySelectorAll('.panels>div')]
    const snow=art.querySelector('.window-view'),os=art.querySelector('.pairshot')
-   scene(box,panes.length ? .34 : snow ? .5 : os ? .52 : .18,(p,entry,exit)=>{
+   scene(box,panes.length ? 1.14 : snow ? 1.18 : os ? .94 : .18,(p,entry,exit)=>{
     const t=part(entry,.15,1)
     set(box,'enter',t)
     set(box,'progress',.15*t+.85*p)
     set(box,'leave',ease(exit))
     set(box,'light',t*(1-part(exit,0,.78)))
     if(panes.length){
-     const join=part(p,.24,.91)
+     // Three independent film gates. Hold the faces before the first cut
+     // and end on the shared room, flanked by two details from the edit.
+     const join=part(p,0,.285)
      set(art,'join',join)
      set(art,'gap-x',1-join)
-     // Sally, who rides in last, settles a fraction after the other two.
-     panes.forEach((pane,i)=>set(pane,'offset',1-part(p,[.02,.10,.21][i],[.66,.78,.92][i])))
+     panes.forEach((pane,i)=>{
+      const side=i-1,start=[.28,.47,.365][i]
+      const gate=part(p,start,start+.38),flat=part(p,.59,.94)
+      set(pane,'offset',1-part(p,[0,.04,.102][i],.285))
+      set(pane,'feed',(i===1?-1:1)*gate*100,'%')
+      set(pane,'lift',1-(i===1?-.065:.14)*flat)
+      set(pane,'turn',-side*flat*15,'deg')
+      set(pane,'rise',Math.sin(Math.PI*gate))
+     })
     }else if(snow){
      // Track the window frame on the exterior still, not the full canvas.
-     const limit=5.96,z=Math.pow(limit,part(p,.01,.94)),aim=(1-1/z)/(1-1/limit)
+     const limit=5.96,z=Math.pow(limit,part(p,.05,.91)),aim=(1-1/z)/(1-1/limit)
      const x=39.4+10.6*aim,y=55.6-5.6*aim,inside=part(z,1.69,2.66)
      set(snow,'approach',z)
      set(snow,'dx',x-39.4,'%')
@@ -1327,14 +1746,24 @@ bar.hidden=false
      set(snow,'glow',.78*(1-part(z,2.05,2.98)))
      set(snow,'room',Math.min(1+.055*(1-part(z,4.4,limit)),.237*z))
     }else if(os){
-     set(os,'zoom',1-part(p,0,.59))
-     set(os,'screen',part(p,.29,.66))
-     set(os,'metal',1-part(p,.62,.74))
-     set(os,'handset',part(p,.50,.93))
+     set(os,'zoom',1-part(p,.027,.675))
+     set(os,'screen',part(p,.38,.704))
+     set(os,'metal',1-part(p,.661,.742))
+     set(os,'handset',part(p,.58,.92))
     }
    })
   }
  }
+ // A direct manipulation owns its control from then on. A return visit
+ // through the language link restores the same object and the same frame.
+ function remember(key,read,restore){
+  window.addEventListener('savechapter',e=>{e.detail[key]=read()})
+  window.addEventListener('restorechapter',e=>{
+   const value=e.detail[key]
+   if(value!=null)restore(value)
+  })
+ }
+ const tools={scene,detail,clamp,ease,part,set,remember}
  const reel=$('.af-reel')
  if(reel){
   const strip=$('.af-strip'),meter=$('.af-position')
@@ -1377,47 +1806,19 @@ bar.hidden=false
    max=Math.max(0,strip.scrollWidth-strip.clientWidth)
    set(meter,'length',strip.clientWidth/Math.max(1,strip.scrollWidth))
   }
-  const cels=all('.af-cels figure')
-  detail($('.af-cels'),p=>cels.forEach((el,i)=>{
-   const settle=part(p,i*.085,.56+i*.085)
-   set(el,'delay',Math.round((1-settle)*(30+i*4)))
-   set(el,'density',.52+.48*settle)
-  }))
+  afternoonScenes(tools)
  }
  const winter=$('.tea-journey')
  if(winter){
-  scene(winter,.72,p=>{
+  scene(winter,1.02,p=>{
    const push=part(p,.035,.91)
    set(winter,'push',push)
    set(winter,'lens',Math.pow(3.86,push))
   })
-  const photos=all('.tea-pair figure')
-  detail($('.tea-pair'),p=>photos.forEach((el,i)=>set(el,'align',(i?26:56)*(1-part(p,i*.18,.92)),'px')))
-  const sheet=$('.tea-guides'),ending=$('.tea-end')
-  detail(sheet,p=>set(sheet,'trace',part(p,.08,.89)))
-  detail(ending,p=>set(ending,'warmth',.52+.48*ease(p)))
+  winterScenes(tools)
  }
  const opening=$('.os-overture')
- if(opening){
-  const stage=$('.os-focus'),canvas=$('.os-optic canvas')
-  let camera,dirty=true
-  scene(opening,.9,(p,entry,exit,remeasure)=>{
-   const t=part(p,.015,.95)
-   set(stage,'dolly',t)
-   set(stage,'title',part(p,.04,.73))
-   set(stage,'shade',.95*part(p,.09,.42)*(1-part(p,.54,.85)))
-   if(remeasure)dirty=true
-   if(exit<1){
-    if(camera===undefined)camera=closeUp(canvas,reflow)||null
-    camera?.(t,dirty)
-    dirty=false
-   }
-  })
-  const tool=$('.os-compare'),lines=$('.os-rules'),plates=$('.os-plates')
-  detail($('.os-object'),p=>tool.dispatchEvent(new CustomEvent('approach',{detail:47+43*(1-part(p,.08,.9))})))
-  detail(lines,p=>set(lines,'rules',part(p,0,.79)))
-  detail(plates,p=>set(plates,'settle',1-part(p,.02,.96)))
- }
+ if(opening)identityScenes(tools,reflow)
  if('ResizeObserver' in window){
   const watcher=new ResizeObserver(reflow)
   for(const el of [measure,$('main'),header,...scenes.map(s=>s.pin)])watcher.observe(el)
@@ -1441,7 +1842,7 @@ bar.hidden=false
   const last=document.documentElement.scrollHeight-document.documentElement.clientHeight
   return [start,Math.min(last-start,parseFloat(el.style.getPropertyValue('--travel')))]
  }
- const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-scrub','.af-track input','#af-spread']
+ const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-slice','.tea-scrub','.af-track input','#af-spread']
  const buttons=['button[data-view]','[data-letter]','[data-tone]','#os-guides','#views button','[data-pass]','[data-take]']
  link.addEventListener('click',e=>{
   if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
@@ -1455,10 +1856,10 @@ bar.hidden=false
   const anchor=innerHeight*.36
   const state={to:url.pathname,time:Date.now(),buttons:{},sliders:{}}
   if(scrollY>4){
-   for(const [i,el] of all('[data-pin]').entries()){
+   for(const el of all('[data-pin]')){
     const [y,travel]=span(el)
     if(travel>0&&scrollY>=y&&scrollY<=y+travel){
-     state.scene=[i,(scrollY-y)/travel]
+     state.scene=[el.dataset.scene,(scrollY-y)/travel]
      const reel=el.querySelector('.af-strip')
      if(reel)state.filmstrip=reel.scrollLeft/Math.max(1,reel.scrollWidth-reel.clientWidth)
      break
@@ -1472,15 +1873,19 @@ bar.hidden=false
   }
   for(const sel of sliders){
    const input=$(sel)
-   if(!input||input.hidden||sel==='#balance'&&$('#reset-light').disabled)continue
+   if(!input||input.hidden||input.dataset.auto||sel==='#balance'&&$('#reset-light').disabled)continue
    if(sel==='.af-track input'&&!input.dataset.started)continue
    state.sliders[sel]=input.value
   }
-  for(const sel of buttons)state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+  for(const sel of buttons){
+   if(sel==='[data-pass]'&&$('.tea-views')?.dataset.auto)continue
+   state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+  }
   const compare=$('.os-compare')
   if(compare?.dataset.adjusted)state.seam=compare.getAttribute('aria-valuenow')
   const film=$('.screening video')
   if(film){state.position=film.currentTime;state.muted=film.muted}
+  window.dispatchEvent(new CustomEvent('savechapter',{detail:state}))
   try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
  })
  let state
@@ -1495,7 +1900,10 @@ bar.hidden=false
  }
  for(const sel of sliders){
   const input=$(sel),v=state.sliders[sel]
-  if(!input||v==null||!Number.isFinite(+v)||v===input.value&&!['#balance','.af-track input'].includes(sel))continue
+  if(!input||v==null||!Number.isFinite(+v))continue
+  // A manual stop can match the initial value. Still hand control back to
+  // the visitor before the restored scroll position drives the next frame.
+  if(v===input.value&&!input.dataset.auto&&!['#balance','.af-track input'].includes(sel))continue
   input.value=v
   input.dispatchEvent(new Event('input',{bubbles:true}))
  }
@@ -1508,10 +1916,11 @@ bar.hidden=false
    film.currentTime=state.position
   }
  }
+ window.dispatchEvent(new CustomEvent('restorechapter',{detail:state}))
  if(state.read||state.end)requestAnimationFrame(()=>{
   const r=state.read&&blocks()[state.read[0]]?.getBoundingClientRect()
   let top=r?scrollY+r.top+r.height*state.read[1]-innerHeight*.36:document.documentElement.scrollHeight
-  const pin=state.scene&&all('[data-pin]')[state.scene[0]]
+  const pin=state.scene&&all('[data-pin]').find(el=>el.dataset.scene===state.scene[0])
   if(pin){
    const [y,travel]=span(pin)
    top=y+travel*state.scene[1]

@@ -451,6 +451,57 @@ html:lang(en) .piece[data-work=work-afternoon] .legend h2{font-size:clamp(52px,6
  #work[data-view=grid] .legend .open-work{margin-left:.18em}
 }
 
+/* Three different covers. Keep every link in the legend, with its hit area
+   covering the whole composition, including during a change of scene. */
+.panels .next-print{display:none}
+.piece[data-pin] .panels>div{transform:translate3d(calc(var(--gap-x,1)*var(--px)),calc(var(--offset,1)*var(--py)),0) perspective(950px) rotateY(var(--turn,0deg)) scale(var(--lift,1));box-shadow:0 20px 35px -16px #35241138}
+.piece[data-pin] .panels>div:nth-child(2){z-index:1}
+.piece[data-pin] .panels>div img{transform:translate3d(0,var(--feed,0%),0)}
+.piece[data-pin] .panels>div img.next-print{display:block;width:100%;left:0;top:-100%;object-fit:cover}
+.piece[data-pin] .panels>div:nth-child(2) img.next-print{top:100%}
+.piece[data-pin] .panels>div:after{content:'';position:absolute;inset:0;background:linear-gradient(#34251660,transparent 27%,transparent 80%,#34251660);opacity:var(--rise,0)}
+.piece[data-pin] .panels>div:first-child{--py:6.6%}
+.piece[data-pin] .panels>div:last-child{--py:10.5%}
+.piece[data-pin] .work-knot{transform:translate3d(calc(-50% - 23.1% * var(--zoom)),calc(-50% + 4.3% * var(--zoom)),0) scale(calc(1 + 1.07 * var(--zoom))) rotate(calc(-38deg * var(--zoom)))}
+.piece[data-pin] .pairshot>svg+svg{transform:translate3d(calc(24% * (1 - var(--handset))),calc(62% * (1 - var(--handset))),0) rotate(calc(8deg * (1 - var(--handset))))}
+.piece[data-pin] .pairshot:before{content:"";position:absolute;inset:0;opacity:var(--zoom);background:radial-gradient(ellipse at 48% 65%,#545e6e,#12161c 84%)}
+@media(min-width:761px) and (min-aspect-ratio:4/5) and (min-height:550px){
+ #work[data-view=gallery] .piece[data-work=work-afternoon] .legend h2{font-size:clamp(52px,6.5vw,152px)}
+ #work[data-view=gallery] .piece[data-work=work-afternoon] .work-frame{padding-block:clamp(32px,6.3svh,120px)}
+ #work[data-view=gallery] .piece[data-work=work-winter-tea] .work-frame{
+  display:grid;grid-template:1fr / 1fr;gap:0;padding:0;overflow:hidden;width:min(100%,137svh);margin:auto;
+  --ink:#fff;--muted:#fff;--accent:#ffdfb5;--line:#ffffff61;color:var(--ink)
+ }
+ #work[data-view=gallery] .piece[data-work=work-winter-tea] .shot{
+  grid-area:1/1;width:100%;aspect-ratio:16/9;transform:none
+ }
+ #work[data-view=gallery] .piece[data-work=work-winter-tea] .legend{
+  grid-area:1/1;align-self:stretch;justify-content:flex-start;padding:4.8% 5%;z-index:1;
+  background:linear-gradient(146deg,#101226e3 0%,#15132598 23%,transparent 57%),linear-gradient(180deg,#0f172670,transparent 37%)
+ }
+ #work[data-view=gallery] .piece[data-work=work-winter-tea] .folio{position:absolute;top:8%;right:5%;padding:0;text-shadow:0 2px 7px #070810}
+ #work[data-view=gallery] .piece[data-work=work-winter-tea] .legend h2{font-size:min(6.4vw,9svh,134px);letter-spacing:-.06em}
+ #work[data-view=gallery] .piece[data-work=work-winter-tea] .work-meta{margin-top:min(1.2vw,1.72svh)}
+ #work[data-view=gallery] .piece[data-work=work-winter-tea] .legend p{margin-top:1.05em}
+ #work[data-view=gallery] .piece[data-work=jasper-os] .work-frame{
+  display:flex;flex-direction:column;gap:clamp(20px,3svh,56px);padding-block:0
+ }
+ #work[data-view=gallery] .piece[data-work=jasper-os] .legend{width:min(100%,131svh);order:-1;display:grid;grid-template:1fr auto / 1fr auto;gap:6px 38px;align-items:center}
+ #work[data-view=gallery] .piece[data-work=jasper-os] .legend h2{grid-area:1/1/3/2;font-size:min(7vw,10svh)}
+ #work[data-view=gallery] .piece[data-work=jasper-os] .folio{display:none}
+ #work[data-view=gallery] .piece[data-work=jasper-os] .work-meta{grid-area:2/2;margin:6px 0 0;justify-self:end}
+ #work[data-view=gallery] .piece[data-work=jasper-os] .legend p{grid-area:1/2;justify-self:end;margin:0;align-self:start;max-width:21em;font-size:clamp(14px,1.16vw,22px)}
+ #work[data-view=gallery] .piece[data-work=jasper-os] .shot{width:min(100%,126svh)}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #work[data-view=gallery] .piece[data-work=work-winter-tea] .work-frame{gap:0;padding:0;background:#111a2e;--ink:white;--muted:#e5e6ef;--line:#fff5;--accent:#ffdfbe;color:var(--ink)}
+ #work[data-view=gallery] .piece[data-work=work-winter-tea] .shot{transform:none;scale:1}
+ #work[data-view=gallery] .piece[data-work=work-winter-tea] .legend{padding:clamp(23px,7vw,42px) 5.3% clamp(31px,9vw,68px);background:linear-gradient(163deg,#253555,transparent)}
+ #work[data-view=gallery] .piece[data-work=work-winter-tea] .legend h2{font-size:min(10vw,72px)}
+ html:lang(en) #work[data-view=gallery] .piece[data-work=work-winter-tea] .legend h2{font-size:min(8vw,72px)}
+ #work[data-view=gallery] .piece[data-work=jasper-os] .legend{order:-1}
+}
+
 /* A chapter owns its extra distance. Removing the attribute restores normal
    flow, including after a live change to Reduce Motion. */
 [data-pin]::after{content:"";display:block;height:var(--travel)}
@@ -474,9 +525,27 @@ main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--
  [data-pin]::after,main>header[data-reading]::before{display:none}
  [data-pin]>[data-still],main>header{position:relative;top:auto}
 }
+
+/* A short printed table of contents doubles as a set of deep links. */
+.chapter-keys{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 clamp(30px,4vw,86px);gap:1.8vw}
+.chapter-keys a{position:relative;display:flex;align-items:center;gap:.8em;min-height:52px;font-size:clamp(14px,1.13vw,18px);border-top:1px solid var(--line);scroll-margin:116px}
+.chapter-keys a:after{content:'↘';margin-left:auto;font-size:1.14em;line-height:1}
+.chapter-keys i{color:var(--accent);font:italic 1.3em/1 'Times New Roman',serif}
+@media(hover:hover){
+ .chapter-keys a:hover{border-color:var(--accent)}
+}
+@media(max-width:740px){
+ .chapter-keys{grid-template-columns:repeat(2,1fr);gap:0 5vw}
+ .chapter-keys a{font-size:13px;gap:6px;min-height:46px}
+}
+@media(max-width:359px){
+ .chapter-keys a{font-size:12px;gap:4px}
+ .chapter-keys a:after{display:none}
+}
+:root:has(.af :target,.tea :target,#jasper-os :target){scroll-behavior:auto}
 </style>
 </head>
-<body data-revision="47d727b422da" data-page="work">
+<body data-revision="45266966a6bf" data-page="work">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -496,8 +565,8 @@ restoreTheme()
 <a class="brand" href="./" aria-label="汤健的作品集首页"><span id="mark"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.90447) translate(-97.7 -101.6)"><g transform="rotate(0 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(120 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(240 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g></g></svg><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.92324) translate(-94.2 -103.6)"><g transform="rotate(0 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(120 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(240 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g></g></svg></span><span>Jasper<span class="cn">汤健</span></span></a>
 <nav aria-label="主导航">
 <a aria-current="page" href="work.html"><span>Work</span> 作品</a>
-<a href="lab.html?rev=164f52e86122"><span>Lab</span> 实验</a>
-<a href="about.html?rev=58591f3d3c03"><span>About</span> 关于</a>
+<a href="lab.html?rev=787be2602a77"><span>Lab</span> 实验</a>
+<a href="about.html?rev=f3dec151845e"><span>About</span> 关于</a>
 <a class="language" href="en/work.html" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">EN</a>
 <button id="night" aria-label="切换深浅色" title="切换深浅色" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.5a9.5 9.5 0 0 1 0 19Z"/></svg></button>
 </nav>
@@ -517,10 +586,10 @@ restoreTheme()
 <ul class="gallery" id="works">
 <li class="piece" data-work="work-afternoon">
  <div class="work-frame">
- <div class="shot film-cover"><div class="panels"><div><img src="work-afternoon.webp" alt="布朗喝冰咖啡，可妮捧着杂志吹风，莎莉戴着墨镜坐在扫地机上。" fetchpriority="high"></div><div><img src="work-afternoon.webp" alt="" fetchpriority="high"></div><div><img src="work-afternoon.webp" alt="" fetchpriority="high"></div></div></div>
+ <div class="shot film-cover"><div class="panels"><div><img src="work-afternoon.webp" alt="布朗喝冰咖啡，可妮捧着杂志吹风，莎莉戴着墨镜坐在扫地机上。" fetchpriority="high"><img class="next-print" src="cases/afternoon/cut-1.webp" alt="" loading="lazy"></div><div><img src="work-afternoon.webp" alt="" fetchpriority="high"><img class="next-print" src="cases/afternoon/cut-8.webp" alt="" loading="lazy"></div><div><img src="work-afternoon.webp" alt="" fetchpriority="high"><img class="next-print" src="cases/afternoon/cut-4.webp" alt="" loading="lazy"></div></div></div>
  <div class="legend">
  <span class="folio" aria-hidden="true"><span>01</span><b></b>03</span>
- <h2><a href="work-afternoon.html?rev=2f361bc60e3c">慢半拍<span class="open-work" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a></h2>
+ <h2><a href="work-afternoon.html?rev=08191596d927">慢半拍<span class="open-work" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a></h2>
  <div class="work-meta"><span class="by">LINE FRIENDS 同人动画</span><span>2026</span>
  <span class="runtime"><svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="M10 6l5 3-5 3z"/></svg><time datetime="PT21.5S">0:22</time></span></div>
  <p>这天最忙的，是扫地机器人。</p>
@@ -532,7 +601,7 @@ restoreTheme()
  <div class="shot film-cover"><div class="window-view"><div class="inside"><img src="work-winter-tea.webp" alt="窗外飘着雪，系着红围巾的轻松熊枕着前爪，睡在一杯热茶旁。" loading="lazy"></div><img class="exterior" alt="" src="work-winter-tea.poster.webp" loading="lazy"></div></div>
  <div class="legend">
  <span class="folio" aria-hidden="true"><span>02</span><b></b>03</span>
- <h2><a href="work-winter-tea.html?rev=5b66bd813eac">冬日暖茶<span class="open-work" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a></h2>
+ <h2><a href="work-winter-tea.html?rev=02217d3ec21e">冬日暖茶<span class="open-work" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a></h2>
  <div class="work-meta"><span class="by">轻松熊同人动画</span><span>2026</span>
  <span class="runtime"><svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="M10 6l5 3-5 3z"/></svg><time datetime="PT14.79S">0:15</time></span></div>
  <p>今天的事，等雪停了再说。</p>
@@ -604,7 +673,7 @@ restoreTheme()
 <img class="work-knot" src="1.webp" alt="" loading="lazy"></div></div>
  <div class="legend">
  <span class="folio" aria-hidden="true"><span>03</span><b></b>03</span>
- <h2><a href="jasper-os.html?rev=672b9fd50c12" aria-label="查看 Jasper OS 作品详情">Jasper <i>OS</i><span class="open-work" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a></h2>
+ <h2><a href="jasper-os.html?rev=54a602dbcda3" aria-label="查看 Jasper OS 作品详情">Jasper <i>OS</i><span class="open-work" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a></h2>
  <div class="work-meta"><span class="by">交互式个人网站</span><span>2026</span>
  </div>
  <p>我的第一件作品，就是这个网站。</p>
@@ -785,6 +854,7 @@ window.addEventListener('pageshow',event=>{
  function scene(box,run,paint){
   const pin=box.firstElementChild
   pin.setAttribute('data-still','')
+  box.dataset.scene=box.id||box.dataset.work||box.classList[0]
   const s={box,pin,run,paint}
   scenes.push(s)
   return s
@@ -805,7 +875,7 @@ window.addEventListener('pageshow',event=>{
   for(const s of scenes){
    s.height=s.pin.offsetHeight
    s.active=enabled&&s.height+top+12<=h
-   s.lock=s.box===opening?top:Math.max(top+4,Math.round((h+top-s.height)/2))
+   s.lock=s.box===opening?top:s.atTop?top+7:Math.max(top+4,Math.round((h+top-s.height)/2))
    s.travel=Math.round(h*(typeof s.run==='function'?s.run():s.run))
   }
   for(const s of scenes){
@@ -826,7 +896,11 @@ window.addEventListener('pageshow',event=>{
    const r=d.el.getBoundingClientRect()
    d.top=r.top+y;d.height=r.height;d.last=null
   }
-  for(const s of scenes)s.measure?.()
+  for(const s of scenes){
+   s.measure?.()
+   if(!s.active)s.reset?.()
+  }
+  depth=root.scrollHeight-root.clientHeight
   header.toggleAttribute('data-reading',!collection&&!motion.matches&&depth>0)
   draw()
  }
@@ -857,7 +931,7 @@ window.addEventListener('pageshow',event=>{
   for(const d of details){
    const span=Math.min(.65*h,.34*h+d.height*.52)
    const p=enabled?clamp(1-(Math.min(depth,d.top-h+span)-y)/span):1
-   if(d.last!==p){d.last=p;d.render(p)}
+   if(d.last!==p){d.last=p;d.render(p,enabled)}
   }
  }
  function update(){
@@ -888,21 +962,30 @@ window.addEventListener('pageshow',event=>{
   for(const box of all('.piece')){
    const art=box.querySelector('.shot'),panes=[...art.querySelectorAll('.panels>div')]
    const snow=art.querySelector('.window-view'),os=art.querySelector('.pairshot')
-   scene(box,panes.length ? .34 : snow ? .5 : os ? .52 : .18,(p,entry,exit)=>{
+   scene(box,panes.length ? 1.14 : snow ? 1.18 : os ? .94 : .18,(p,entry,exit)=>{
     const t=part(entry,.15,1)
     set(box,'enter',t)
     set(box,'progress',.15*t+.85*p)
     set(box,'leave',ease(exit))
     set(box,'light',t*(1-part(exit,0,.78)))
     if(panes.length){
-     const join=part(p,.24,.91)
+     // Three independent film gates. Hold the faces before the first cut
+     // and end on the shared room, flanked by two details from the edit.
+     const join=part(p,0,.285)
      set(art,'join',join)
      set(art,'gap-x',1-join)
-     // Sally, who rides in last, settles a fraction after the other two.
-     panes.forEach((pane,i)=>set(pane,'offset',1-part(p,[.02,.10,.21][i],[.66,.78,.92][i])))
+     panes.forEach((pane,i)=>{
+      const side=i-1,start=[.28,.47,.365][i]
+      const gate=part(p,start,start+.38),flat=part(p,.59,.94)
+      set(pane,'offset',1-part(p,[0,.04,.102][i],.285))
+      set(pane,'feed',(i===1?-1:1)*gate*100,'%')
+      set(pane,'lift',1-(i===1?-.065:.14)*flat)
+      set(pane,'turn',-side*flat*15,'deg')
+      set(pane,'rise',Math.sin(Math.PI*gate))
+     })
     }else if(snow){
      // Track the window frame on the exterior still, not the full canvas.
-     const limit=5.96,z=Math.pow(limit,part(p,.01,.94)),aim=(1-1/z)/(1-1/limit)
+     const limit=5.96,z=Math.pow(limit,part(p,.05,.91)),aim=(1-1/z)/(1-1/limit)
      const x=39.4+10.6*aim,y=55.6-5.6*aim,inside=part(z,1.69,2.66)
      set(snow,'approach',z)
      set(snow,'dx',x-39.4,'%')
@@ -917,14 +1000,24 @@ window.addEventListener('pageshow',event=>{
      set(snow,'glow',.78*(1-part(z,2.05,2.98)))
      set(snow,'room',Math.min(1+.055*(1-part(z,4.4,limit)),.237*z))
     }else if(os){
-     set(os,'zoom',1-part(p,0,.59))
-     set(os,'screen',part(p,.29,.66))
-     set(os,'metal',1-part(p,.62,.74))
-     set(os,'handset',part(p,.50,.93))
+     set(os,'zoom',1-part(p,.027,.675))
+     set(os,'screen',part(p,.38,.704))
+     set(os,'metal',1-part(p,.661,.742))
+     set(os,'handset',part(p,.58,.92))
     }
    })
   }
  }
+ // A direct manipulation owns its control from then on. A return visit
+ // through the language link restores the same object and the same frame.
+ function remember(key,read,restore){
+  window.addEventListener('savechapter',e=>{e.detail[key]=read()})
+  window.addEventListener('restorechapter',e=>{
+   const value=e.detail[key]
+   if(value!=null)restore(value)
+  })
+ }
+ const tools={scene,detail,clamp,ease,part,set,remember}
  const reel=$('.af-reel')
  if(reel){
   const strip=$('.af-strip'),meter=$('.af-position')
@@ -967,47 +1060,19 @@ window.addEventListener('pageshow',event=>{
    max=Math.max(0,strip.scrollWidth-strip.clientWidth)
    set(meter,'length',strip.clientWidth/Math.max(1,strip.scrollWidth))
   }
-  const cels=all('.af-cels figure')
-  detail($('.af-cels'),p=>cels.forEach((el,i)=>{
-   const settle=part(p,i*.085,.56+i*.085)
-   set(el,'delay',Math.round((1-settle)*(30+i*4)))
-   set(el,'density',.52+.48*settle)
-  }))
+  afternoonScenes(tools)
  }
  const winter=$('.tea-journey')
  if(winter){
-  scene(winter,.72,p=>{
+  scene(winter,1.02,p=>{
    const push=part(p,.035,.91)
    set(winter,'push',push)
    set(winter,'lens',Math.pow(3.86,push))
   })
-  const photos=all('.tea-pair figure')
-  detail($('.tea-pair'),p=>photos.forEach((el,i)=>set(el,'align',(i?26:56)*(1-part(p,i*.18,.92)),'px')))
-  const sheet=$('.tea-guides'),ending=$('.tea-end')
-  detail(sheet,p=>set(sheet,'trace',part(p,.08,.89)))
-  detail(ending,p=>set(ending,'warmth',.52+.48*ease(p)))
+  winterScenes(tools)
  }
  const opening=$('.os-overture')
- if(opening){
-  const stage=$('.os-focus'),canvas=$('.os-optic canvas')
-  let camera,dirty=true
-  scene(opening,.9,(p,entry,exit,remeasure)=>{
-   const t=part(p,.015,.95)
-   set(stage,'dolly',t)
-   set(stage,'title',part(p,.04,.73))
-   set(stage,'shade',.95*part(p,.09,.42)*(1-part(p,.54,.85)))
-   if(remeasure)dirty=true
-   if(exit<1){
-    if(camera===undefined)camera=closeUp(canvas,reflow)||null
-    camera?.(t,dirty)
-    dirty=false
-   }
-  })
-  const tool=$('.os-compare'),lines=$('.os-rules'),plates=$('.os-plates')
-  detail($('.os-object'),p=>tool.dispatchEvent(new CustomEvent('approach',{detail:47+43*(1-part(p,.08,.9))})))
-  detail(lines,p=>set(lines,'rules',part(p,0,.79)))
-  detail(plates,p=>set(plates,'settle',1-part(p,.02,.96)))
- }
+ if(opening)identityScenes(tools,reflow)
  if('ResizeObserver' in window){
   const watcher=new ResizeObserver(reflow)
   for(const el of [measure,$('main'),header,...scenes.map(s=>s.pin)])watcher.observe(el)
@@ -1031,7 +1096,7 @@ window.addEventListener('pageshow',event=>{
   const last=document.documentElement.scrollHeight-document.documentElement.clientHeight
   return [start,Math.min(last-start,parseFloat(el.style.getPropertyValue('--travel')))]
  }
- const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-scrub','.af-track input','#af-spread']
+ const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-slice','.tea-scrub','.af-track input','#af-spread']
  const buttons=['button[data-view]','[data-letter]','[data-tone]','#os-guides','#views button','[data-pass]','[data-take]']
  link.addEventListener('click',e=>{
   if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
@@ -1045,10 +1110,10 @@ window.addEventListener('pageshow',event=>{
   const anchor=innerHeight*.36
   const state={to:url.pathname,time:Date.now(),buttons:{},sliders:{}}
   if(scrollY>4){
-   for(const [i,el] of all('[data-pin]').entries()){
+   for(const el of all('[data-pin]')){
     const [y,travel]=span(el)
     if(travel>0&&scrollY>=y&&scrollY<=y+travel){
-     state.scene=[i,(scrollY-y)/travel]
+     state.scene=[el.dataset.scene,(scrollY-y)/travel]
      const reel=el.querySelector('.af-strip')
      if(reel)state.filmstrip=reel.scrollLeft/Math.max(1,reel.scrollWidth-reel.clientWidth)
      break
@@ -1062,15 +1127,19 @@ window.addEventListener('pageshow',event=>{
   }
   for(const sel of sliders){
    const input=$(sel)
-   if(!input||input.hidden||sel==='#balance'&&$('#reset-light').disabled)continue
+   if(!input||input.hidden||input.dataset.auto||sel==='#balance'&&$('#reset-light').disabled)continue
    if(sel==='.af-track input'&&!input.dataset.started)continue
    state.sliders[sel]=input.value
   }
-  for(const sel of buttons)state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+  for(const sel of buttons){
+   if(sel==='[data-pass]'&&$('.tea-views')?.dataset.auto)continue
+   state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+  }
   const compare=$('.os-compare')
   if(compare?.dataset.adjusted)state.seam=compare.getAttribute('aria-valuenow')
   const film=$('.screening video')
   if(film){state.position=film.currentTime;state.muted=film.muted}
+  window.dispatchEvent(new CustomEvent('savechapter',{detail:state}))
   try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
  })
  let state
@@ -1085,7 +1154,10 @@ window.addEventListener('pageshow',event=>{
  }
  for(const sel of sliders){
   const input=$(sel),v=state.sliders[sel]
-  if(!input||v==null||!Number.isFinite(+v)||v===input.value&&!['#balance','.af-track input'].includes(sel))continue
+  if(!input||v==null||!Number.isFinite(+v))continue
+  // A manual stop can match the initial value. Still hand control back to
+  // the visitor before the restored scroll position drives the next frame.
+  if(v===input.value&&!input.dataset.auto&&!['#balance','.af-track input'].includes(sel))continue
   input.value=v
   input.dispatchEvent(new Event('input',{bubbles:true}))
  }
@@ -1098,10 +1170,11 @@ window.addEventListener('pageshow',event=>{
    film.currentTime=state.position
   }
  }
+ window.dispatchEvent(new CustomEvent('restorechapter',{detail:state}))
  if(state.read||state.end)requestAnimationFrame(()=>{
   const r=state.read&&blocks()[state.read[0]]?.getBoundingClientRect()
   let top=r?scrollY+r.top+r.height*state.read[1]-innerHeight*.36:document.documentElement.scrollHeight
-  const pin=state.scene&&all('[data-pin]')[state.scene[0]]
+  const pin=state.scene&&all('[data-pin]').find(el=>el.dataset.scene===state.scene[0])
   if(pin){
    const [y,travel]=span(pin)
    top=y+travel*state.scene[1]

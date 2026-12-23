@@ -297,7 +297,7 @@ html:lang(en) p{letter-spacing:0}
 }
 </style>
 </head>
-<body data-revision="dd41b450db08" data-page="home">
+<body data-revision="ad018963a23d" data-page="home">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -317,9 +317,9 @@ restoreTheme()
 <header>
 <a class="brand" href="./" aria-label="Tang Jian’s portfolio home"><span id="mark"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.90447) translate(-97.7 -101.6)"><g transform="rotate(0 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(120 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(240 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g></g></svg><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.92324) translate(-94.2 -103.6)"><g transform="rotate(0 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(120 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(240 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g></g></svg></span><span>Jasper<span class="cn">Tang Jian</span></span></a>
 <nav aria-label="Main navigation">
-<a href="work.html?rev=57b48a282be5">Work</a>
-<a href="lab.html?rev=77fa02173c28">Lab</a>
-<a href="about.html?rev=7d2c89b6d7a7">About</a>
+<a href="work.html?rev=a6e159ab0a10">Work</a>
+<a href="lab.html?rev=11a25dd57550">Lab</a>
+<a href="about.html?rev=129794757e58">About</a>
 <a class="language" href="../" lang="zh-CN" hreflang="zh-CN" aria-label="切换至中文" title="切换至中文">中文</a>
 <button id="night" aria-label="Toggle dark mode" title="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.5a9.5 9.5 0 0 1 0 19Z"/></svg></button>
 </nav>
@@ -350,7 +350,7 @@ restoreTheme()
 </div>
 </div>
 <div class="edge">
-<a class="feature" href="jasper-os.html?rev=806a620747ea"><span class="caption">Featured work</span><span class="title">Jasper <i>OS</i><span class="cross" aria-hidden="true"></span></span></a>
+<a class="feature" href="jasper-os.html?rev=12293de1d727"><span class="caption">Featured work</span><span class="title">Jasper <i>OS</i><span class="cross" aria-hidden="true"></span></span></a>
 <div class="rotation">
 <span class="instruction">Drag to rotate</span>
 <span class="touch-hint" aria-hidden="true">Drag to turn</span>
@@ -818,7 +818,7 @@ try{setupSculpture()}catch(err){$('.rotation').hidden=true;console.warn(err)}
   const last=document.documentElement.scrollHeight-document.documentElement.clientHeight
   return [start,Math.min(last-start,parseFloat(el.style.getPropertyValue('--travel')))]
  }
- const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-scrub','.af-track input','#af-spread']
+ const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-slice','.tea-scrub','.af-track input','#af-spread']
  const buttons=['button[data-view]','[data-letter]','[data-tone]','#os-guides','#views button','[data-pass]','[data-take]']
  link.addEventListener('click',e=>{
   if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
@@ -832,10 +832,10 @@ try{setupSculpture()}catch(err){$('.rotation').hidden=true;console.warn(err)}
   const anchor=innerHeight*.36
   const state={to:url.pathname,time:Date.now(),buttons:{},sliders:{}}
   if(scrollY>4){
-   for(const [i,el] of all('[data-pin]').entries()){
+   for(const el of all('[data-pin]')){
     const [y,travel]=span(el)
     if(travel>0&&scrollY>=y&&scrollY<=y+travel){
-     state.scene=[i,(scrollY-y)/travel]
+     state.scene=[el.dataset.scene,(scrollY-y)/travel]
      const reel=el.querySelector('.af-strip')
      if(reel)state.filmstrip=reel.scrollLeft/Math.max(1,reel.scrollWidth-reel.clientWidth)
      break
@@ -849,15 +849,19 @@ try{setupSculpture()}catch(err){$('.rotation').hidden=true;console.warn(err)}
   }
   for(const sel of sliders){
    const input=$(sel)
-   if(!input||input.hidden||sel==='#balance'&&$('#reset-light').disabled)continue
+   if(!input||input.hidden||input.dataset.auto||sel==='#balance'&&$('#reset-light').disabled)continue
    if(sel==='.af-track input'&&!input.dataset.started)continue
    state.sliders[sel]=input.value
   }
-  for(const sel of buttons)state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+  for(const sel of buttons){
+   if(sel==='[data-pass]'&&$('.tea-views')?.dataset.auto)continue
+   state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+  }
   const compare=$('.os-compare')
   if(compare?.dataset.adjusted)state.seam=compare.getAttribute('aria-valuenow')
   const film=$('.screening video')
   if(film){state.position=film.currentTime;state.muted=film.muted}
+  window.dispatchEvent(new CustomEvent('savechapter',{detail:state}))
   try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
  })
  let state
@@ -872,7 +876,10 @@ try{setupSculpture()}catch(err){$('.rotation').hidden=true;console.warn(err)}
  }
  for(const sel of sliders){
   const input=$(sel),v=state.sliders[sel]
-  if(!input||v==null||!Number.isFinite(+v)||v===input.value&&!['#balance','.af-track input'].includes(sel))continue
+  if(!input||v==null||!Number.isFinite(+v))continue
+  // A manual stop can match the initial value. Still hand control back to
+  // the visitor before the restored scroll position drives the next frame.
+  if(v===input.value&&!input.dataset.auto&&!['#balance','.af-track input'].includes(sel))continue
   input.value=v
   input.dispatchEvent(new Event('input',{bubbles:true}))
  }
@@ -885,10 +892,11 @@ try{setupSculpture()}catch(err){$('.rotation').hidden=true;console.warn(err)}
    film.currentTime=state.position
   }
  }
+ window.dispatchEvent(new CustomEvent('restorechapter',{detail:state}))
  if(state.read||state.end)requestAnimationFrame(()=>{
   const r=state.read&&blocks()[state.read[0]]?.getBoundingClientRect()
   let top=r?scrollY+r.top+r.height*state.read[1]-innerHeight*.36:document.documentElement.scrollHeight
-  const pin=state.scene&&all('[data-pin]')[state.scene[0]]
+  const pin=state.scene&&all('[data-pin]').find(el=>el.dataset.scene===state.scene[0])
   if(pin){
    const [y,travel]=span(pin)
    top=y+travel*state.scene[1]
