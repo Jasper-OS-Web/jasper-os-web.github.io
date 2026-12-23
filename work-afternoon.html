@@ -54,7 +54,7 @@ svg{fill:currentColor}
 @media(max-height:550px) and (orientation:landscape){
  .cover{--sweep:ellipse 116% 118% at -12% -26%;--reflected:ellipse 116% 101% at 112% 133%;--ground:71% 84%}
 }
-.pairshot>svg:last-child{--sweep:ellipse 170% 127% at -35% -45%;--reflected:ellipse 175% 99% at 122% 138%;--ground:51% 83%}
+.pairshot>svg+svg{--sweep:ellipse 170% 127% at -35% -45%;--reflected:ellipse 175% 99% at 122% 138%;--ground:51% 83%}
 .cover:before{position:absolute;inset:0;content:'';pointer-events:none;z-index:-1}
 .cover:before,.pairshot>svg:first-child{
  background:
@@ -62,7 +62,7 @@ svg{fill:currentColor}
   radial-gradient(var(--reflected),#cbd1d9 37%,#dee3ea 53%,#f6f8fb 73%,#fff 77%,#fafbfd 79%,#d5dbe453 84%,transparent 95%),
   radial-gradient(var(--sweep),#ced4dc 33%,#f7f8fa 63%,#f6f7f9 70%,#e8ebf0 83%,#d0d6de 91%,#bec6d1 94%,#e9edf2 97%,#fff 107%);
 }
-[data-theme=dark] .cover:before,.pairshot>svg:last-child{
+[data-theme=dark] .cover:before,.pairshot>svg+svg{
  background:
   radial-gradient(ellipse 44% 11% at var(--ground),#0304069c,transparent 94%),
   radial-gradient(var(--reflected),#0f1115 44%,#1b1e23 59%,#343942 75%,#444a54 78%,#292f3875 82%,transparent 96%),
@@ -239,10 +239,13 @@ main>.section :is(a,button,input,[id]){scroll-margin-block-start:116px}
  .page-tools{min-height:44px}
  main>.section :is(a,button,input,[id]){scroll-margin-block-start:95px}
 }
+/* Stay compatible with cached pages opting into navigation transitions,
+   but never cover live links with a full-page snapshot during a tap. */
 @media(prefers-reduced-motion:no-preference) and (scripting:enabled){
  @view-transition{navigation:auto}
- ::view-transition{pointer-events:none}
- ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+ :root{view-transition-name:none}
+ .work-frame .shot,.screening,.page-title,.cover h1{animation:arrive .24s ease-out}
+ @keyframes arrive{from{opacity:.8}to{opacity:1}}
 }
 @media(max-height:550px) and (orientation:landscape){
  main>.section{padding-top:4px}
@@ -418,8 +421,9 @@ html:lang(en) .af h3:not(#af-sound-title),html:lang(en) .af h4{line-height:1.04;
 .af-cels{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(9px,1.35vw,28px)}
 .af-cels figcaption{border-top:1px solid var(--line);margin-top:18px;padding-top:10px}
 .af .af-caption{font-size:var(--detail);max-width:none;margin-top:26px}
-.af-planes{--apart:0;--labels:0;--drift:109%;--depth:0%;--tilt:-14deg;--scale:1.18;--scaled:-.18;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;aspect-ratio:2/1;background:radial-gradient(ellipse at 50% 12%,#f9f6ed,transparent 75%),linear-gradient(125deg,#e9dfcc,#dadbd2)}
-[data-theme=dark] .af-planes{background:radial-gradient(ellipse at 50% 15%,#484039,#24211e)}
+.af-board{--head:clamp(72px,10svh,105px);--base:clamp(14px,1.8vw,32px);--available:calc(100svh - var(--head) - 58px - var(--base));background:radial-gradient(ellipse at 50% 12%,#f9f6ed,transparent 75%),linear-gradient(125deg,#e9dfcc,#dadbd2)}
+[data-theme=dark] .af-board{background:radial-gradient(ellipse at 50% 15%,#484039,#24211e)}
+.af-planes{width:min(100%,var(--available) * 2.34);margin-inline:auto;--apart:0;--labels:0;--drift:109%;--depth:0%;--tilt:-14deg;--scale:1.18;--scaled:-.18;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;aspect-ratio:2.34}
 .af-planes>div{
  grid-area:1/1;position:relative;width:17.4%;aspect-ratio:9/16;
  transform:translate(calc(var(--plane)*var(--apart)*var(--drift)),calc(var(--plane)*var(--apart)*var(--depth) - var(--apart)*4%)) perspective(1400px) rotateY(calc(var(--apart)*var(--tilt))) scale(calc(var(--scale) + var(--scaled)*var(--apart)));
@@ -429,7 +433,7 @@ html:lang(en) .af h3:not(#af-sound-title),html:lang(en) .af h4{line-height:1.04;
 .af-planes img{position:relative;user-select:none}
 .af-planes span{position:absolute;top:calc(100% + 1.1em);left:0;right:0;display:flex;align-items:center;justify-content:space-between;font-size:var(--detail);opacity:var(--labels)}
 .af-stack .af-meta{margin-top:14px}
-.af-range{width:min(100%,524px);margin:clamp(19px,2.1vw,36px) auto 0;font-size:15px}
+.af-range{width:min(100% - 36px,524px);margin:0 auto;padding-bottom:var(--base);font-size:15px}
 .af-range button{min-height:44px;padding-inline:4px}
 .af-range input{margin:0;flex:1;appearance:none;height:44px;cursor:ew-resize;background:linear-gradient(var(--muted),var(--muted)) center/100% 1px no-repeat;accent-color:var(--accent)}
 .af-range input::-webkit-slider-thumb{appearance:none;background:var(--accent);height:15px;width:15px;border-radius:50%}
@@ -482,7 +486,9 @@ html:lang(en) .af h3:not(#af-sound-title),html:lang(en) .af h4{line-height:1.04;
  .af-cels figure:nth-child(4){grid-column:2/span 2}
  .af-cels figcaption{margin-top:5px;padding-top:5px}
  .af .af-caption{margin-top:20px}
- .af-planes{aspect-ratio:1/1.32;--drift:29%;--depth:12%;--tilt:-26deg;--scale:1.38;--scaled:-.38}
+ .af-board{--head:clamp(64px,9svh,88px)}
+ .af-planes{width:min(100%,var(--available) / 1.34);aspect-ratio:1/1.34;--drift:29%;--depth:12%;--tilt:-26deg;--scale:1.38;--scaled:-.38}
+ .af-range{font-size:14px;gap:10px}
  .af-planes>div{width:45%}
  .af-planes span{display:none}
  .af-sound{display:flex;flex-direction:column;gap:24px;padding:7vw 6vw}
@@ -522,7 +528,10 @@ html:lang(en) .af h3:not(#af-sound-title),html:lang(en) .af h4{line-height:1.04;
  #film .screening:not(:fullscreen) video{width:auto;height:max(142px,100svh - 164px)}
  #film .transport{margin-top:0;gap:6px;width:min(100%,305px);font-size:12px}
  #film .screening{align-self:center}
- .af-planes{--scale:1.12;--scaled:-.12}
+ .af-board{--head:48px}
+ .af-planes{width:min(100%,var(--available) * 2.34);aspect-ratio:2.34;--drift:109%;--depth:0%;--tilt:-14deg;--scale:1.12;--scaled:-.12}
+ .af-planes>div{width:17.4%}
+ .af-planes span{display:none}
 }
 
 @media(max-height:555px) and (orientation:landscape) and (max-width:559px){
@@ -531,11 +540,60 @@ html:lang(en) .af h3:not(#af-sound-title),html:lang(en) .af h4{line-height:1.04;
  #film .elapsed{display:none}
 }
 .af-planes.interactive{touch-action:pan-y pinch-zoom;cursor:ew-resize;user-select:none;-webkit-user-select:none}
-.af-planes:not(.interactive)+.af-meta .af-drag{display:none}
+.af-board:not(:has(.interactive))+.af-meta .af-drag{display:none}
 #film .screening:fullscreen .transport{width:calc(100% - 2 * var(--pad));max-width:none}
+
+/* The eight original cuts remain ordinary links, in film order. A scroller
+   also allows touch and keyboard travel independent of the vertical axis. */
+.af-reel[data-pin] .af-strip{
+ display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+ margin:12px calc(-1 * var(--pad)) 0;gap:clamp(10px,1.45vw,28px);padding:8px var(--pad);scroll-padding-inline:var(--pad)
+}
+.af-strip::-webkit-scrollbar{display:none}
+.af-reel[data-pin] li{flex:none;width:clamp(148px,min(24vw,29svh),384px)}
+.af-reel[data-pin] .af-strip span{font-size:clamp(14px,1.15vw,18px);gap:12px}
+.af-reel[data-pin] .af-strip i{font-size:1.35em}
+.af-reel[data-pin] .af-position{margin-top:clamp(16px,3.1svh,40px);height:1px;background:var(--line)}
+.af-position:before{content:'';display:block;width:100%;height:100%;transform:translateX(var(--reel-x,0%)) scaleX(var(--length,1));transform-origin:0;background:var(--accent)}
+.af-cels figure{transform:translateY(calc(var(--delay,0) * 1px))}
+.af-cels figure img{opacity:var(--density,1)}
+@media(max-width:720px){
+ .af-reel[data-pin] li{width:min(41.6vw,32svh)}
+ .af-reel[data-pin] .af-strip span{display:flex;line-height:1.4;gap:7px;font-size:13px}
+ .af-reel[data-pin] .af-strip i{margin:0}
+ .af-reel[data-pin] .af-meta{align-items:baseline}
+}
+@media print{
+ .af-reel[data-pin] .af-strip{display:grid;overflow:visible}
+ .af-reel[data-pin] li{width:auto}
+}
+
+/* A chapter owns its extra distance. Removing the attribute restores normal
+   flow, including after a live change to Reduce Motion. */
+[data-pin]::after{content:"";display:block;height:var(--travel)}
+[data-pin]>[data-still]{position:sticky;top:var(--lock)}
+main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--pad) 0;height:1px;z-index:1;background:var(--accent);transform-origin:left;transform:scaleX(var(--read,0));pointer-events:none}
+/* Let the colour of each film fall off into the site's silver surface.
+   The transport and the poster itself stay at their native positions. */
+#film{position:relative;isolation:isolate;--fade:0;--tint:.78}
+[data-theme=dark] #film{--tint:.43}
+#film:before{content:"";position:absolute;inset:0 calc(-1 * var(--pad));pointer-events:none;z-index:-1;opacity:calc(var(--tint) * (1 - var(--fade)));transform:translateY(calc(12% * var(--fade)))}
+#film[data-format=portrait]:before{background:radial-gradient(ellipse 48% 50% at 76% 49%,#ffc57898,transparent 96%),radial-gradient(ellipse 54% 38% at 52% 58%,#edaa5f44,transparent)}
+#film[data-format=landscape]:before{background:radial-gradient(ellipse 68% 49% at 65% 50%,#909ce584,transparent 94%),radial-gradient(ellipse 50% 40% at 37% 59%,#ecb6b362,transparent)}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #film[data-format=portrait]:before{background:radial-gradient(ellipse 76% 47% at 50% 54%,#f8ac5b98,transparent)}
+ #film[data-format=landscape]:before{background:radial-gradient(ellipse 85% 44% at 50% 53%,#969ff1a0,transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}
+}
+@media print{
+ [data-pin]::after,main>header[data-reading]::before{display:none}
+ [data-pin]>[data-still],main>header{position:relative;top:auto}
+}
 </style>
 </head>
-<body data-revision="5e07e0e13340" data-page="work-afternoon">
+<body data-revision="7dbff0043f2d" data-page="work-afternoon">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -599,6 +657,8 @@ restoreTheme()
 <h3 id="af-intro">各过各的<wbr>下午。</h3>
 <div><p>我把客厅的全景留到了最后。开头，光是一杯冰咖啡就占满了画面。布朗喝完，切到风扇，再跟着风去看可妮手里的杂志。</p><p>等莎莉坐着扫地机经过，才看清他们离得有多近。布朗连头都不用转，眼睛往旁边一瞥，就看见她了。</p></div>
 </div>
+<div class="af-reel">
+<div class="af-pin">
 <div class="af-meta"><span>八个镜头</span><span hidden id="af-start">点画面，从这一镜开始播放</span></div>
 <ol class="af-strip" aria-label="八个镜头">
 <li><a href="#film" data-cut="0"><img src="cases/afternoon/cut-1.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><span><i>01</i>拿杯</span></a></li>
@@ -610,6 +670,9 @@ restoreTheme()
 <li><a href="#film" data-cut="358"><img src="cases/afternoon/cut-7.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><span><i>07</i>搭车</span></a></li>
 <li><a href="#film" data-cut="430"><img src="cases/afternoon/cut-8.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><span><i>08</i>全景</span></a></li>
 </ol>
+<div class="af-position" aria-hidden="true"></div>
+</div>
+</div>
 </section>
 <section class="af-sound" id="sound" aria-labelledby="af-sound-title">
 <div class="af-picture">
@@ -659,6 +722,7 @@ restoreTheme()
 <p>画到全景，我最在意的反倒是莎莉那副小得快看不清的墨镜。布朗的杯子已经放下了，可妮的书也翻了页，莎莉的墨镜当然还得挂在眼睛底下。</p>
 </div>
 <figure aria-label="最后一个镜头">
+<div class="af-board">
 <div class="af-planes" role="img" aria-label="窗外的海湾、沙发上的可妮、风扇、桌前的布朗，还有从地毯上经过的莎莉。">
 <div style="--plane:-2"><img width="1080" height="1920" src="cases/afternoon/room.webp" alt="" loading="lazy" decoding="async"><span>客厅 <i>10</i></span></div>
 <div style="--plane:-1"><img width="1080" height="1920" src="cases/afternoon/cony.webp" alt="" loading="lazy" decoding="async"><span>可妮 <i>07</i></span></div>
@@ -666,12 +730,13 @@ restoreTheme()
 <div style="--plane:1"><img width="1080" height="1920" src="cases/afternoon/brown.webp" alt="" loading="lazy" decoding="async"><span>布朗 <i>05</i></span></div>
 <div style="--plane:2"><img width="1080" height="1920" src="cases/afternoon/sally.webp" alt="" loading="lazy" decoding="async"><span>莎莉 <i>06</i></span></div>
 </div>
-<figcaption class="af-meta"><span class="af-drag">左右拖动画面</span><span>第 467 帧　/　原工程的 33 层合为 5 组</span></figcaption>
 <div class="af-range" hidden>
 <button type="button" data-stack="0">合成</button>
 <input id="af-spread" type="range" min="0" max="100" value="100" aria-label="拖动滑杆，展开原画图层">
 <button type="button" data-stack="100">拆开</button>
 </div>
+</div>
+<figcaption class="af-meta"><span class="af-drag">左右拖动画面</span><span>第 467 帧　/　原工程的 33 层合为 5 组</span></figcaption>
 </figure>
 </section>
 <section class="af-close" aria-labelledby="af-clock">
@@ -1106,13 +1171,272 @@ bar.hidden=false
  open()
 })()
 
+// The document remains the only vertical scroller. Measure the stationary
+// wrappers after layout, then update only changed frames on native scroll.
+;(()=>{
+ const root=document.documentElement
+ if(!root||!window.requestAnimationFrame)return
+ const collection=$('#work'),header=$('main>header'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+ const clamp=x=>Math.max(0,Math.min(1,x))
+ const ease=x=>{x=clamp(x);return x*x*(3-2*x)}
+ const part=(x,start,end)=>ease((x-start)/(end-start))
+ const set=(node,name,n,unit='')=>{
+  const prop='--'+name,value=Math.round(n*10000)/10000+unit
+  if(node.style.getPropertyValue(prop)!==value)node.style.setProperty(prop,value)
+ }
+ const scenes=[],details=[],film=$('#film')
+ let enabled=false,h,depth,frame=0,resize=0,viewportChanged=false
+ function scene(box,run,paint){
+  const pin=box.firstElementChild
+  pin.setAttribute('data-still','')
+  const s={box,pin,run,paint}
+  scenes.push(s)
+  return s
+ }
+ function detail(el,render){if(el)details.push({el,render})}
+ // The viewport's small height stays constant as mobile toolbars recede.
+ const measure=document.createElement('div')
+ measure.style.cssText='position:fixed;inset:0 auto auto 0;visibility:hidden;pointer-events:none;height:100vh;height:100svh;width:0'
+ measure.setAttribute('aria-hidden','true')
+ document.body.appendChild(measure)
+ function layout(){
+  resize=0
+  const top=header.offsetHeight
+  h=measure.offsetHeight||root.clientHeight
+  enabled=!motion.matches&&h>=500&&collection?.dataset.view!=='grid'
+  const first=collection?.querySelector('.piece')
+  for(const s of scenes)s.box.toggleAttribute('data-pin',enabled)
+  for(const s of scenes){
+   s.height=s.pin.offsetHeight
+   s.active=enabled&&s.height+top+12<=h
+   s.lock=s.box===opening?top:Math.max(top+4,Math.round((h+top-s.height)/2))
+   s.travel=Math.round(h*(typeof s.run==='function'?s.run():s.run))
+  }
+  for(const s of scenes){
+   const {box,active}=s
+   if(!active)box.removeAttribute('data-pin')
+   if(active){
+    // A centered plate shouldn't shift down on a tall phone at scroll zero.
+    if(box===first)s.lock=Math.min(s.lock,Math.floor(box.getBoundingClientRect().top+scrollY))
+    set(box,'travel',s.travel,'px')
+    set(box,'lock',s.lock,'px')
+   }
+   s.prev=null
+  }
+  viewportChanged=true
+  const y=scrollY
+  for(const s of scenes)s.start=s.box.getBoundingClientRect().top+y-s.lock
+  for(const d of details){
+   const r=d.el.getBoundingClientRect()
+   d.top=r.top+y;d.height=r.height;d.last=null
+  }
+  for(const s of scenes)s.measure?.()
+  header.toggleAttribute('data-reading',!collection&&!motion.matches&&depth>0)
+  draw()
+ }
+ function draw(){
+  frame=0
+  // Mobile browser chrome can change the last reachable scroll position
+  // without resizing any of the artwork. Keep the last composition complete.
+  if(viewportChanged){
+   viewportChanged=false
+   depth=root.scrollHeight-root.clientHeight
+   for(const s of scenes)s.end=Math.min(depth,s.start+s.travel)
+  }
+  const y=scrollY
+  if(!collection&&!motion.matches)set(header,'read',clamp(y/Math.max(depth,1)))
+  if(film)set(film,'fade',enabled?part(y/h,.015,.78):0)
+  for(const s of scenes){
+   if(!s.active)continue
+   const {start,end,lock,travel}=s
+   const p=clamp((y-start)/Math.max(1,end-start))
+   const enter=clamp(1-(start-y)/(h-lock))
+   const leave=clamp((y-start-travel)/(lock+s.height))
+   const pos=p+enter+leave
+   if(s.prev===pos)continue
+   const remeasure=s.prev===null
+   s.prev=pos
+   s.paint(p,enter,leave,remeasure)
+  }
+  for(const d of details){
+   const span=Math.min(.65*h,.34*h+d.height*.52)
+   const p=enabled?clamp(1-(Math.min(depth,d.top-h+span)-y)/span):1
+   if(d.last!==p){d.last=p;d.render(p)}
+  }
+ }
+ function update(){
+  if(!frame&&!resize)frame=requestAnimationFrame(draw)
+ }
+ function reflow(){
+  if(!resize)resize=requestAnimationFrame(layout)
+ }
+ if(collection){
+  const picker=$('.view-choice'),modes=all('[data-mode]'),key='tj.workView'
+  function choose(next){
+   collection.dataset.view=next==='grid'?'grid':'gallery'
+   for(const button of modes)button.setAttribute('aria-pressed',String(button.dataset.mode===collection.dataset.view))
+  }
+  let saved
+  try{saved=sessionStorage.getItem(key)}catch{}
+  choose(saved)
+  picker.hidden=false
+  for(const button of modes)button.onclick=()=>{
+   if(button.dataset.mode===collection.dataset.view)return
+   choose(button.dataset.mode)
+   try{sessionStorage.setItem(key,button.dataset.mode)}catch{}
+   layout()
+   if(!motion.matches)for(const [i,shot] of all('.shot').entries()){
+    if(shot.getBoundingClientRect().top<h)shot.animate?.([{opacity:.64,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:360,delay:Math.min(i,3)*45,easing:'ease-out'})
+   }
+  }
+  for(const box of all('.piece')){
+   const art=box.querySelector('.shot'),panes=[...art.querySelectorAll('.panels>div')]
+   const snow=art.querySelector('.window-view'),os=art.querySelector('.pairshot')
+   scene(box,panes.length ? .34 : snow ? .5 : os ? .52 : .18,(p,entry,exit)=>{
+    const t=part(entry,.15,1)
+    set(box,'enter',t)
+    set(box,'progress',.15*t+.85*p)
+    set(box,'leave',ease(exit))
+    set(box,'light',t*(1-part(exit,0,.78)))
+    if(panes.length){
+     const join=part(p,.24,.91)
+     set(art,'join',join)
+     set(art,'gap-x',1-join)
+     // Sally, who rides in last, settles a fraction after the other two.
+     panes.forEach((pane,i)=>set(pane,'offset',1-part(p,[.02,.10,.21][i],[.66,.78,.92][i])))
+    }else if(snow){
+     // Track the window frame on the exterior still, not the full canvas.
+     const limit=5.96,z=Math.pow(limit,part(p,.01,.94)),aim=(1-1/z)/(1-1/limit)
+     const x=39.4+10.6*aim,y=55.6-5.6*aim,inside=part(z,1.69,2.66)
+     set(snow,'approach',z)
+     set(snow,'dx',x-39.4,'%')
+     set(snow,'dy',y-55.6,'%')
+     set(snow,'left',x-11.48*z,'%')
+     set(snow,'right',x+11.53*z,'%')
+     set(snow,'lintel',y-8.15*z,'%')
+     set(snow,'top',y-10.8*z,'%')
+     set(snow,'sill',y+9.4*z,'%')
+     set(snow,'base',y+10*z,'%')
+     set(snow,'inside',inside)
+     set(snow,'glow',.78*(1-part(z,2.05,2.98)))
+     set(snow,'room',Math.min(1+.055*(1-part(z,4.4,limit)),.237*z))
+    }else if(os){
+     set(os,'zoom',1-part(p,0,.59))
+     set(os,'screen',part(p,.29,.66))
+     set(os,'metal',1-part(p,.62,.74))
+     set(os,'handset',part(p,.50,.93))
+    }
+   })
+  }
+ }
+ const reel=$('.af-reel')
+ if(reel){
+  const strip=$('.af-strip'),meter=$('.af-position')
+  let max=0,prev=0,offset=0,expected=0,restore
+  function mark(){set(meter,'reel-x',100*strip.scrollLeft/Math.max(strip.scrollWidth,1),'%')}
+  function read(){
+   const x=strip.scrollLeft
+   if(Math.abs(expected-x)>1)offset=x-prev*max
+   mark()
+  }
+  strip.addEventListener('scroll',read,{passive:true})
+  strip.addEventListener('focusin',event=>{
+   const link=event.target.closest('a')
+   if(!reel.hasAttribute('data-pin')||!link?.matches(':focus-visible'))return
+   const item=link.getBoundingClientRect(),view=strip.getBoundingClientRect()
+   if(item.left>=view.left+5&&item.right<=view.right-5)return
+   strip.scrollLeft+=item.left-view.left+(item.width-view.width)/2
+   read()
+  })
+  const roll=scene(reel,()=>root.clientWidth<=720?1.42:1.1,p=>{
+   // Keep direct horizontal swipes and Tab focus. On resuming the vertical
+   // path, blend out the manual offset towards the next end, without a snap.
+   const q=.76*p+.24*ease(p)
+   const distance=q>prev?1-prev:prev
+   if(restore!=null){
+    offset=(restore-q)*max
+    restore=null
+   }else if(distance>0)offset*=1-clamp(Math.abs(q-prev)/distance)
+   prev=q
+   expected=Math.min(max,Math.max(0,q*max+offset))
+   if(Math.abs(strip.scrollLeft-expected)>.51)strip.scrollLeft=expected
+   mark()
+  })
+  strip.addEventListener('restorereel',event=>{
+   restore=clamp(event.detail)
+   roll.prev=null
+   update()
+  })
+  roll.measure=()=>{
+   max=Math.max(0,strip.scrollWidth-strip.clientWidth)
+   set(meter,'length',strip.clientWidth/Math.max(1,strip.scrollWidth))
+  }
+  const cels=all('.af-cels figure')
+  detail($('.af-cels'),p=>cels.forEach((el,i)=>{
+   const settle=part(p,i*.085,.56+i*.085)
+   set(el,'delay',Math.round((1-settle)*(30+i*4)))
+   set(el,'density',.52+.48*settle)
+  }))
+ }
+ const winter=$('.tea-journey')
+ if(winter){
+  scene(winter,.72,p=>{
+   const push=part(p,.035,.91)
+   set(winter,'push',push)
+   set(winter,'lens',Math.pow(3.86,push))
+  })
+  const photos=all('.tea-pair figure')
+  detail($('.tea-pair'),p=>photos.forEach((el,i)=>set(el,'align',(i?26:56)*(1-part(p,i*.18,.92)),'px')))
+  const sheet=$('.tea-guides'),ending=$('.tea-end')
+  detail(sheet,p=>set(sheet,'trace',part(p,.08,.89)))
+  detail(ending,p=>set(ending,'warmth',.52+.48*ease(p)))
+ }
+ const opening=$('.os-overture')
+ if(opening){
+  const stage=$('.os-focus'),canvas=$('.os-optic canvas')
+  let camera,dirty=true
+  scene(opening,.9,(p,entry,exit,remeasure)=>{
+   const t=part(p,.015,.95)
+   set(stage,'dolly',t)
+   set(stage,'title',part(p,.04,.73))
+   set(stage,'shade',.95*part(p,.09,.42)*(1-part(p,.54,.85)))
+   if(remeasure)dirty=true
+   if(exit<1){
+    if(camera===undefined)camera=closeUp(canvas,reflow)||null
+    camera?.(t,dirty)
+    dirty=false
+   }
+  })
+  const tool=$('.os-compare'),lines=$('.os-rules'),plates=$('.os-plates')
+  detail($('.os-object'),p=>tool.dispatchEvent(new CustomEvent('approach',{detail:47+43*(1-part(p,.08,.9))})))
+  detail(lines,p=>set(lines,'rules',part(p,0,.79)))
+  detail(plates,p=>set(plates,'settle',1-part(p,.02,.96)))
+ }
+ if('ResizeObserver' in window){
+  const watcher=new ResizeObserver(reflow)
+  for(const el of [measure,$('main'),header,...scenes.map(s=>s.pin)])watcher.observe(el)
+  window.addEventListener('resize',()=>{viewportChanged=true;update()})
+ }else window.addEventListener('resize',reflow)
+ window.addEventListener('pageshow',reflow)
+ window.addEventListener('scroll',update,{passive:true})
+ motion.addEventListener?.('change',reflow)
+ layout()
+})()
+
 // The links are real, localized documents even with JavaScript disabled.
 // Pass reading position and the visitor's choices only to the adjacent page.
 ;(()=>{
  const link=$('.language'),key='tj.languageSwitch'
  const blocks=()=>all('#work .piece, #film, #notes>section, #jasper-os>section, #lab, #about')
+ // A pinned scene is measured by the distance travelled while the artwork
+ // stays put. This survives a change in the surrounding paragraph lengths.
+ function span(el){
+  const start=scrollY+el.getBoundingClientRect().top-parseFloat(el.style.getPropertyValue('--lock'))
+  const last=document.documentElement.scrollHeight-document.documentElement.clientHeight
+  return [start,Math.min(last-start,parseFloat(el.style.getPropertyValue('--travel')))]
+ }
  const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-scrub','.af-track input','#af-spread']
- const buttons=['[data-view]','[data-letter]','[data-tone]','#os-guides','#views button','[data-pass]','[data-take]']
+ const buttons=['button[data-view]','[data-letter]','[data-tone]','#os-guides','#views button','[data-pass]','[data-take]']
  link.addEventListener('click',e=>{
   if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
   const url=new URL(link.href)
@@ -1125,6 +1449,15 @@ bar.hidden=false
   const anchor=innerHeight*.36
   const state={to:url.pathname,time:Date.now(),buttons:{},sliders:{}}
   if(scrollY>4){
+   for(const [i,el] of all('[data-pin]').entries()){
+    const [y,travel]=span(el)
+    if(travel>0&&scrollY>=y&&scrollY<=y+travel){
+     state.scene=[i,(scrollY-y)/travel]
+     const reel=el.querySelector('.af-strip')
+     if(reel)state.filmstrip=reel.scrollLeft/Math.max(1,reel.scrollWidth-reel.clientWidth)
+     break
+    }
+   }
    const i=blocks().findIndex(el=>el.getBoundingClientRect().bottom>anchor)
    if(i!==-1){
     const r=blocks()[i].getBoundingClientRect()
@@ -1138,7 +1471,8 @@ bar.hidden=false
    state.sliders[sel]=input.value
   }
   for(const sel of buttons)state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
-  state.seam=$('.os-compare')?.getAttribute('aria-valuenow')
+  const compare=$('.os-compare')
+  if(compare?.dataset.adjusted)state.seam=compare.getAttribute('aria-valuenow')
   const film=$('.screening video')
   if(film){state.position=film.currentTime;state.muted=film.muted}
   try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
@@ -1170,8 +1504,15 @@ bar.hidden=false
  }
  if(state.read||state.end)requestAnimationFrame(()=>{
   const r=state.read&&blocks()[state.read[0]]?.getBoundingClientRect()
-  const top=r?scrollY+r.top+r.height*state.read[1]-innerHeight*.36:document.documentElement.scrollHeight
+  let top=r?scrollY+r.top+r.height*state.read[1]-innerHeight*.36:document.documentElement.scrollHeight
+  const pin=state.scene&&all('[data-pin]')[state.scene[0]]
+  if(pin){
+   const [y,travel]=span(pin)
+   top=y+travel*state.scene[1]
+  }
   window.scrollTo({top,behavior:'instant'})
+  const strip=pin?.querySelector('.af-strip')
+  if(strip&&Number.isFinite(state.filmstrip))strip.dispatchEvent(new CustomEvent('restorereel',{detail:state.filmstrip}))
  })
 })()
 

@@ -54,7 +54,7 @@ svg{fill:currentColor}
 @media(max-height:550px) and (orientation:landscape){
  .cover{--sweep:ellipse 116% 118% at -12% -26%;--reflected:ellipse 116% 101% at 112% 133%;--ground:71% 84%}
 }
-.pairshot>svg:last-child{--sweep:ellipse 170% 127% at -35% -45%;--reflected:ellipse 175% 99% at 122% 138%;--ground:51% 83%}
+.pairshot>svg+svg{--sweep:ellipse 170% 127% at -35% -45%;--reflected:ellipse 175% 99% at 122% 138%;--ground:51% 83%}
 .cover:before{position:absolute;inset:0;content:'';pointer-events:none;z-index:-1}
 .cover:before,.pairshot>svg:first-child{
  background:
@@ -62,7 +62,7 @@ svg{fill:currentColor}
   radial-gradient(var(--reflected),#cbd1d9 37%,#dee3ea 53%,#f6f8fb 73%,#fff 77%,#fafbfd 79%,#d5dbe453 84%,transparent 95%),
   radial-gradient(var(--sweep),#ced4dc 33%,#f7f8fa 63%,#f6f7f9 70%,#e8ebf0 83%,#d0d6de 91%,#bec6d1 94%,#e9edf2 97%,#fff 107%);
 }
-[data-theme=dark] .cover:before,.pairshot>svg:last-child{
+[data-theme=dark] .cover:before,.pairshot>svg+svg{
  background:
   radial-gradient(ellipse 44% 11% at var(--ground),#0304069c,transparent 94%),
   radial-gradient(var(--reflected),#0f1115 44%,#1b1e23 59%,#343942 75%,#444a54 78%,#292f3875 82%,transparent 96%),
@@ -239,10 +239,13 @@ main>.section :is(a,button,input,[id]){scroll-margin-block-start:116px}
  .page-tools{min-height:44px}
  main>.section :is(a,button,input,[id]){scroll-margin-block-start:95px}
 }
+/* Stay compatible with cached pages opting into navigation transitions,
+   but never cover live links with a full-page snapshot during a tap. */
 @media(prefers-reduced-motion:no-preference) and (scripting:enabled){
  @view-transition{navigation:auto}
- ::view-transition{pointer-events:none}
- ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+ :root{view-transition-name:none}
+ .work-frame .shot,.screening,.page-title,.cover h1{animation:arrive .24s ease-out}
+ @keyframes arrive{from{opacity:.8}to{opacity:1}}
 }
 @media(max-height:550px) and (orientation:landscape){
  main>.section{padding-top:4px}
@@ -530,9 +533,49 @@ html:lang(en) .tea h3{font-family:'Times New Roman',serif;letter-spacing:-.045em
  html:lang(en) .tea-stops span{font-size:13px;gap:3px}
  html:lang(en) .tea-stops span:after{width:6px;height:6px}
 }
+
+/* One continuous push into the actual opening frame, centered on the scarf. */
+.tea-journey{margin-bottom:clamp(36px,4vw,76px)}
+.tea .tea-journey .tea-swatch{margin-block:0}
+.tea-journey[data-pin] .tea-swatch{grid-template-columns:1.68fr 1fr;gap:clamp(36px,5.6vw,104px);max-width:none}
+.tea .tea-journey[data-pin] .tea-crop{aspect-ratio:16/9;background:#aab5d5}
+.tea .tea-journey[data-pin] .tea-crop img{width:100%;inset:0;transform-origin:35.5% 58%;transform:translate3d(calc(14.5% * var(--push)),calc(-8% * var(--push)),0) scale(var(--lens))}
+.tea-journey[data-pin] .tea-swatch:before{content:'';position:absolute;inset:-18% calc(-1 * var(--pad));z-index:-1;background:radial-gradient(ellipse 62% 50% at 40% 50%,#e9b57440,transparent);opacity:var(--push)}
+.tea-journey[data-pin] .tea-swatch>div+div{transform:translateY(calc(22px * (1 - var(--push))))}
+.tea-guides:before,.tea-guides:after{transform:scaleX(var(--trace,1));transform-origin:left}
+.tea-pair figure{transform:translateY(var(--align,0))}
+.tea-end p{opacity:var(--warmth,1)}
+@media(max-width:760px){
+ .tea .tea-journey[data-pin] .tea-swatch{display:flex;flex-direction:column-reverse;align-items:stretch;gap:26px}
+ .tea-journey{margin-bottom:26px}
+}
+
+/* A chapter owns its extra distance. Removing the attribute restores normal
+   flow, including after a live change to Reduce Motion. */
+[data-pin]::after{content:"";display:block;height:var(--travel)}
+[data-pin]>[data-still]{position:sticky;top:var(--lock)}
+main>header[data-reading]::before{content:"";position:absolute;inset:auto var(--pad) 0;height:1px;z-index:1;background:var(--accent);transform-origin:left;transform:scaleX(var(--read,0));pointer-events:none}
+/* Let the colour of each film fall off into the site's silver surface.
+   The transport and the poster itself stay at their native positions. */
+#film{position:relative;isolation:isolate;--fade:0;--tint:.78}
+[data-theme=dark] #film{--tint:.43}
+#film:before{content:"";position:absolute;inset:0 calc(-1 * var(--pad));pointer-events:none;z-index:-1;opacity:calc(var(--tint) * (1 - var(--fade)));transform:translateY(calc(12% * var(--fade)))}
+#film[data-format=portrait]:before{background:radial-gradient(ellipse 48% 50% at 76% 49%,#ffc57898,transparent 96%),radial-gradient(ellipse 54% 38% at 52% 58%,#edaa5f44,transparent)}
+#film[data-format=landscape]:before{background:radial-gradient(ellipse 68% 49% at 65% 50%,#909ce584,transparent 94%),radial-gradient(ellipse 50% 40% at 37% 59%,#ecb6b362,transparent)}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #film[data-format=portrait]:before{background:radial-gradient(ellipse 76% 47% at 50% 54%,#f8ac5b98,transparent)}
+ #film[data-format=landscape]:before{background:radial-gradient(ellipse 85% 44% at 50% 53%,#969ff1a0,transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}
+}
+@media print{
+ [data-pin]::after,main>header[data-reading]::before{display:none}
+ [data-pin]>[data-still],main>header{position:relative;top:auto}
+}
 </style>
 </head>
-<body data-revision="7bb3e1458528" data-page="work-winter-tea">
+<body data-revision="4b9d3554d07e" data-page="work-winter-tea">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -613,11 +656,13 @@ restoreTheme()
 </section>
 
 <section class="tea-coat" aria-labelledby="tea-coat-title">
+<div class="tea-journey">
 <div class="tea-swatch">
 <div class="tea-crop"><img loading="lazy" decoding="async" width="1920" height="1080" src="work-winter-tea.poster.webp" alt="开场的窗户局部，从屋外能看见一个系着红围巾的小小背影。"></div>
 <div>
 <h3 id="tea-coat-title">隔着窗户认出它</h3>
 <p>开场只能看见一个小小的后脑勺。我给它系了条红围巾，底下露一截蓝披肩。切进屋里，才看得清围巾上的结。</p>
+</div>
 </div>
 </div>
 <figure class="tea-model">
@@ -1132,13 +1177,272 @@ bar.hidden=false
  $('#notes').classList.add('ready')
 })()
 
+// The document remains the only vertical scroller. Measure the stationary
+// wrappers after layout, then update only changed frames on native scroll.
+;(()=>{
+ const root=document.documentElement
+ if(!root||!window.requestAnimationFrame)return
+ const collection=$('#work'),header=$('main>header'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+ const clamp=x=>Math.max(0,Math.min(1,x))
+ const ease=x=>{x=clamp(x);return x*x*(3-2*x)}
+ const part=(x,start,end)=>ease((x-start)/(end-start))
+ const set=(node,name,n,unit='')=>{
+  const prop='--'+name,value=Math.round(n*10000)/10000+unit
+  if(node.style.getPropertyValue(prop)!==value)node.style.setProperty(prop,value)
+ }
+ const scenes=[],details=[],film=$('#film')
+ let enabled=false,h,depth,frame=0,resize=0,viewportChanged=false
+ function scene(box,run,paint){
+  const pin=box.firstElementChild
+  pin.setAttribute('data-still','')
+  const s={box,pin,run,paint}
+  scenes.push(s)
+  return s
+ }
+ function detail(el,render){if(el)details.push({el,render})}
+ // The viewport's small height stays constant as mobile toolbars recede.
+ const measure=document.createElement('div')
+ measure.style.cssText='position:fixed;inset:0 auto auto 0;visibility:hidden;pointer-events:none;height:100vh;height:100svh;width:0'
+ measure.setAttribute('aria-hidden','true')
+ document.body.appendChild(measure)
+ function layout(){
+  resize=0
+  const top=header.offsetHeight
+  h=measure.offsetHeight||root.clientHeight
+  enabled=!motion.matches&&h>=500&&collection?.dataset.view!=='grid'
+  const first=collection?.querySelector('.piece')
+  for(const s of scenes)s.box.toggleAttribute('data-pin',enabled)
+  for(const s of scenes){
+   s.height=s.pin.offsetHeight
+   s.active=enabled&&s.height+top+12<=h
+   s.lock=s.box===opening?top:Math.max(top+4,Math.round((h+top-s.height)/2))
+   s.travel=Math.round(h*(typeof s.run==='function'?s.run():s.run))
+  }
+  for(const s of scenes){
+   const {box,active}=s
+   if(!active)box.removeAttribute('data-pin')
+   if(active){
+    // A centered plate shouldn't shift down on a tall phone at scroll zero.
+    if(box===first)s.lock=Math.min(s.lock,Math.floor(box.getBoundingClientRect().top+scrollY))
+    set(box,'travel',s.travel,'px')
+    set(box,'lock',s.lock,'px')
+   }
+   s.prev=null
+  }
+  viewportChanged=true
+  const y=scrollY
+  for(const s of scenes)s.start=s.box.getBoundingClientRect().top+y-s.lock
+  for(const d of details){
+   const r=d.el.getBoundingClientRect()
+   d.top=r.top+y;d.height=r.height;d.last=null
+  }
+  for(const s of scenes)s.measure?.()
+  header.toggleAttribute('data-reading',!collection&&!motion.matches&&depth>0)
+  draw()
+ }
+ function draw(){
+  frame=0
+  // Mobile browser chrome can change the last reachable scroll position
+  // without resizing any of the artwork. Keep the last composition complete.
+  if(viewportChanged){
+   viewportChanged=false
+   depth=root.scrollHeight-root.clientHeight
+   for(const s of scenes)s.end=Math.min(depth,s.start+s.travel)
+  }
+  const y=scrollY
+  if(!collection&&!motion.matches)set(header,'read',clamp(y/Math.max(depth,1)))
+  if(film)set(film,'fade',enabled?part(y/h,.015,.78):0)
+  for(const s of scenes){
+   if(!s.active)continue
+   const {start,end,lock,travel}=s
+   const p=clamp((y-start)/Math.max(1,end-start))
+   const enter=clamp(1-(start-y)/(h-lock))
+   const leave=clamp((y-start-travel)/(lock+s.height))
+   const pos=p+enter+leave
+   if(s.prev===pos)continue
+   const remeasure=s.prev===null
+   s.prev=pos
+   s.paint(p,enter,leave,remeasure)
+  }
+  for(const d of details){
+   const span=Math.min(.65*h,.34*h+d.height*.52)
+   const p=enabled?clamp(1-(Math.min(depth,d.top-h+span)-y)/span):1
+   if(d.last!==p){d.last=p;d.render(p)}
+  }
+ }
+ function update(){
+  if(!frame&&!resize)frame=requestAnimationFrame(draw)
+ }
+ function reflow(){
+  if(!resize)resize=requestAnimationFrame(layout)
+ }
+ if(collection){
+  const picker=$('.view-choice'),modes=all('[data-mode]'),key='tj.workView'
+  function choose(next){
+   collection.dataset.view=next==='grid'?'grid':'gallery'
+   for(const button of modes)button.setAttribute('aria-pressed',String(button.dataset.mode===collection.dataset.view))
+  }
+  let saved
+  try{saved=sessionStorage.getItem(key)}catch{}
+  choose(saved)
+  picker.hidden=false
+  for(const button of modes)button.onclick=()=>{
+   if(button.dataset.mode===collection.dataset.view)return
+   choose(button.dataset.mode)
+   try{sessionStorage.setItem(key,button.dataset.mode)}catch{}
+   layout()
+   if(!motion.matches)for(const [i,shot] of all('.shot').entries()){
+    if(shot.getBoundingClientRect().top<h)shot.animate?.([{opacity:.64,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:360,delay:Math.min(i,3)*45,easing:'ease-out'})
+   }
+  }
+  for(const box of all('.piece')){
+   const art=box.querySelector('.shot'),panes=[...art.querySelectorAll('.panels>div')]
+   const snow=art.querySelector('.window-view'),os=art.querySelector('.pairshot')
+   scene(box,panes.length ? .34 : snow ? .5 : os ? .52 : .18,(p,entry,exit)=>{
+    const t=part(entry,.15,1)
+    set(box,'enter',t)
+    set(box,'progress',.15*t+.85*p)
+    set(box,'leave',ease(exit))
+    set(box,'light',t*(1-part(exit,0,.78)))
+    if(panes.length){
+     const join=part(p,.24,.91)
+     set(art,'join',join)
+     set(art,'gap-x',1-join)
+     // Sally, who rides in last, settles a fraction after the other two.
+     panes.forEach((pane,i)=>set(pane,'offset',1-part(p,[.02,.10,.21][i],[.66,.78,.92][i])))
+    }else if(snow){
+     // Track the window frame on the exterior still, not the full canvas.
+     const limit=5.96,z=Math.pow(limit,part(p,.01,.94)),aim=(1-1/z)/(1-1/limit)
+     const x=39.4+10.6*aim,y=55.6-5.6*aim,inside=part(z,1.69,2.66)
+     set(snow,'approach',z)
+     set(snow,'dx',x-39.4,'%')
+     set(snow,'dy',y-55.6,'%')
+     set(snow,'left',x-11.48*z,'%')
+     set(snow,'right',x+11.53*z,'%')
+     set(snow,'lintel',y-8.15*z,'%')
+     set(snow,'top',y-10.8*z,'%')
+     set(snow,'sill',y+9.4*z,'%')
+     set(snow,'base',y+10*z,'%')
+     set(snow,'inside',inside)
+     set(snow,'glow',.78*(1-part(z,2.05,2.98)))
+     set(snow,'room',Math.min(1+.055*(1-part(z,4.4,limit)),.237*z))
+    }else if(os){
+     set(os,'zoom',1-part(p,0,.59))
+     set(os,'screen',part(p,.29,.66))
+     set(os,'metal',1-part(p,.62,.74))
+     set(os,'handset',part(p,.50,.93))
+    }
+   })
+  }
+ }
+ const reel=$('.af-reel')
+ if(reel){
+  const strip=$('.af-strip'),meter=$('.af-position')
+  let max=0,prev=0,offset=0,expected=0,restore
+  function mark(){set(meter,'reel-x',100*strip.scrollLeft/Math.max(strip.scrollWidth,1),'%')}
+  function read(){
+   const x=strip.scrollLeft
+   if(Math.abs(expected-x)>1)offset=x-prev*max
+   mark()
+  }
+  strip.addEventListener('scroll',read,{passive:true})
+  strip.addEventListener('focusin',event=>{
+   const link=event.target.closest('a')
+   if(!reel.hasAttribute('data-pin')||!link?.matches(':focus-visible'))return
+   const item=link.getBoundingClientRect(),view=strip.getBoundingClientRect()
+   if(item.left>=view.left+5&&item.right<=view.right-5)return
+   strip.scrollLeft+=item.left-view.left+(item.width-view.width)/2
+   read()
+  })
+  const roll=scene(reel,()=>root.clientWidth<=720?1.42:1.1,p=>{
+   // Keep direct horizontal swipes and Tab focus. On resuming the vertical
+   // path, blend out the manual offset towards the next end, without a snap.
+   const q=.76*p+.24*ease(p)
+   const distance=q>prev?1-prev:prev
+   if(restore!=null){
+    offset=(restore-q)*max
+    restore=null
+   }else if(distance>0)offset*=1-clamp(Math.abs(q-prev)/distance)
+   prev=q
+   expected=Math.min(max,Math.max(0,q*max+offset))
+   if(Math.abs(strip.scrollLeft-expected)>.51)strip.scrollLeft=expected
+   mark()
+  })
+  strip.addEventListener('restorereel',event=>{
+   restore=clamp(event.detail)
+   roll.prev=null
+   update()
+  })
+  roll.measure=()=>{
+   max=Math.max(0,strip.scrollWidth-strip.clientWidth)
+   set(meter,'length',strip.clientWidth/Math.max(1,strip.scrollWidth))
+  }
+  const cels=all('.af-cels figure')
+  detail($('.af-cels'),p=>cels.forEach((el,i)=>{
+   const settle=part(p,i*.085,.56+i*.085)
+   set(el,'delay',Math.round((1-settle)*(30+i*4)))
+   set(el,'density',.52+.48*settle)
+  }))
+ }
+ const winter=$('.tea-journey')
+ if(winter){
+  scene(winter,.72,p=>{
+   const push=part(p,.035,.91)
+   set(winter,'push',push)
+   set(winter,'lens',Math.pow(3.86,push))
+  })
+  const photos=all('.tea-pair figure')
+  detail($('.tea-pair'),p=>photos.forEach((el,i)=>set(el,'align',(i?26:56)*(1-part(p,i*.18,.92)),'px')))
+  const sheet=$('.tea-guides'),ending=$('.tea-end')
+  detail(sheet,p=>set(sheet,'trace',part(p,.08,.89)))
+  detail(ending,p=>set(ending,'warmth',.52+.48*ease(p)))
+ }
+ const opening=$('.os-overture')
+ if(opening){
+  const stage=$('.os-focus'),canvas=$('.os-optic canvas')
+  let camera,dirty=true
+  scene(opening,.9,(p,entry,exit,remeasure)=>{
+   const t=part(p,.015,.95)
+   set(stage,'dolly',t)
+   set(stage,'title',part(p,.04,.73))
+   set(stage,'shade',.95*part(p,.09,.42)*(1-part(p,.54,.85)))
+   if(remeasure)dirty=true
+   if(exit<1){
+    if(camera===undefined)camera=closeUp(canvas,reflow)||null
+    camera?.(t,dirty)
+    dirty=false
+   }
+  })
+  const tool=$('.os-compare'),lines=$('.os-rules'),plates=$('.os-plates')
+  detail($('.os-object'),p=>tool.dispatchEvent(new CustomEvent('approach',{detail:47+43*(1-part(p,.08,.9))})))
+  detail(lines,p=>set(lines,'rules',part(p,0,.79)))
+  detail(plates,p=>set(plates,'settle',1-part(p,.02,.96)))
+ }
+ if('ResizeObserver' in window){
+  const watcher=new ResizeObserver(reflow)
+  for(const el of [measure,$('main'),header,...scenes.map(s=>s.pin)])watcher.observe(el)
+  window.addEventListener('resize',()=>{viewportChanged=true;update()})
+ }else window.addEventListener('resize',reflow)
+ window.addEventListener('pageshow',reflow)
+ window.addEventListener('scroll',update,{passive:true})
+ motion.addEventListener?.('change',reflow)
+ layout()
+})()
+
 // The links are real, localized documents even with JavaScript disabled.
 // Pass reading position and the visitor's choices only to the adjacent page.
 ;(()=>{
  const link=$('.language'),key='tj.languageSwitch'
  const blocks=()=>all('#work .piece, #film, #notes>section, #jasper-os>section, #lab, #about')
+ // A pinned scene is measured by the distance travelled while the artwork
+ // stays put. This survives a change in the surrounding paragraph lengths.
+ function span(el){
+  const start=scrollY+el.getBoundingClientRect().top-parseFloat(el.style.getPropertyValue('--lock'))
+  const last=document.documentElement.scrollHeight-document.documentElement.clientHeight
+  return [start,Math.min(last-start,parseFloat(el.style.getPropertyValue('--travel')))]
+ }
  const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-scrub','.af-track input','#af-spread']
- const buttons=['[data-view]','[data-letter]','[data-tone]','#os-guides','#views button','[data-pass]','[data-take]']
+ const buttons=['button[data-view]','[data-letter]','[data-tone]','#os-guides','#views button','[data-pass]','[data-take]']
  link.addEventListener('click',e=>{
   if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
   const url=new URL(link.href)
@@ -1151,6 +1455,15 @@ bar.hidden=false
   const anchor=innerHeight*.36
   const state={to:url.pathname,time:Date.now(),buttons:{},sliders:{}}
   if(scrollY>4){
+   for(const [i,el] of all('[data-pin]').entries()){
+    const [y,travel]=span(el)
+    if(travel>0&&scrollY>=y&&scrollY<=y+travel){
+     state.scene=[i,(scrollY-y)/travel]
+     const reel=el.querySelector('.af-strip')
+     if(reel)state.filmstrip=reel.scrollLeft/Math.max(1,reel.scrollWidth-reel.clientWidth)
+     break
+    }
+   }
    const i=blocks().findIndex(el=>el.getBoundingClientRect().bottom>anchor)
    if(i!==-1){
     const r=blocks()[i].getBoundingClientRect()
@@ -1164,7 +1477,8 @@ bar.hidden=false
    state.sliders[sel]=input.value
   }
   for(const sel of buttons)state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
-  state.seam=$('.os-compare')?.getAttribute('aria-valuenow')
+  const compare=$('.os-compare')
+  if(compare?.dataset.adjusted)state.seam=compare.getAttribute('aria-valuenow')
   const film=$('.screening video')
   if(film){state.position=film.currentTime;state.muted=film.muted}
   try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
@@ -1196,8 +1510,15 @@ bar.hidden=false
  }
  if(state.read||state.end)requestAnimationFrame(()=>{
   const r=state.read&&blocks()[state.read[0]]?.getBoundingClientRect()
-  const top=r?scrollY+r.top+r.height*state.read[1]-innerHeight*.36:document.documentElement.scrollHeight
+  let top=r?scrollY+r.top+r.height*state.read[1]-innerHeight*.36:document.documentElement.scrollHeight
+  const pin=state.scene&&all('[data-pin]')[state.scene[0]]
+  if(pin){
+   const [y,travel]=span(pin)
+   top=y+travel*state.scene[1]
+  }
   window.scrollTo({top,behavior:'instant'})
+  const strip=pin?.querySelector('.af-strip')
+  if(strip&&Number.isFinite(state.filmstrip))strip.dispatchEvent(new CustomEvent('restorereel',{detail:state.filmstrip}))
  })
 })()
 
