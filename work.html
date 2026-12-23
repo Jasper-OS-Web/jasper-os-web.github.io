@@ -214,6 +214,10 @@ body[data-page^=work-],body[data-page=jasper-os]{--sweep:ellipse 128% 128% at -1
  body:not([data-page=home]){--sweep:ellipse 164% 109% at -28% -62%;--reflected:ellipse 205% 110% at 133% 127%}
 }
 body:not([data-page=home]) main:before{content:'';position:fixed;pointer-events:none;inset:0;z-index:-1}
+/* Keep the fixed gradient the same size while mobile browser bars slide away. */
+@media(pointer:coarse){
+ body:not([data-page=home]) main:before{bottom:auto;height:100vh;height:100lvh}
+}
 body:not([data-page=home]) main:before,main>header{
  background-color:var(--bg);background-image:var(--surface);
  background-size:100% 100vh;background-size:100% 100lvh;
@@ -244,7 +248,18 @@ main>.section.collection{padding-bottom:clamp(48px,10svh,115px)}
 .gallery{display:grid;gap:clamp(54px,6vw,96px);list-style:none;padding:0;margin:0}
 .piece{position:relative}
 .shot{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;isolation:isolate;height:min(58svh,40vw,100svh - 294px,840px);overflow:hidden;position:relative;background:radial-gradient(ellipse at 25% 0%,#f8fbfe9e,transparent 67%),linear-gradient(119deg,#bcc2cc,#dce1e8 45%,#a2aab6)}
-.shot:before{content:'';position:absolute;inset:-50%;background:linear-gradient(120deg,#666f801c 23%,transparent 31%,#fff6 43%,transparent 50%,#52596620 65%,transparent 77%);filter:blur(18px);z-index:-1}
+.shot:not(.film-cover):before{content:'';position:absolute;inset:-50%;background:linear-gradient(120deg,#666f801c 23%,transparent 31%,#fff6 43%,transparent 50%,#52596620 65%,transparent 77%);filter:blur(18px);z-index:-1}
+/* Fold the soft reflection into the gradient, without a 4x offscreen blur. */
+@media(pointer:coarse){
+ .shot:not(.film-cover):before{
+  inset:0;filter:none;
+  background:linear-gradient(120deg,
+   #666f8014,#6d75860b 6%,#d2d5da0a 12%,#ffffff1a 18%,
+   #ffffff44 28%,#ffffff51 32%,#ffffff54 36%,#ffffff45 40%,
+   #ffffff2c 44%,#e9eaeb0d 50%,#666c7807 56%,#52596619 74%,
+   #5259661c 80%,#52596615 88%,#52596606);
+ }
+}
 [data-theme=dark] .shot{background:linear-gradient(123deg,#242529,#4b4f56,#23252b)}
 .pairshot{position:relative;height:100%;aspect-ratio:2.21;max-width:100%;display:block;min-height:0}
 .pairshot svg{position:absolute;color:#16171a;width:auto;height:78%;top:10%;left:14%;box-shadow:0 1px 2px #1016231a,0 16px 27px -14px #1818154d,0 34px 49px -28px #15172052;}
@@ -456,23 +471,32 @@ restoreTheme()
 
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 
-// Native scrolling remains in charge between the two ends of a long page.
-if(window.navigator?.maxTouchPoints){
+function setupTouchScroll(){
  const main=$('main'),root=document.scrollingElement||document.documentElement
  const viewport=window.visualViewport
  const zoomed=()=>viewport?.scale>1
  const limit=()=>root.scrollHeight-root.clientHeight
+ let pending=false
  function checkHeight(){
-  document.body.toggleAttribute('data-fits',limit()<=0&&!zoomed())
+  pending=false
+  document.body.toggleAttribute('data-fits',!zoomed()&&limit()<=0)
  }
- if('ResizeObserver' in window)new ResizeObserver(checkHeight).observe(main)
- window.addEventListener('resize',checkHeight)
- window.addEventListener('pageshow',checkHeight)
- viewport?.addEventListener('resize',checkHeight)
+ function queueCheck(){
+  if(pending)return
+  pending=true
+  requestAnimationFrame(checkHeight)
+ }
+ if('ResizeObserver' in window)new ResizeObserver(queueCheck).observe(main)
+ window.addEventListener('resize',queueCheck)
+ window.addEventListener('pageshow',queueCheck)
+ viewport?.addEventListener('resize',queueCheck)
  checkHeight()
 
- // Some embedded browsers still rubber-band the outer view. Only intercept
- // a new outward pull at a boundary, never a swipe starting in the article.
+ // Leave the whole swipe to the browser when the viewport has a native stop.
+ // Adding a blocking touchmove even briefly invalidates the scroll hit region.
+ if(window.getComputedStyle(root).overscrollBehaviorY==='none')return
+
+ // Older web views need a fallback only for an outward pull at the boundary.
  let lastX,lastY
  function releaseEdge(){
   main.removeEventListener('touchmove',checkPull)
@@ -497,6 +521,13 @@ if(window.navigator?.maxTouchPoints){
  },{passive:true})
  main.addEventListener('touchend',releaseEdge,{passive:true})
  main.addEventListener('touchcancel',releaseEdge,{passive:true})
+}
+if(window.navigator?.maxTouchPoints)setupTouchScroll()
+
+// Collapsing the phone's browser toolbar should not re-render stationary artwork.
+function watchArtSize(element,redraw){
+ if(window.navigator?.maxTouchPoints&&'ResizeObserver' in window)new ResizeObserver(redraw).observe(element)
+ else window.addEventListener('resize',redraw)
 }
 
 // Absorb finger jitter on each axis without locking a rotation to either one.

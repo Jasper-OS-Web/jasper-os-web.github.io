@@ -214,6 +214,10 @@ body[data-page^=work-],body[data-page=jasper-os]{--sweep:ellipse 128% 128% at -1
  body:not([data-page=home]){--sweep:ellipse 164% 109% at -28% -62%;--reflected:ellipse 205% 110% at 133% 127%}
 }
 body:not([data-page=home]) main:before{content:'';position:fixed;pointer-events:none;inset:0;z-index:-1}
+/* Keep the fixed gradient the same size while mobile browser bars slide away. */
+@media(pointer:coarse){
+ body:not([data-page=home]) main:before{bottom:auto;height:100vh;height:100lvh}
+}
 body:not([data-page=home]) main:before,main>header{
  background-color:var(--bg);background-image:var(--surface);
  background-size:100% 100vh;background-size:100% 100lvh;
@@ -535,23 +539,32 @@ function projection2D(canvas,[room,metal,mask]){
 
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 
-// Native scrolling remains in charge between the two ends of a long page.
-if(window.navigator?.maxTouchPoints){
+function setupTouchScroll(){
  const main=$('main'),root=document.scrollingElement||document.documentElement
  const viewport=window.visualViewport
  const zoomed=()=>viewport?.scale>1
  const limit=()=>root.scrollHeight-root.clientHeight
+ let pending=false
  function checkHeight(){
-  document.body.toggleAttribute('data-fits',limit()<=0&&!zoomed())
+  pending=false
+  document.body.toggleAttribute('data-fits',!zoomed()&&limit()<=0)
  }
- if('ResizeObserver' in window)new ResizeObserver(checkHeight).observe(main)
- window.addEventListener('resize',checkHeight)
- window.addEventListener('pageshow',checkHeight)
- viewport?.addEventListener('resize',checkHeight)
+ function queueCheck(){
+  if(pending)return
+  pending=true
+  requestAnimationFrame(checkHeight)
+ }
+ if('ResizeObserver' in window)new ResizeObserver(queueCheck).observe(main)
+ window.addEventListener('resize',queueCheck)
+ window.addEventListener('pageshow',queueCheck)
+ viewport?.addEventListener('resize',queueCheck)
  checkHeight()
 
- // Some embedded browsers still rubber-band the outer view. Only intercept
- // a new outward pull at a boundary, never a swipe starting in the article.
+ // Leave the whole swipe to the browser when the viewport has a native stop.
+ // Adding a blocking touchmove even briefly invalidates the scroll hit region.
+ if(window.getComputedStyle(root).overscrollBehaviorY==='none')return
+
+ // Older web views need a fallback only for an outward pull at the boundary.
  let lastX,lastY
  function releaseEdge(){
   main.removeEventListener('touchmove',checkPull)
@@ -576,6 +589,13 @@ if(window.navigator?.maxTouchPoints){
  },{passive:true})
  main.addEventListener('touchend',releaseEdge,{passive:true})
  main.addEventListener('touchcancel',releaseEdge,{passive:true})
+}
+if(window.navigator?.maxTouchPoints)setupTouchScroll()
+
+// Collapsing the phone's browser toolbar should not re-render stationary artwork.
+function watchArtSize(element,redraw){
+ if(window.navigator?.maxTouchPoints&&'ResizeObserver' in window)new ResizeObserver(redraw).observe(element)
+ else window.addEventListener('resize',redraw)
 }
 
 // Absorb finger jitter on each axis without locking a rotation to either one.
@@ -811,7 +831,7 @@ canvas.addEventListener('webglcontextrestored',()=>startProjection())
 canvas.addEventListener('contextrestored',()=>startProjection())
 reduced.addEventListener?.('change',redraw)
 window.addEventListener('pageshow',redraw)
-window.addEventListener('resize',redraw)
+watchArtSize(stage,redraw)
 document.addEventListener('visibilitychange',()=>{drag=null;redraw()})
 if('MutationObserver' in window)new MutationObserver(redraw).observe(document.body,{attributes:true,attributeFilter:['data-theme']})
 if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
