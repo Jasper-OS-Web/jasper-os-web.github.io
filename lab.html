@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="从初稿滑到定稿，看看三片翼的弧线如何变化。旋转标志，比较银铬和玻璃在光线下的质感。">
-<meta name="theme-color" content="#f7f6f3">
+<meta name="theme-color" content="#eff1f4">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="材质实验 · 汤健">
@@ -15,18 +15,15 @@
 <style>*{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{scroll-behavior:smooth}
-body{--bg:#f7f6f3;--ink:#171715;--muted:#595952;--line:#17171536;--accent:#815f51;--tile:#e9e8e4;--pad:clamp(24px,4.45vw,96px);margin:0;font:16px/1.5 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
-body[data-theme=dark]{--bg:#131417;--ink:#fff;--muted:#c4c4c6;--line:#ffffff45;--accent:#c7a997;--tile:#222429;color-scheme:dark}
-body[data-theme=linen]{--bg:#eee6d8;--tile:#e1d7c6}
-body[data-accent=slate]{--accent:#526b80}
-body[data-accent=olive]{--accent:#656c50}
-body[data-accent=vermillion]{--accent:#cf311c}
+body{--bg:#eff1f4;--ink:#16171a;--muted:#484d55;--line:#161b233a;--accent:#795749;--tile:#dce0e6;--pad:clamp(24px,4.45vw,96px);margin:0;font:16px/1.5 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+body[data-theme=dark]{--bg:#14161a;--ink:#fff;--muted:#c8c9cd;--line:#ffffff45;--accent:#d8b9a7;--tile:#222429;color-scheme:dark}
+body[data-accent=slate]{--accent:#495f71}
+body[data-accent=olive]{--accent:#565e41}
+body[data-accent=vermillion]{--accent:#b32b19}
 body[data-theme=dark][data-accent=slate]{--accent:#9bb7ce}
 body[data-theme=dark][data-accent=olive]{--accent:#b4bc99}
-body[data-theme=dark][data-accent=vermillion]{--accent:#ff5942}
-body[data-theme=linen][data-accent=slate]{--accent:#50687d}
-body[data-theme=linen][data-accent=olive]{--accent:#61684c}
-::selection{background:var(--accent);color:#fff}
+body[data-theme=dark][data-accent=vermillion]{--accent:#ff7863}
+::selection{background:var(--accent);color:var(--bg)}
 button,a{font:inherit;color:inherit;padding:0;background:none;text-decoration:none;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,a:focus-visible,input:focus-visible,.sculpture:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 a,button{transition:color .22s}a:hover,button:hover{color:var(--accent)}
@@ -34,9 +31,32 @@ img,svg,canvas{display:block;width:100%}
 svg{fill:currentColor}
 .cover h1,.page-title,h3,p,figure{margin:0;font-weight:400}
 .cover{position:relative;overflow:hidden;display:grid;height:100vh;height:100svh;min-height:360px;grid-template-rows:auto minmax(0,1fr) auto;padding:0 var(--pad) max(4.7vh,26px)}
-.cover:before{position:absolute;inset:0;content:'';pointer-events:none;background:radial-gradient(ellipse 46% 58% at 69% 38%,#fff,transparent),radial-gradient(ellipse 64% 44% at 73% 100%,#c9cfd75e,transparent);z-index:-1}
-[data-theme=dark] .cover:before{background:radial-gradient(ellipse 48% 62% at 70% 47%,#393d45,transparent)}
-[data-theme=linen] .cover:before{opacity:.55}
+/* The two arcs meet behind the sculpture. The work thumbnails share its lighting. */
+.cover,.pairshot>svg{
+ --sweep:ellipse 116% 118% at -12% -26%;
+ --reflected:ellipse 116% 101% at 112% 133%;
+ --ground:71% 84%;
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .cover{--sweep:ellipse 170% 127% at -35% -45%;--reflected:ellipse 175% 99% at 122% 138%;--ground:51% 83%}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .cover{--sweep:ellipse 116% 118% at -12% -26%;--reflected:ellipse 116% 101% at 112% 133%;--ground:71% 84%}
+}
+.pairshot>svg:last-child{--sweep:ellipse 170% 127% at -35% -45%;--reflected:ellipse 175% 99% at 122% 138%;--ground:51% 83%}
+.cover:before{position:absolute;inset:0;content:'';pointer-events:none;z-index:-1}
+.cover:before,.pairshot>svg:first-child{
+ background:
+  radial-gradient(ellipse 44% 11% at var(--ground),#5d687632,transparent 94%),
+  radial-gradient(var(--reflected),#cbd1d9 37%,#dee3ea 53%,#f6f8fb 73%,#fff 77%,#fafbfd 79%,#d5dbe453 84%,transparent 95%),
+  radial-gradient(var(--sweep),#ced4dc 33%,#f7f8fa 63%,#f6f7f9 70%,#e8ebf0 83%,#d0d6de 91%,#bec6d1 94%,#e9edf2 97%,#fff 107%);
+}
+[data-theme=dark] .cover:before,.pairshot>svg:last-child{
+ background:
+  radial-gradient(ellipse 44% 11% at var(--ground),#0304069c,transparent 94%),
+  radial-gradient(var(--reflected),#0f1115 44%,#1b1e23 59%,#343942 75%,#444a54 78%,#292f3875 82%,transparent 96%),
+  radial-gradient(var(--sweep),#30343a 28%,#121418 67%,#14171c 76%,#1e222a 85%,#383e47 92.5%,#424956 94%,#262b33 97%,#16181b 108%);
+}
 header,nav,.brand,.sectionhead,footer,.edge,.rotation,.title,.control,.slider,.disclose{display:flex;align-items:center;justify-content:space-between}
 header{height:clamp(76px,11.8svh,134px);z-index:2;position:relative}
 .brand{font-size:22px;font-weight:500;letter-spacing:-.05em;gap:14px}
@@ -106,15 +126,12 @@ p+p{margin-top:1em}
 #turn{width:100%;cursor:ew-resize;accent-color:var(--accent);min-height:36px}
 footer{min-height:clamp(64px,8svh,86px);font-size:13px;padding-bottom:env(safe-area-inset-bottom)}
 .page-tools{display:flex;align-items:center;justify-content:flex-end;gap:clamp(18px,2vw,34px);min-height:clamp(44px,5.8svh,68px);margin:0 var(--pad);font-size:14px}
-.page-tools :is(button,a){display:inline-flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap}
+.page-tools a{display:inline-flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap}
 .page-tools .back-to-work{margin-right:auto}
 .home-link svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-#paper:before{content:'';width:13px;height:15px;border:1px solid #17171566;background:#eee6d8;border-radius:2px}
-#paper[data-next=white]:before{background:#f7f6f3}
-[data-theme=dark] #paper:before{border-color:#ffffff80}
 @media(max-width:420px){
  .page-tools{font-size:13px;gap:15px}
- .page-tools :is(button,a){gap:5px}
+ .page-tools a{gap:5px}
 }
 @media(max-width:760px),(max-aspect-ratio:4/5){
  body{--pad:5.35vw}
@@ -172,7 +189,31 @@ footer{min-height:clamp(64px,8svh,86px);font-size:13px;padding-bottom:env(safe-a
 [data-theme=dark] #mark svg:last-child{display:block}
 nav [aria-current]{color:var(--accent);position:relative}
 nav [aria-current]:after{content:"";position:absolute;bottom:5px;left:0;right:0;height:1px;background:currentColor}
-main>header{position:sticky;top:0;z-index:5;background:var(--bg);margin:0;padding:0 var(--pad);height:clamp(72px,10svh,105px)}
+/* Keep the sticky header and its backdrop on the same viewport coordinates. */
+body:not([data-page=home]){
+ --sweep:ellipse 105% 100% at -3% -53%;
+ --reflected:ellipse 135% 148% at 133% 133%;
+ --surface:
+  radial-gradient(var(--reflected),#e4e8ee 28%,#f2f4f7 66%,#ffffff8f 78%,transparent 92%),
+  radial-gradient(var(--sweep),#dce1e8 21%,#f9fafb 63%,#eff2f5 79%,#d6dce4 90%,#e8ecf0 94%,#f5f7f9 108%);
+}
+body:not([data-page=home])[data-theme=dark]{
+ --surface:
+  radial-gradient(var(--reflected),#101216 30%,#17191e 62%,#35394252 79%,transparent 87%),
+  radial-gradient(var(--sweep),#262a32 18%,#111317 65%,#181b20 80%,#292e38 90%,#1f2228 94%,#14161a 108%);
+}
+body[data-page=about]{--sweep:ellipse 122% 106% at -13% -52%}
+body[data-page=lab]{--sweep:ellipse 108% 112% at -3% -39%}
+body[data-page^=work-],body[data-page=jasper-os]{--sweep:ellipse 128% 128% at -15% -74%}
+@media(orientation:portrait){
+ body:not([data-page=home]){--sweep:ellipse 164% 109% at -28% -62%;--reflected:ellipse 205% 110% at 133% 127%}
+}
+body:not([data-page=home]) main:before{content:'';position:fixed;pointer-events:none;inset:0;z-index:-1}
+body:not([data-page=home]) main:before,main>header{
+ background-color:var(--bg);background-image:var(--surface);
+ background-size:100% 100vh;background-size:100% 100lvh;
+}
+main>header{position:sticky;top:0;z-index:5;margin:0;padding:0 var(--pad);height:clamp(72px,10svh,105px)}
 main>header:after{content:"";position:absolute;inset:auto var(--pad) 0;height:1px;background:var(--line)}
 main>.section{border-top:0;padding-top:clamp(9px,1.6svh,28px);padding-bottom:clamp(50px,8svh,96px)}
 body:not([data-page=home]) main{min-height:100svh;display:flex;flex-direction:column}
@@ -343,19 +384,16 @@ main>#lab{padding-bottom:clamp(24px,4.2svh,80px)}
 </style>
 </head>
 <body data-page="lab">
-<script>// Apply saved colours before the first visible element on every page.
+<script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
-let paper=0,dark=false
+let dark=false
 function applyTheme(){
- document.body.dataset.theme=dark?'dark':paper?'linen':'light'
- document.querySelector('meta[name="theme-color"]').content=dark?'#131417':paper?'#eee6d8':'#f7f6f3'
+ document.body.dataset.theme=dark?'dark':'light'
+ document.querySelector('meta[name="theme-color"]').content=dark?'#14161a':'#eff1f4'
 }
 function restoreTheme(){
- try{
-  paper=Number(localStorage.getItem('tj.paper')==='1')
-  dark=localStorage.getItem('tj.dark')==='true'
- }catch{}
+ try{dark=localStorage.getItem('tj.dark')==='true'}catch{}
  applyTheme()
 }
 restoreTheme()
@@ -372,7 +410,6 @@ restoreTheme()
 </header>
 <div class="page-tools" role="group" aria-label="页面操作">
 
-<button id="paper" type="button">切换至亚麻</button>
 <a class="home-link" href="./"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h10a4 4 0 0 1 0 8h-2M7 4 3 8l4 4"/></svg>回到首页</a>
 </div>
 <section class="section" id="lab">
@@ -940,22 +977,16 @@ function labPreview(poster,strip){
 }
 
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-function showChoices(){
+function syncThemeButton(){
  $('#night').setAttribute('aria-pressed',String(dark))
- const control=$('#paper')
- if(control){
-  control.textContent=paper?'切换至冷白':'切换至亚麻'
-  control.dataset.next=paper?'white':'linen'
- }
 }
-function paint(){
+$('#night').onclick=()=>{
+ dark=!dark
  applyTheme()
- showChoices()
- try{localStorage.setItem('tj.paper',paper);localStorage.setItem('tj.dark',dark)}catch{}
+ syncThemeButton()
+ try{localStorage.setItem('tj.dark',dark)}catch{}
 }
-$('#night').onclick=()=>{dark=!dark;paint()}
-if($('#paper'))$('#paper').onclick=()=>{dark=false;paper=1-paper;paint()}
-showChoices()
+syncThemeButton()
 
 // Offline home links must open the document, not a folder listing.
 for(const link of all('a[href]')){
@@ -969,7 +1000,7 @@ for(const link of all('a[href]')){
 window.addEventListener('pageshow',event=>{
  if(!event.persisted)return
  restoreTheme()
- showChoices()
+ syncThemeButton()
 })
 
 const contours=['初稿','收紧内弧','拉长翼尖','定稿']
