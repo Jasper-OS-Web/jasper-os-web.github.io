@@ -544,7 +544,7 @@ main>header[data-reading]>.chapter-progress{display:block;position:absolute;inse
 :root:has(.af :target,.tea :target,#jasper-os :target){scroll-behavior:auto}
 </style>
 </head>
-<body data-revision="78e8cf31ee78" data-page="work">
+<body data-revision="2684d4397ae1" data-page="work">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -588,7 +588,7 @@ restoreTheme()
  <div class="shot film-cover"><div class="panels"><div><img src="../work-afternoon.webp" alt="Brown sips an iced coffee, Cony reads in front of the fan, and Sally rides the robot vacuum in sunglasses." fetchpriority="high"><img class="next-print" src="../cases/afternoon/cut-1.webp" alt="" loading="lazy"></div><div><img src="../work-afternoon.webp" alt="" fetchpriority="high"><img class="next-print" src="../cases/afternoon/cut-8.webp" alt="" loading="lazy"></div><div><img src="../work-afternoon.webp" alt="" fetchpriority="high"><img class="next-print" src="../cases/afternoon/cut-4.webp" alt="" loading="lazy"></div></div></div>
  <div class="legend">
  <span class="folio" aria-hidden="true"><span>01</span><b></b>03</span>
- <h2><a href="work-afternoon.html?rev=c96cfd0df3e3">Half a Beat Late<span class="open-work" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a></h2>
+ <h2><a href="work-afternoon.html?rev=2da28867c7e9">Half a Beat Late<span class="open-work" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a></h2>
  <div class="work-meta"><span class="by">LINE FRIENDS fan animation</span><span>2026</span>
  <span class="runtime"><svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="M10 6l5 3-5 3z"/></svg><time datetime="PT21.5S">0:22</time></span></div>
  <p>The only one getting any work done is the robot vacuum.</p>
@@ -600,7 +600,7 @@ restoreTheme()
  <div class="shot film-cover"><div class="window-view"><div class="inside"><img src="../work-winter-tea.webp" alt="In a red scarf, Rilakkuma sleeps beside a mug of hot tea, head resting on both paws. Snow falls outside." loading="lazy"></div><img class="exterior" alt="" src="../work-winter-tea.poster.webp" loading="lazy"></div></div>
  <div class="legend">
  <span class="folio" aria-hidden="true"><span>02</span><b></b>03</span>
- <h2><a href="work-winter-tea.html?rev=47f9d58f7521">Winter Tea<span class="open-work" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a></h2>
+ <h2><a href="work-winter-tea.html?rev=a8fd9103addc">Winter Tea<span class="open-work" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a></h2>
  <div class="work-meta"><span class="by">Rilakkuma fan animation</span><span>2026</span>
  <span class="runtime"><svg viewBox="0 0 24 18" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="M10 6l5 3-5 3z"/></svg><time datetime="PT14.79S">0:15</time></span></div>
  <p>The rest can wait till the snow lets up.</p>
@@ -672,7 +672,7 @@ restoreTheme()
 <img class="work-knot" src="../1.webp" alt="" loading="lazy"></div></div>
  <div class="legend">
  <span class="folio" aria-hidden="true"><span>03</span><b></b>03</span>
- <h2><a href="jasper-os.html?rev=eecc4574b328" aria-label="Explore the Jasper OS case study">Jasper <i>OS</i><span class="open-work" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a></h2>
+ <h2><a href="jasper-os.html?rev=00a8af4cbb91" aria-label="Explore the Jasper OS case study">Jasper <i>OS</i><span class="open-work" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a></h2>
  <div class="work-meta"><span class="by">Interactive website</span><span>2026</span>
  </div>
  <p>You’re looking at my first project.</p>
@@ -867,7 +867,7 @@ window.addEventListener('pageshow',event=>{
    }
   }
  },{rootMargin:'720px 0px'}):null
- let enabled=false,h,depth,frame=0,resize=0,viewportChanged=false
+ let enabled=false,w,h,depth,frame=0,resize=0,viewportChanged=false
  let pressed
  window.addEventListener('pointerdown',e=>{
   if(e.isPrimary&&e.button===0)pressed=e.target.closest?.('[data-still]')
@@ -892,10 +892,11 @@ window.addEventListener('pageshow',event=>{
   s.track=p=>{
    const b=s.bridge
    const value=s.curve(p)
-   if(b?.anchor==null)return s.blend('x',value)
-   const {start,anchor,values:{x}}=b
+   if(!b?.through)return s.blend('x',value)
+   const {start,values:{x}}=b
    if(p===start)return x
-   const edge=p>start?1:0,end=s.curve(edge)
+   // The phone preview reverses direction at its compact breakpoint.
+   const edge=p>start?1:0,end=s.curve(edge),anchor=s.curve(start)
    // Keep the first small swipe readable even inside a deliberate hold.
    const distance=(p-start)/(edge-start)
    const path=Math.abs(end-anchor)<.1?distance:(value-anchor)/(end-anchor)
@@ -930,8 +931,12 @@ window.addEventListener('pageshow',event=>{
  function layout(){
   resize=0
   if(frame)cancelAnimationFrame(frame)
-  const top=header.offsetHeight
-  h=measure.offsetHeight||root.clientHeight
+  const top=header.offsetHeight,height=measure.offsetHeight||root.clientHeight
+  // A breakpoint can move every preceding section. Preserve the chapter
+  // under the reader on a real resize, never on a receding browser toolbar.
+  const keep=(w!==root.clientWidth||h!==height)&&scenes.find(s=>s.active&&s.start<previousY&&previousY<s.end)
+  w=root.clientWidth
+  h=height
   enabled=!motion.matches&&h>=500&&collection?.dataset.view!=='grid'
   const first=collection?.querySelector('.piece')
   for(const s of scenes)s.box.toggleAttribute('data-pin',enabled)
@@ -968,6 +973,11 @@ window.addEventListener('pageshow',event=>{
    }
   }
   depth=root.scrollHeight-root.clientHeight
+  if(keep){
+   const length=keep.active&&!keep.off?Math.max(0,Math.min(keep.travel,depth-keep.start)):0
+   const y=keep.start+length*keep.target
+   if(Math.abs(scrollY-y)>.5)window.scrollTo({top:y,behavior:'instant'})
+  }
   header.toggleAttribute('data-reading',!collection&&!motion.matches&&depth>0)
   draw(performance.now())
  }
@@ -1015,7 +1025,7 @@ window.addEventListener('pageshow',event=>{
   if(s.curve){
    const a=s.curve(start)
    // Don't stretch the last few pixels over an entire screen of travel.
-   if(values.x>.15*a&&1-values.x>.15*(1-a))s.bridge.anchor=a
+   s.bridge.through=values.x>.15*a&&1-values.x>.15*(1-a)
   }
  }
  // The same scroll offset can now mean a different framing after a drag.
@@ -1041,6 +1051,9 @@ window.addEventListener('pageshow',event=>{
   // without resizing any of the artwork. Keep the last composition complete.
   if(viewportChanged){
    viewportChanged=false
+   // A shorter document may clamp scrollY before ResizeObserver fires.
+   // Don't interpret this as a gesture against the old scene positions.
+   if(w!==root.clientWidth||h!==(measure.offsetHeight||root.clientHeight))return reflow()
    depth=root.scrollHeight-root.clientHeight
    for(const s of scenes)s.end=Math.min(depth,s.start+(s.off?0:s.travel))
   }
@@ -1069,7 +1082,7 @@ window.addEventListener('pageshow',event=>{
     const room=p>origin?1-origin:origin
     const span=Math.min(room,.25*h/travel)
     s.bridge.weight=span?1-ease(Math.abs(p-origin)/span):1
-    if(!s.bridge.weight&&(s.bridge.anchor==null||p===0||p===1))s.bridge=null
+    if(!s.bridge.weight&&(!s.bridge.through||p===0||p===1))s.bridge=null
    }
    s.paint(p,enter,leave,remeasure)
   }
