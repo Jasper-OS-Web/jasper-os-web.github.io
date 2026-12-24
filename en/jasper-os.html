@@ -649,7 +649,7 @@ main>header[data-reading]>.chapter-progress{display:block;position:absolute;inse
 :root:has(.af :target,.tea :target,#jasper-os :target){scroll-behavior:auto}
 </style>
 </head>
-<body data-revision="b95103a1a61c" data-page="jasper-os">
+<body data-revision="eecc4574b328" data-page="jasper-os">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -1647,16 +1647,19 @@ function osKnot(){
 function osLetters(){
  const stage=$('#os-shadows'),signature=$('.os-lettering'),buttons=all('[data-letter]')
  $('.os-invite').hidden=false
+ function select(selection){
+  stage.dataset.light=signature.dataset.light=selection
+  $('.os-invite').textContent=selection==='dual'?'Tap Tang or Jian':(english?'Tap':'再点')+(selection==='t'?' Tang':' Jian')+(english?' again for both lights':' 恢复双灯')
+  stage.setAttribute('aria-label',{t:'A T on the left wall',j:'A J on the right wall',dual:'One sculpture casts a T and a J on opposite walls.'}[selection])
+  for(const key of buttons)key.setAttribute('aria-pressed',String(key.dataset.letter===selection))
+ }
+ stage.addEventListener('autolight',()=>select('dual'))
  for(const button of buttons){
   button.hidden=false
   button.onclick=()=>{
    stage.dataset.adjusted='yes'
    const letter=button.dataset.letter
-   const selection=stage.dataset.light===letter?'dual':letter
-   stage.dataset.light=signature.dataset.light=selection
-   $('.os-invite').textContent=selection==='dual'?'Tap Tang or Jian':(english?'Tap':'再点')+(selection==='t'?' Tang':' Jian')+(english?' again for both lights':' 恢复双灯')
-   stage.setAttribute('aria-label',{t:'A T on the left wall',j:'A J on the right wall',dual:'One sculpture casts a T and a J on opposite walls.'}[selection])
-   for(const key of buttons)key.setAttribute('aria-pressed',String(key.dataset.letter===selection))
+   select(stage.dataset.light===letter?'dual':letter)
   }
  }
 }
@@ -1834,8 +1837,14 @@ function identityScenes({scene,detail,part,set,remember},reflow){
    camera?.(t,dock,fit,dirty)
    dirty=false
   }
-  position(97*part(p,.706,.843)-50*part(p,.858,.965))
+  position(path.blend('cut',97*part(p,.706,.843)-50*part(p,.858,.965)))
  })
+ path.resume=()=>{
+  if(!tool.dataset.adjusted)return
+  delete tool.dataset.adjusted
+  lastCut=null
+  return {cut:parseFloat($('.material-view').style.getPropertyValue('--cut'))}
+ }
  path.measure=()=>{
   // Mark up the ordinary, unpinned version as the default fragment target.
   // When pinned, its natural location is at the end of the scroll sequence.
@@ -1872,17 +1881,24 @@ function identityScenes({scene,detail,part,set,remember},reflow){
  function light(p){
   if(slides.dataset.adjusted)return
   show.toggleAttribute('data-cue',true)
-  set(show,'open',part(p,.042,.323))
-  set(lines,'rules',part(p,-.19,.27))
+  set(show,'open',shadows.blend('open',part(p,.042,.323)))
+  set(lines,'rules',shadows.blend('open',part(p,-.19,.27)))
   // Hold the first exposure under the second, then lift it entirely before
   // the second one fades. The dual plate is only visible at the end.
   const second=part(p,.406,.585),both=part(p,.73,.918)
-  set(show,'first',1-part(p,.58,.68))
-  set(show,'second',second*(1-both))
-  set(letters,'t-weight',1-.85*second*(1-both))
-  set(letters,'j-weight',1-.85*part(p,.05,.24)*(1-second))
+  set(show,'first',shadows.blend('t',1-part(p,.58,.68)))
+  set(show,'second',shadows.blend('j',second*(1-both)))
+  set(letters,'t-weight',shadows.blend('tWeight',1-.85*second*(1-both)))
+  set(letters,'j-weight',shadows.blend('jWeight',1-.85*part(p,.05,.24)*(1-second)))
  }
  const shadows=scene(show,1.55,light)
+ shadows.resume=()=>{
+  if(!slides.dataset.adjusted)return
+  const t=+getComputedStyle(slides,'::before').opacity,j=+getComputedStyle(slides,'::after').opacity
+  delete slides.dataset.adjusted
+  slides.dispatchEvent(new Event('autolight'))
+  return {open:1,t,j,tWeight:1-.86*j,jWeight:1-.86*t}
+ }
  shadows.reset=stopLight
  remember('lights',()=>!!slides.dataset.adjusted,v=>{
   if(v){slides.dataset.adjusted='yes';stopLight()}
@@ -1933,9 +1949,15 @@ function identityScenes({scene,detail,part,set,remember},reflow){
  const identity=scene($('.os-assembly'),1.37,p=>{
   if(choice!=null)return
   const lead=120*part(p,.08,.343)
-  fold(lead,lead+120*part(p,.37,.705))
-  preview(gap,Math.round(36+40*part(p,.15,.6)-76*part(p,.722,.953)))
+  fold(identity.blend('a',lead),identity.blend('b',lead+120*part(p,.37,.705)))
+  preview(gap,Math.round(identity.blend('gap',36+40*part(p,.15,.6)-76*part(p,.722,.953))))
  })
+ identity.resume=()=>{
+  if(choice==null)return
+  choice=null
+  gap.dataset.auto='true'
+  return {a:firstAngle,b:secondAngle,gap:+gap.value}
+ }
  identity.reset=()=>{if(choice==null){fold(120,240);preview(gap,32)}}
  remember('turn',()=>choice==null?null:[choice,+gap.value],state=>{
   if(!Array.isArray(state))return
@@ -1947,9 +1969,14 @@ function identityScenes({scene,detail,part,set,remember},reflow){
  width.dataset.auto='true'
  const screen=scene($('.os-responsive'),1.02,p=>{
   // Screen breakpoints are those of the real home page in the local frame.
-  const q=part(p,.08,.88)
-  preview(width,Math.round(390+1050*(narrow.matches?1-q:q)))
+  preview(width,Math.round(390+1050*screen.track(p)))
  })
+ screen.curve=p=>narrow.matches?1-part(p,.08,.92):part(p,.08,.92)
+ screen.resume=()=>{
+  if(width.dataset.auto)return
+  width.dataset.auto='true'
+  return {x:(width.value-390)/1050}
+ }
  screen.reset=()=>preview(width,narrow.matches?390:1440)
  detail($('.os-end'),p=>set($('.os-end'),'seal',part(p,0,.94)))
 }
@@ -1987,11 +2014,55 @@ function identityScenes({scene,detail,part,set,remember},reflow){
   }
  },{rootMargin:'720px 0px'}):null
  let enabled=false,h,depth,frame=0,resize=0,viewportChanged=false
+ let pressed
+ window.addEventListener('pointerdown',e=>{
+  if(e.isPrimary&&e.button===0)pressed=e.target.closest?.('[data-still]')
+ },true)
+ for(const name of ['pointerup','pointercancel'])window.addEventListener(name,e=>{
+  if(e.isPrimary)pressed=null
+ },true)
+ window.addEventListener('blur',()=>{pressed=null})
  function scene(box,run,paint){
   const pin=box.firstElementChild
   pin.setAttribute('data-still','')
   box.dataset.scene=box.id||box.dataset.work||box.classList[0]
   const s={box,pin,run,paint,steps:[]}
+  s.blend=(key,value)=>{
+   const b=s.bridge
+   return b&&Number.isFinite(b.values[key])?value+(b.values[key]-value)*b.weight:value
+  }
+  // For a single continuous axis, make the hand-picked point part of the
+  // path. Rolling down keeps moving forward even if the visitor is ahead
+  // of the normal sequence. A terminal selection needs the short blend
+  // instead, since there is no distance left on that side of the control.
+  s.track=p=>{
+   const b=s.bridge
+   const value=s.curve(p)
+   if(b?.anchor==null)return s.blend('x',value)
+   const {start,anchor,values:{x}}=b
+   if(p===start)return x
+   const edge=p>start?1:0,end=s.curve(edge)
+   // Keep the first small swipe readable even inside a deliberate hold.
+   const distance=(p-start)/(edge-start)
+   const path=Math.abs(end-anchor)<.1?distance:(value-anchor)/(end-anchor)
+   return x+(end-x)*(.55*distance+.45*path)
+  }
+  // If the visitor switches an effect off, its spacer has no purpose.
+  // Change the height once and keep the visible plate in the same place,
+  // accounting for any compensation the browser already made.
+  s.bypass=off=>{
+   if(!!s.off===off)return
+   s.off=off
+   s.bridge=null
+   if(!s.active||!s.travel)return
+   const y=scrollY,offset=y-s.start
+   if(off)s.parked=clamp(offset/s.travel)
+   const distance=off?-s.parked:offset>1?1:offset<-1?0:s.parked??0
+   set(box,'travel',off?0:s.travel,'px')
+   const top=y+distance*s.travel
+   if(Math.abs(top-scrollY)>.5)window.scrollTo({top,behavior:'instant'})
+   reflow()
+  }
   nearby?.observe(box)
   scenes.push(s)
   return s
@@ -2022,7 +2093,7 @@ function identityScenes({scene,detail,part,set,remember},reflow){
    if(active){
     // A centered plate shouldn't shift down on a tall phone at scroll zero.
     if(box===first)s.lock=Math.min(s.lock,Math.floor(box.getBoundingClientRect().top+scrollY))
-    set(box,'travel',s.travel,'px')
+    set(box,'travel',s.off?0:s.travel,'px')
     set(box,'lock',s.lock,'px')
    }
    s.prev=null
@@ -2037,7 +2108,10 @@ function identityScenes({scene,detail,part,set,remember},reflow){
   }
   for(const s of scenes){
    s.measure?.()
-   if(!s.active)s.reset?.()
+   if(!s.active||s.off){
+    s.bridge=null
+    s.reset?.()
+   }
   }
   depth=root.scrollHeight-root.clientHeight
   header.toggleAttribute('data-reading',!collection&&!motion.matches&&depth>0)
@@ -2076,6 +2150,37 @@ function identityScenes({scene,detail,part,set,remember},reflow){
   if(steps.length)update()
   return clamp(value)
  }
+ // A manual edit holds until the document actually moves. Pending wheel
+ // easing, a resize or restoring a translation must never take it back.
+ // Each chapter reports its displayed values once, at the handoff. Blend
+ // them into the normal track by distance so stopping also stops the mix.
+ let previousY
+ function join(s,values,start){
+  s.steps.length=0
+  s.bridge={values,start,weight:1}
+  if(s.curve){
+   const a=s.curve(start)
+   // Don't stretch the last few pixels over an entire screen of travel.
+   if(values.x>.15*a&&1-values.x>.15*(1-a))s.bridge.anchor=a
+  }
+ }
+ // The same scroll offset can now mean a different framing after a drag.
+ // Preserve that path too when translating a partially resumed chapter.
+ const currentScene=state=>scenes.find(s=>s.box.dataset.scene===state.scene?.[0])
+ window.addEventListener('savechapter',({detail})=>{
+  const s=currentScene(detail),b=s?.bridge
+  if(s?.off)detail.parked=s.parked
+  if(b)detail.handoff={values:b.values,start:b.start}
+ })
+ window.addEventListener('chapterrestored',({detail})=>{
+  previousY=scrollY
+  const s=currentScene(detail),b=detail.handoff
+  if(s?.off&&Number.isFinite(detail.parked))s.parked=clamp(detail.parked)
+  if(!s?.active||!b?.values||!Number.isFinite(b.start))return
+  join(s,b.values,clamp(b.start))
+  s.prev=null
+  update()
+ })
  function draw(time){
   frame=0
   // Mobile browser chrome can change the last reachable scroll position
@@ -2083,22 +2188,35 @@ function identityScenes({scene,detail,part,set,remember},reflow){
   if(viewportChanged){
    viewportChanged=false
    depth=root.scrollHeight-root.clientHeight
-   for(const s of scenes)s.end=Math.min(depth,s.start+s.travel)
+   for(const s of scenes)s.end=Math.min(depth,s.start+(s.off?0:s.travel))
   }
   const y=scrollY
+  const moved=previousY!==y
+  previousY=y
   if(reading&&!motion.matches)reading.style.transform='scaleX('+clamp(y/Math.max(depth,1))+')'
   if(film)set(film,'fade',enabled?part(y/h,.015,.78):0)
   for(const s of scenes){
-   if(!s.active)continue
+   if(!s.active||s.off)continue
    const {start,end,lock,travel}=s
    const target=clamp((y-start)/Math.max(1,end-start))
    const enter=clamp(1-(start-y)/(h-lock))
    const leave=clamp((y-start-travel)/(lock+s.height))
+   const remeasure=s.prev===null
+   if(s.resume&&moved&&!remeasure&&s.pin!==pressed&&target!==s.target){
+    const values=s.resume()
+    if(values)join(s,values,s.position)
+   }
    const p=s.position=progress(s,target,time)
    const pos=p+enter+leave
    if(s.prev===pos)continue
-   const remeasure=s.prev===null
    s.prev=pos
+   if(s.bridge){
+    const origin=s.bridge.start
+    const room=p>origin?1-origin:origin
+    const span=Math.min(room,.25*h/travel)
+    s.bridge.weight=span?1-ease(Math.abs(p-origin)/span):1
+    if(!s.bridge.weight&&(s.bridge.anchor==null||p===0||p===1))s.bridge=null
+   }
    s.paint(p,enter,leave,remeasure)
   }
   for(const d of details){
@@ -2181,8 +2299,7 @@ function identityScenes({scene,detail,part,set,remember},reflow){
    })
   }
  }
- // A direct manipulation owns its control from then on. A return visit
- // through the language link restores the same object and the same frame.
+ // Restore the visitor's own selection along with the reading position.
  function remember(key,read,restore){
   window.addEventListener('savechapter',e=>{e.detail[key]=read()})
   window.addEventListener('restorechapter',e=>{
@@ -2194,11 +2311,11 @@ function identityScenes({scene,detail,part,set,remember},reflow){
  const reel=$('.af-reel')
  if(reel){
   const strip=$('.af-strip'),meter=$('.af-position')
-  let max=0,prev=0,offset=0,expected=0,restore,span=1,x=0
+  let max=0,expected=0,manual,span=1,x=0
   function mark(){set(meter,'reel-x',100*x/span,'%')}
   function read(){
    x=strip.scrollLeft
-   if(Math.abs(expected-x)>1)offset=x-prev*max
+   if(max&&(manual!=null||Math.abs(expected-x)>1))manual=clamp(x/max)
    mark()
   }
   strip.addEventListener('scroll',read,{passive:true})
@@ -2210,22 +2327,24 @@ function identityScenes({scene,detail,part,set,remember},reflow){
    strip.scrollLeft+=item.left-view.left+(item.width-view.width)/2
    read()
   })
-  const roll=scene(reel,()=>root.clientWidth<=720?1.42:1.1,p=>{
-   // Keep direct horizontal swipes and Tab focus. On resuming the vertical
-   // path, blend out the manual offset towards the next end, without a snap.
-   const q=.76*p+.24*ease(p)
-   const distance=q>prev?1-prev:prev
-   if(restore!=null){
-    offset=(restore-q)*max
-    restore=null
-   }else if(distance>0)offset*=1-clamp(Math.abs(q-prev)/distance)
-   prev=q
-   expected=Math.min(max,Math.max(0,q*max+offset))
+  const roll=scene(reel,()=>{
+   // On an ultrawide display all eight shots can already fit in one row.
+   const distance=strip.scrollWidth-strip.clientWidth
+   return Math.min(root.clientWidth<=720?1.42:1.1,Math.max(0,distance)/h*1.6)
+  },p=>{
+   expected=max*(manual??roll.track(p))
    if(Math.abs(x-expected)>.51)strip.scrollLeft=x=expected
    mark()
   })
+  roll.curve=p=>.76*p+.24*ease(p)
+  roll.resume=()=>{
+   if(manual==null)return
+   const x=manual
+   manual=null
+   return {x}
+  }
   strip.addEventListener('restorereel',event=>{
-   restore=clamp(event.detail)
+   manual=clamp(event.detail)
    roll.prev=null
    update()
   })
@@ -2287,6 +2406,10 @@ function identityScenes({scene,detail,part,set,remember},reflow){
   if(scrollY>4){
    for(const el of all('[data-pin]')){
     const [y,travel]=span(el)
+    if(travel===0&&Math.abs(scrollY-y)<1){
+     state.scene=[el.dataset.scene,0]
+     break
+    }
     if(travel>0&&scrollY>=y&&scrollY<=y+travel){
      state.scene=[el.dataset.scene,(scrollY-y)/travel]
      const reel=el.querySelector('.af-strip')
@@ -2355,6 +2478,7 @@ function identityScenes({scene,detail,part,set,remember},reflow){
    top=y+travel*state.scene[1]
   }
   window.scrollTo({top,behavior:'instant'})
+  window.dispatchEvent(new CustomEvent('chapterrestored',{detail:state}))
   const strip=pin?.querySelector('.af-strip')
   if(strip&&Number.isFinite(state.filmstrip))strip.dispatchEvent(new CustomEvent('restorereel',{detail:state.filmstrip}))
  })
