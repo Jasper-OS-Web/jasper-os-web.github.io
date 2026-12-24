@@ -544,7 +544,7 @@ main>header[data-reading]>.chapter-progress{display:block;position:absolute;inse
 :root:has(.af :target,.tea :target,#jasper-os :target){scroll-behavior:auto}
 </style>
 </head>
-<body data-revision="bb7c1a46587b" data-page="work">
+<body data-revision="acd98b5f32c2" data-page="work">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -633,18 +633,29 @@ const delivery=(()=>{
 // Start the most likely next navigation while the first screen paints.
 // Leave normal links and the browser's history, validation and scroll intact.
 ;(()=>{
- if(!delivery||delivery.local||delivery.save||!window.fetch)return
+ if(!delivery||delivery.local||delivery.save||!window.fetch||!window.AbortController)return
  const {rate,url,access,keys,tier}=delivery,home=document.body.dataset.page==='home'
  const plates=Object.entries(films).slice(0,2)
- const seen=new Set()
- const available=()=>navigator.onLine!==false&&!document.hidden&&!navigator.connection?.saveData
+ const seen=new Set(),pending=new Map()
+ let leaving=false
+ const available=()=>!leaving&&navigator.onLine!==false&&!document.hidden&&!navigator.connection?.saveData
+ function begin(path){
+  const controller=new AbortController()
+  pending.set(controller,new URL(path,location.href).href)
+  return controller
+ }
+ function stop(keep){
+  for(const [controller,path] of pending)if(path!==keep)controller.abort()
+ }
  const prime=async path=>{
   if(!path||seen.has(path)||!available())return
   seen.add(path)
+  const controller=begin(path)
   try{
-   const r=await fetch(path,{priority:'low'})
+   const r=await fetch(path,{priority:'low',signal:controller.signal})
    if(r.ok)await r.blob()
-  }catch{seen.delete(path)}
+   else seen.delete(path)
+  }catch{seen.delete(path)}finally{pending.delete(controller)}
  }
  // Keyboard and pointer intent can promote a destination out of order.
  const intent=e=>{
@@ -655,7 +666,6 @@ const delivery=(()=>{
  for(const key of ['pointerover','focusin','pointerdown'])document.addEventListener(key,intent,{passive:true})
  const routes=plates.map(([key])=>destinations[key+'.html'])
  const next=prime(home?destinations['work.html']:routes[0])
- const pending=new Set()
  async function prepare(){
   const saved=await keys()
   const allowed=new Set(plates.flatMap(([,film])=>film.files.map(([file])=>file)))
@@ -669,8 +679,7 @@ const delivery=(()=>{
    if(prior>=level||prior>=0&&rate()<4)continue
    const [file,bytes]=film.files[level]
    if(bytes>10500000)continue
-   const controller=new AbortController()
-   pending.add(controller)
+   const controller=begin(url(file))
    try{
     const r=await fetch(url(file),{priority:'low',signal:controller.signal})
     if(r.status!==200||!r.headers.get('content-type')?.startsWith('video/mp4'))continue
@@ -717,9 +726,20 @@ const delivery=(()=>{
   }finally{running=false}
  }
  const later=()=>{if(available())setTimeout(()=>visit().catch(()=>{}),80)}
- window.addEventListener('pageshow',later)
- window.addEventListener('pagehide',()=>{for(const c of pending)c.abort()})
- document.addEventListener('visibilitychange',later)
+ // WebKit can reject a fetch before the departing document becomes hidden.
+ // Stop draining the queue on navigation. Never cancel the requested page.
+ window.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+  const link=e.target.closest?.('a[href]')
+  if(!link||link.target||link.hasAttribute('download')||link.origin!==location.origin)return
+  if(link.pathname===location.pathname&&link.search===location.search)return
+  leaving=true
+  stop(link.href)
+ })
+ window.addEventListener('pagehide',()=>{leaving=true;stop()})
+ window.addEventListener('pageshow',()=>{leaving=false;later()})
+ window.addEventListener('online',later)
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():later())
 })()
 </script>
 <main>
