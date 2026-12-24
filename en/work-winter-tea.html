@@ -296,7 +296,11 @@ main>.film{display:grid;flex:1;align-content:center;grid-template-columns:minmax
 .transport svg{width:23px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .playback svg{fill:currentColor;stroke:none}
 .transport time{color:var(--muted)}
-.transport input{--progress:0%;appearance:none;cursor:pointer;height:44px;width:0;min-width:20px;flex:1;margin:0;background:linear-gradient(to right,var(--accent) var(--progress),var(--line) var(--progress)) center/100% 2px no-repeat}
+.transport input{--progress:0%;--buffer:0%;appearance:none;cursor:pointer;height:44px;width:0;min-width:20px;flex:1;margin:0;background:linear-gradient(to right,var(--accent) var(--progress),var(--muted) var(--progress) var(--buffer),var(--line) var(--buffer)) center/100% 2px no-repeat}
+@media(prefers-reduced-motion:no-preference){
+ .playback.waiting.playing svg{animation:film-wait 800ms 350ms ease-in-out infinite alternate}
+ @keyframes film-wait{to{opacity:.32}}
+}
 .transport input::-webkit-slider-thumb{appearance:none;height:11px;width:11px;border-radius:50%;background:var(--accent)}
 .transport input::-moz-range-thumb{height:11px;width:11px;border:0;border-radius:50%;background:var(--accent)}
 .transport :is(.pause,.silent,.shrink),.transport .playing .play,.transport .muted .audible,.screening:fullscreen .expand{display:none}
@@ -742,8 +746,9 @@ main>header[data-reading]>.chapter-progress{display:block;position:absolute;inse
 }
 :root:has(.af :target,.tea :target,#jasper-os :target){scroll-behavior:auto}
 </style>
+<noscript><style>#notes noscript{display:contents}#notes [data-src],#notes picture:has([data-src]){display:none!important}</style></noscript>
 </head>
-<body data-revision="a8fd9103addc" data-page="work-winter-tea">
+<body data-revision="e6f03d2786aa" data-page="work-winter-tea">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -779,7 +784,7 @@ restoreTheme()
 <div class="credits">2026　/　Rilakkuma fan animation</div>
 </div>
 <figure class="screening" aria-label="Winter Tea">
-<video controls playsinline preload="none" poster="../work-winter-tea.poster.webp?v=691552f25fd0" src="../work-winter-tea.mp4" aria-label="Winter Tea" aria-describedby="synopsis"></video>
+<video controls playsinline preload="none" poster="../work-winter-tea.poster.webp?v=6f6e61af712d" src="../work-winter-tea-720.mp4?v=d831ef9abf34" aria-label="Winter Tea" aria-describedby="synopsis"></video>
 <div class="transport" hidden>
 <button class="playback" type="button" aria-label="Play film">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 4l14 8-14 8Z"/><path class="pause" d="M5.5 4h4.5v16H5.5zM14 4h4.5v16H14z"/></svg>
@@ -800,192 +805,7 @@ restoreTheme()
 <div class="film-note"><p>The rest can wait till the snow lets up.</p><a class="study-jump" href="#notes">Production notes <span aria-hidden="true">↓</span></a></div>
 </article>
 
-<article id="notes" class="tea" aria-labelledby="notes-title">
-<div class="tea-index"><h2 id="notes-title">Production notes</h2><span>Winter Tea　/　Tang Jian</span></div>
-
-<div class="chapter-keys">
-<a href="#edit"><i>01</i>The missing shot</a><a href="#scarf"><i>02</i>The red scarf</a>
-<a href="#motion"><i>03</i>Pencil test</a><a href="#afterword"><i>04</i>Afterword</a>
-</div>
-<section class="tea-story" id="edit" aria-labelledby="tea-story-title">
-<h3 id="tea-story-title">Asleep before <br>the first sip.</h3>
-<div class="tea-iris">
-<div class="tea-lightbox">
-<div class="tea-pair">
-<figure>
-<img loading="lazy" decoding="async" width="1008" height="568" src="../cases/winter-tea/trial.webp" alt="In the early cut, tea pours from a spout into a patterned cup.">
-<figcaption>Early cut　/　The pour</figcaption>
-</figure>
-<figure>
-<img loading="lazy" decoding="async" width="1536" height="864" src="../cases/winter-tea/window.webp" alt="Snow falls outside. A blue mug with a paw print sits beside Rilakkuma.">
-<figcaption>Final cut　/　The tea is already on the windowsill.</figcaption>
-</figure>
-</div>
-<div class="tea-cut">
-<div class="tea-pass" role="group" aria-label="The missing shot" hidden>
-<button type="button" aria-pressed="true">Early cut</button>
-<button type="button" aria-pressed="false">Final cut</button>
-</div>
-<div class="tea-notes"><p>In my first cut, I went straight from the snow outside to a close-up of tea pouring into the mug. I held that shot until the last drop fell.</p><p>I wanted you to feel the cold before you felt the warmth of the tea. So I cut the pour. Now when we step inside, the first thing we see is Rilakkuma shiver twice.</p></div>
-</div>
-</div>
-</div>
-</section>
-
-<section id="scarf" class="tea-coat" aria-labelledby="tea-coat-title">
-<div class="tea-journey">
-<div class="tea-swatch">
-<div class="tea-crop"><img loading="lazy" decoding="async" width="1920" height="1080" src="../work-winter-tea.poster.webp" alt="A glimpse through the window of a small figure in a red scarf, facing away."></div>
-<div>
-<h3 id="tea-coat-title">A glimpse through the window</h3>
-<p>From outside, all you see is the back of a tiny head. I gave Rilakkuma a red scarf with a strip of blue cape peeking out underneath. You don’t see the knot until we cut inside.</p>
-</div>
-</div>
-</div>
-<div class="tea-optics" id="turn">
-<figure class="tea-model">
-<div class="tea-scope">
-<span>Winter outfit　/　Character turnaround drawn after the film was finished</span>
-<button type="button" class="tea-loupe-toggle" aria-pressed="false" hidden>
-<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>Magnifier</button>
-</div>
-<div class="tea-paper">
-<div class="tea-guides"><img width="2160" height="820" loading="lazy" decoding="async" src="../cases/winter-tea/turn.webp" alt="Rilakkuma’s winter outfit from three angles. The scarf ties at the left shoulder, the tail peeks out in profile, and white fur trims the back of the cape."></div>
-<div class="tea-angles" aria-hidden="true"><span>Front</span><span>Side</span><span>Back</span></div>
-</div>
-<figcaption hidden>Drag the lens or pick a view to zoom in.</figcaption>
-</figure>
-</div>
-</section>
-
-<section id="paw" class="tea-revision" aria-labelledby="tea-revision-title">
-<div class="tea-copy">
-<h3 id="tea-revision-title">The missing paw</h3>
-<p>In the fourth pass, Rilakkuma’s nose was almost touching the mug, but neither paw had moved. In close-up, one paw all but disappeared up a sleeve.</p>
-<p>I staggered the movement. The paw nearest the mug reaches out first. The other stays planted on the blanket, taking the weight until the body catches up.</p>
-</div>
-<div class="tea-sweep">
-<figure class="tea-compare">
-<div class="tea-split">
-<img loading="lazy" decoding="async" width="1472" height="828" src="../cases/winter-tea/after.webp" alt="In the final shot, both paws are visible. One has just landed beside the mug as the other begins to lift.">
-<img class="tea-old" loading="lazy" decoding="async" width="1472" height="828" src="../cases/winter-tea/before.webp" alt="In the same frame from the fourth pass, the sleeve hides the paw closest to the camera.">
-<span class="tea-divider" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M17 16l-5 5 5 5m8-10 5 5-5 5"/></svg></span>
-<input type="range" class="tea-wipe" min="0" max="100" value="39" aria-label="Compare the fourth pass with the final shot" hidden>
-</div>
-<figcaption><span>Pass four</span><span class="tea-prompt" hidden>Drag to compare</span><span>Final</span></figcaption>
-</figure>
-</div>
-</section>
-
-<section id="motion" class="tea-study" aria-labelledby="tea-study-title">
-<div class="tea-intertitle"><h3 id="tea-study-title">One step, <br>two shots.</h3>
-</div>
-<div class="tea-copy">
-<p>The paw starts to reach for the mug in the overhead shot. I cut to the fireside angle while it’s still in the air. Five frames later, it touches the blanket.</p>
-<div class="tea-stops" role="group" aria-label="Jump to a key pose" hidden>
-<button type="button" data-frame="188">Overhead<span>Reach</span></button>
-<button type="button" data-frame="189">Cut<span>Midair</span></button>
-<button type="button" data-frame="194">+5 frames<span>Contact</span></button>
-<button type="button" data-frame="206">+0.5 s<span>Follow</span></button>
-</div>
-<p class="tea-fine">I put this 24 fps pencil test together after the film, using the original drawings. The paw traced in blue lands first. The one in red follows half a second later.</p>
-</div>
-<figure class="tea-player" data-film="../cases/winter-tea/motion.mp4" data-compact="../cases/winter-tea/motion-small.mp4">
-<div class="tea-level">
-<div class="tea-views" role="group" aria-label="Compare the same frame in the pencil test and the finished film" hidden>
-<button type="button" data-pass="rough" aria-pressed="true">Pencil test</button>
-<button type="button" data-pass="final" aria-pressed="false">Final</button>
-<button type="button" data-pass="both" aria-pressed="false" hidden>Split view</button>
-</div>
-<button type="button" class="tea-restart" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></svg>Restart</button>
-</div>
-<div class="tea-stage">
-<picture>
-<source media="(max-width: 520px)" srcset="../cases/winter-tea/poses-small.webp">
-<img width="2880" height="3240" loading="lazy" decoding="async" src="../cases/winter-tea/poses.webp" alt="Last frame of the overhead shot. Rilakkuma leans in from the right, one paw suspended beside the mug.">
-</picture>
-<canvas class="tea-blend" aria-hidden="true" hidden></canvas>
-<button class="tea-screen" type="button" aria-label="Play pencil test" hidden></button>
-<div class="tea-seam" hidden>
-<span aria-hidden="true"><svg viewBox="0 0 32 22"><path d="M12 6l-5 5 5 5m8-10 5 5-5 5"/></svg></span>
-<input type="range" class="tea-slice" min="6" max="94" value="50" aria-label="Drag to compare the pencil test and the finished frame">
-</div>
-</div>
-<div class="tea-transport" hidden>
-<button class="tea-toggle" type="button" aria-label="Play pencil test">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tea-play" d="M6 4l14 8-14 8Z"/><path class="tea-pause" d="M5.5 4h4.5v16H5.5zM14 4h4.5v16H14z"/></svg>
-</button>
-<input class="tea-scrub" type="range" min="0" max="354" step="1" value="188" aria-label="Scrub through the animation frame by frame">
-<button type="button" class="tea-prev" aria-label="Previous frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7Z"/></svg></button>
-<span class="tea-counter">189 / 355</span>
-<button type="button" class="tea-next" aria-label="Next frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button>
-</div>
-<div class="tea-shots" role="group" aria-label="Jump to a shot" hidden>
-<button type="button" data-start="0" data-pose="28"><img width="544" height="306" loading="lazy" decoding="async" src="../cases/winter-tea/shot-1.webp" alt=""><span>Snowfall</span></button>
-<button type="button" data-start="53" data-pose="72"><img width="544" height="306" loading="lazy" decoding="async" src="../cases/winter-tea/shot-2.webp" alt=""><span>Shiver</span></button>
-<button type="button" data-start="143" data-pose="171" aria-pressed="true"><img width="544" height="306" loading="lazy" decoding="async" src="../cases/winter-tea/shot-3.webp" alt=""><span>Reach</span></button>
-<button type="button" data-start="189" data-pose="226"><img width="544" height="306" loading="lazy" decoding="async" src="../cases/winter-tea/shot-4.webp" alt=""><span>Sniff</span></button>
-<button type="button" data-start="286" data-pose="321"><img width="544" height="306" loading="lazy" decoding="async" src="../cases/winter-tea/shot-5.webp" alt=""><span>Sleep</span></button>
-</div>
-<figcaption class="tea-status" role="status"></figcaption>
-</figure>
-</section>
-<section id="afterword" class="tea-afterword" aria-labelledby="afterword-title">
-<img width="1920" height="1080" src="../work-winter-tea.webp" alt="Rilakkuma sleeps beside the hot tea, head resting on both paws." loading="lazy" decoding="async">
-<div>
-<h3 id="afterword-title">Afterword</h3>
-<p>For most of the videos I made this past year, I used AI to generate the footage. Looking back, even my favorites have a little of that telltale AI look.</p>
-<p>When GPT 6.3 came out, I started learning how to use it to animate one frame at a time. <span><i>Winter Tea</i> was my first attempt.</span></p>
-</div>
-<div class="tea-end">
-<p>I hope you made it this far before you realized I used AI for this one, too.</p>
-<a href="#film">Back to the film <span aria-hidden="true">↑</span></a>
-</div>
-</section>
-</article>
-<footer>© 2026 Tang Jian</footer>
-</main>
-<script>
-const english=true;
-// A saved URL and back/forward history can reopen a full page from an earlier
-// release. Revalidate just the page fingerprints, never poll or interrupt a film.
-function watchRelease(){
- if(!['http:','https:'].includes(location.protocol))return
- const opened=new URL(location.href),version=document.body.dataset.revision
- const file=opened.pathname.split('/').pop()||'index.html'
- const valid=value=>typeof value==='string'&&/^[0-9a-f]{12}$/.test(value)
- const attempted=opened.searchParams.get('rev')
- if(valid(attempted)){
-  opened.searchParams.delete('rev')
-  try{history.replaceState(history.state,'',opened.href)}catch{}
- }
- let busy=false
- async function check(){
-  if(busy||document.hidden||navigator.onLine===false)return
-  busy=true
-  try{
-   const response=await fetch('revisions.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
-   if(!response.ok)return
-   const next=(await response.json())[file]
-   // Avoid bouncing between two releases while the CDN is switching over.
-   if(!valid(next)||next===version||next===attempted||document.hidden)return
-   if([...document.querySelectorAll('video')].some(v=>!v.paused&&!v.ended))return
-   const fresh=new URL(location.href)
-   fresh.searchParams.set('rev',next)
-   location.replace(fresh.href)
-  }catch{
-   // The cached document remains usable offline.
-  }finally{busy=false}
- }
- window.addEventListener('pageshow',event=>{
-  const nav=window.performance?.getEntriesByType?.('navigation')?.[0]
-  if(event.persisted||!nav||!nav.transferSize||nav.type==='back_forward')check()
- })
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
- window.addEventListener('online',check)
-}
-watchRelease()
-
+<script>const english=true;const films={"work-winter-tea":{"cover":"work-winter-tea.webp","poster":"work-winter-tea.poster.webp?v=6f6e61af712d","files":[["work-winter-tea-360.mp4?v=57736d0ccc66",374119],["work-winter-tea-540.mp4?v=b257d54c2cf6",889205],["work-winter-tea-720.mp4?v=d831ef9abf34",1643182],["work-winter-tea-1080.mp4?v=d1d8ab9bad73",3073250],["work-winter-tea.mp4?v=1a7c1351fb95",8469000]]}};
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 
 // Pointer capture still lets WebKit start a text selection on a drag.
@@ -1097,12 +917,157 @@ window.addEventListener('pageshow',event=>{
  syncThemeButton()
 })
 
+// Pick a complete, seekable print before playback. The MP4 index is at the
+// front of every file. A connection hint is a ceiling, not a speed test.
+function filmTier(mbps){
+ return mbps<.68?0:mbps<1.42?1:mbps<3.3?2:mbps<8?3:4
+}
+const delivery=(()=>{
+ if(!['http:','https:','file:'].includes(location.protocol))return null
+ const local=location.protocol==='file:',root=new URL(english?'../':'./',location.href)
+ const url=path=>new URL(path,root).href
+ const connection=navigator.connection,save=!!connection?.saveData
+ function rate(){
+  if(local)return Infinity
+  const nav=performance.getEntriesByType?.('navigation')[0]
+  let speed=connection?.downlink||0
+  const cap=value=>{speed=speed?Math.min(speed,value):value}
+  if(save||/2g/.test(connection?.effectiveType))cap(.5)
+  else if(connection?.effectiveType==='3g')cap(1.3)
+  // WebKit may have no connection API. Use same-site transfers and ignore
+  // cache hits, tiny responses and the server's time to first byte.
+  if(nav?.transferSize&&nav.encodedBodySize>12000){
+   const ms=nav.responseEnd-nav.responseStart
+   if(ms>120)cap(nav.encodedBodySize*.008/ms)
+  }
+  // Fresh browsers often report a conservative default. Once a cover has
+  // actually arrived, prefer the measured rate over that default.
+  const cover=performance.getEntriesByType?.('resource').find(r=>
+   r.initiatorType==='img'&&r.transferSize>95000&&r.encodedBodySize>95000&&r.responseEnd>r.responseStart)
+  if(cover&&!save&&(!connection||connection.effectiveType==='4g')){
+   const sample=cover.encodedBodySize*.008/Math.max(90,cover.responseEnd-cover.responseStart)
+   if(sample>3.5)speed=Math.max(speed,sample*.8)
+   else if(!speed)speed=sample
+  }
+  if(!speed&&nav?.responseStart>900)cap(1.3)
+  return speed||2.2
+ }
+ const tier=files=>Math.min(files.length-1,filmTier(rate()))
+ // Only completed, versioned MP4s go here. Normal HTTP caching handles HTML
+ // and art. Nothing intercepts navigations or the site's revision check.
+ function access(action,write=false){
+  return new Promise((resolve,reject)=>{
+   const open=indexedDB.open('tj-films',1)
+   open.onupgradeneeded=()=>open.result.createObjectStore('prints')
+   open.onerror=open.onblocked=()=>reject()
+   open.onsuccess=()=>{
+    const db=open.result
+    try{
+     const tx=db.transaction('prints',write?'readwrite':'readonly')
+     const request=action(tx.objectStore('prints'))
+     tx.oncomplete=()=>resolve(request.result)
+     tx.onabort=()=>reject()
+    }catch(error){reject(error)}
+    finally{db.close()}
+   }
+  })
+ }
+ const keys=()=>access(store=>store.getAllKeys())
+ async function ready(files){
+  const saved=await keys()
+  const hit=files.slice().reverse().find(([file])=>saved.includes(file))
+  if(!hit)return
+  const [file,bytes]=hit
+  // Private WebKit contexts can persist bytes across pages but reject Blobs.
+  const data=await access(store=>store.get(file))
+  if(data?.byteLength===bytes)return new Blob([data],{type:'video/mp4'})
+  await access(store=>store.delete(file),true)
+ }
+ return {local,save,url,rate,tier,access,keys,ready}
+})()
+
 // Keep native controls when scripting is unavailable. The enhanced controls
 // live below the picture so the artwork remains visible even while paused.
 const screenBox=$('.screening'),movie=$('video'),bar=$('.transport')
 const playback=$('.playback'),audioToggle=$('.volume'),expand=$('.fullscreen')
 const seek=$('.transport input'),elapsed=$('.elapsed'),problem=$('.film-error')
 const stamp=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+// A cached film is complete, so it can seek locally. Never wait for a
+// speculative download or switch sources under an early click / chapter jump.
+function preparePrint(){
+ if(!delivery)return
+ const {local,save,url,tier,ready}=delivery
+ const {files}=films[document.body.dataset.page]
+ let level=tier(files),blob,claimed=false,stall,retried=false
+ const direct=()=>url(files[level][0])
+ if(movie.src!==direct())movie.src=direct()
+ const show=()=>{
+  if(!document.hidden&&!save&&(!location.hash||location.hash==='#film'))movie.preload='auto'
+ }
+ function claim(){claimed=true}
+ movie.addEventListener('play',claim)
+ movie.addEventListener('seeking',claim)
+ seek.addEventListener('input',claim)
+ // The HTML transfer can finish after this script. Correct a wildly
+ // optimistic estimate before the first frame, never during a user action.
+ document.addEventListener('DOMContentLoaded',()=>{
+  if(local||claimed||blob||movie.currentTime||movie.readyState>=2||!movie.paused)return
+  const measured=tier(files)
+  // Even the next size up can exceed an exceptionally narrow connection.
+  if(level>=measured+2||measured===0&&level>0){
+   level=measured
+   movie.src=direct()
+  }
+ },{once:true})
+ // Bound the cache lookup. Safari can disable storage in restricted views.
+ async function start(){
+  if(!local){
+   let timer
+   try{
+    const hit=await Promise.race([ready(files),new Promise(resolve=>{timer=setTimeout(resolve,90)})])
+    if(hit&&!claimed&&movie.paused&&!movie.currentTime&&!movie.seeking&&movie.networkState!==movie.NETWORK_LOADING){
+     blob=URL.createObjectURL(hit)
+     movie.src=blob
+    }
+   }catch{}finally{clearTimeout(timer)}
+  }
+  show()
+ }
+ function clear(){clearTimeout(stall)}
+ function replace(next,at,resume){
+  level=next
+  problem.hidden=true
+  movie.src=direct()
+  if(at)movie.currentTime=at
+  if(resume)startFilm()
+ }
+ function recover(){
+  if(movie.paused||movie.ended||movie.seeking||movie.readyState>=3||blob||level===0||document.hidden)return
+  const at=movie.currentTime
+  replace(Math.min(level-1,tier(files),at>0?1:2),at,true)
+ }
+ movie.addEventListener('waiting',()=>{
+  clear()
+  // Preserve intentional scrubs. A sustained underrun can happen even
+  // after a fast entry, e.g. moving from Wi-Fi onto a cellular connection.
+  if(!movie.seeking&&!movie.paused&&level&&!blob&&!local)
+   stall=setTimeout(recover,movie.currentTime>0?900:3000)
+ })
+ for(const type of ['playing','pause','ended','error','seeking','emptied'])movie.addEventListener(type,clear)
+ movie.addEventListener('error',()=>{
+  if(retried||local||!movie.error||!blob&&files.length<=1)return
+  retried=true
+  const next=blob?level:level?level-1:1
+  if(blob){URL.revokeObjectURL(blob);blob=null}
+  replace(next,movie.currentTime,!movie.paused)
+ })
+ window.addEventListener('pagehide',e=>{
+  clear()
+  if(blob&&!e.persisted)URL.revokeObjectURL(blob)
+ })
+ document.addEventListener('visibilitychange',show)
+ return start()
+}
 function reflect(button,key,on,label){
  button.classList.toggle(key,on)
  button.setAttribute('aria-label',label)
@@ -1126,18 +1091,28 @@ function showProgress(){
   seek.setAttribute('aria-valuetext',english?second+' of '+Math.round(seek.max)+' seconds':second+' 秒，共 '+Math.round(seek.max)+' 秒')
  }
 }
-// Keep the playhead smooth on short films. Only animate while playing.
+// Only redraw the playhead when the film is actually advancing.
 let ticker
 function followFilm(){
  showProgress()
- if(!movie.paused&&!movie.ended)ticker=requestAnimationFrame(followFilm)
+ if(!movie.paused&&!movie.ended&&movie.readyState>=3)ticker=requestAnimationFrame(followFilm)
 }
-async function toggleFilm(){
- if(!movie.paused){movie.pause();return}
+function buffered(){
+ const spans=movie.buffered
+ let end=0
+ for(let i=0;i<spans.length;i++)if(spans.start(i)<=movie.currentTime+.05&&spans.end(i)>=movie.currentTime)end=spans.end(i)
+ seek.style.setProperty('--buffer',Math.min(100,100*end/seek.max)+'%')
+}
+async function startFilm(){
+ const source=movie.src
  problem.hidden=true
  if(movie.error)movie.load()
  try{await movie.play()}
- catch(error){if(error.name!=='AbortError')problem.hidden=false}
+ catch(error){if(error.name!=='AbortError'&&source===movie.src)problem.hidden=false}
+}
+function toggleFilm(){
+ if(!movie.paused){movie.pause();return}
+ return startFilm()
 }
 playback.onclick=toggleFilm
 movie.onclick=()=>{
@@ -1155,10 +1130,20 @@ movie.onloadedmetadata=()=>{
  showProgress()
 }
 movie.ontimeupdate=showProgress
-movie.onseeked=showPlayback
+movie.onprogress=movie.onemptied=buffered
+movie.onseeked=()=>{showPlayback();buffered()}
 movie.onplay=movie.onpause=()=>{
  cancelAnimationFrame(ticker)
  showPlayback()
+ showProgress()
+}
+movie.onwaiting=()=>{
+ cancelAnimationFrame(ticker)
+ playback.classList.toggle('waiting',!movie.paused)
+}
+movie.onplaying=()=>{
+ cancelAnimationFrame(ticker)
+ playback.classList.toggle('waiting',false)
  followFilm()
 }
 movie.onended=()=>{showPlayback();showProgress()}
@@ -1194,6 +1179,217 @@ showSound()
 showProgress()
 movie.controls=false
 bar.hidden=false
+const printReady=preparePrint()
+
+// A film playing up top has priority. Prime only the demonstration the
+// reader is approaching, without changing its still, controls or playhead.
+function nearStudy(element,load){
+ if(!delivery||delivery.save||!window.IntersectionObserver)return
+ let near=false
+ function check(){
+  if(!near||!movie.paused||document.hidden||navigator.connection?.saveData)return
+  observer.disconnect()
+  movie.removeEventListener('pause',check)
+  document.removeEventListener('visibilitychange',check)
+  load()
+ }
+ const observer=new IntersectionObserver(([entry])=>{
+  near=entry.isIntersecting
+  check()
+ },{rootMargin:'520px 0px'})
+ observer.observe(element)
+ movie.addEventListener('pause',check)
+ document.addEventListener('visibilitychange',check)
+}
+</script>
+<article id="notes" class="tea" aria-labelledby="notes-title">
+<div class="tea-index"><h2 id="notes-title">Production notes</h2><span>Winter Tea　/　Tang Jian</span></div>
+
+<div class="chapter-keys">
+<a href="#edit"><i>01</i>The missing shot</a><a href="#scarf"><i>02</i>The red scarf</a>
+<a href="#motion"><i>03</i>Pencil test</a><a href="#afterword"><i>04</i>Afterword</a>
+</div>
+<section class="tea-story" id="edit" aria-labelledby="tea-story-title">
+<h3 id="tea-story-title">Asleep before <br>the first sip.</h3>
+<div class="tea-iris">
+<div class="tea-lightbox">
+<div class="tea-pair">
+<figure>
+<img fetchpriority="low" loading="lazy" decoding="async" width="1008" height="568" data-src="../cases/winter-tea/trial.webp" alt="In the early cut, tea pours from a spout into a patterned cup."><noscript><img loading="lazy" decoding="async" width="1008" height="568" src="../cases/winter-tea/trial.webp" alt="In the early cut, tea pours from a spout into a patterned cup."></noscript>
+<figcaption>Early cut　/　The pour</figcaption>
+</figure>
+<figure>
+<img fetchpriority="low" loading="lazy" decoding="async" width="1536" height="864" data-src="../cases/winter-tea/window.webp" alt="Snow falls outside. A blue mug with a paw print sits beside Rilakkuma."><noscript><img loading="lazy" decoding="async" width="1536" height="864" src="../cases/winter-tea/window.webp" alt="Snow falls outside. A blue mug with a paw print sits beside Rilakkuma."></noscript>
+<figcaption>Final cut　/　The tea is already on the windowsill.</figcaption>
+</figure>
+</div>
+<div class="tea-cut">
+<div class="tea-pass" role="group" aria-label="The missing shot" hidden>
+<button type="button" aria-pressed="true">Early cut</button>
+<button type="button" aria-pressed="false">Final cut</button>
+</div>
+<div class="tea-notes"><p>In my first cut, I went straight from the snow outside to a close-up of tea pouring into the mug. I held that shot until the last drop fell.</p><p>I wanted you to feel the cold before you felt the warmth of the tea. So I cut the pour. Now when we step inside, the first thing we see is Rilakkuma shiver twice.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="scarf" class="tea-coat" aria-labelledby="tea-coat-title">
+<div class="tea-journey">
+<div class="tea-swatch">
+<div class="tea-crop"><img fetchpriority="low" loading="lazy" decoding="async" width="1920" height="1080" data-src="../work-winter-tea.poster.webp?v=6f6e61af712d" alt="A glimpse through the window of a small figure in a red scarf, facing away."><noscript><img loading="lazy" decoding="async" width="1920" height="1080" src="../work-winter-tea.poster.webp?v=6f6e61af712d" alt="A glimpse through the window of a small figure in a red scarf, facing away."></noscript></div>
+<div>
+<h3 id="tea-coat-title">A glimpse through the window</h3>
+<p>From outside, all you see is the back of a tiny head. I gave Rilakkuma a red scarf with a strip of blue cape peeking out underneath. You don’t see the knot until we cut inside.</p>
+</div>
+</div>
+</div>
+<div class="tea-optics" id="turn">
+<figure class="tea-model">
+<div class="tea-scope">
+<span>Winter outfit　/　Character turnaround drawn after the film was finished</span>
+<button type="button" class="tea-loupe-toggle" aria-pressed="false" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>Magnifier</button>
+</div>
+<div class="tea-paper">
+<div class="tea-guides"><img fetchpriority="low" width="2160" height="820" loading="lazy" decoding="async" data-src="../cases/winter-tea/turn.webp" alt="Rilakkuma’s winter outfit from three angles. The scarf ties at the left shoulder, the tail peeks out in profile, and white fur trims the back of the cape."><noscript><img width="2160" height="820" loading="lazy" decoding="async" src="../cases/winter-tea/turn.webp" alt="Rilakkuma’s winter outfit from three angles. The scarf ties at the left shoulder, the tail peeks out in profile, and white fur trims the back of the cape."></noscript></div>
+<div class="tea-angles" aria-hidden="true"><span>Front</span><span>Side</span><span>Back</span></div>
+</div>
+<figcaption hidden>Drag the lens or pick a view to zoom in.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="paw" class="tea-revision" aria-labelledby="tea-revision-title">
+<div class="tea-copy">
+<h3 id="tea-revision-title">The missing paw</h3>
+<p>In the fourth pass, Rilakkuma’s nose was almost touching the mug, but neither paw had moved. In close-up, one paw all but disappeared up a sleeve.</p>
+<p>I staggered the movement. The paw nearest the mug reaches out first. The other stays planted on the blanket, taking the weight until the body catches up.</p>
+</div>
+<div class="tea-sweep">
+<figure class="tea-compare">
+<div class="tea-split">
+<img fetchpriority="low" loading="lazy" decoding="async" width="1472" height="828" data-src="../cases/winter-tea/after.webp" alt="In the final shot, both paws are visible. One has just landed beside the mug as the other begins to lift."><noscript><img loading="lazy" decoding="async" width="1472" height="828" src="../cases/winter-tea/after.webp" alt="In the final shot, both paws are visible. One has just landed beside the mug as the other begins to lift."></noscript>
+<img fetchpriority="low" class="tea-old" loading="lazy" decoding="async" width="1472" height="828" data-src="../cases/winter-tea/before.webp" alt="In the same frame from the fourth pass, the sleeve hides the paw closest to the camera."><noscript><img class="tea-old" loading="lazy" decoding="async" width="1472" height="828" src="../cases/winter-tea/before.webp" alt="In the same frame from the fourth pass, the sleeve hides the paw closest to the camera."></noscript>
+<span class="tea-divider" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M17 16l-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+<input type="range" class="tea-wipe" min="0" max="100" value="39" aria-label="Compare the fourth pass with the final shot" hidden>
+</div>
+<figcaption><span>Pass four</span><span class="tea-prompt" hidden>Drag to compare</span><span>Final</span></figcaption>
+</figure>
+</div>
+</section>
+
+<section id="motion" class="tea-study" aria-labelledby="tea-study-title">
+<div class="tea-intertitle"><h3 id="tea-study-title">One step, <br>two shots.</h3>
+</div>
+<div class="tea-copy">
+<p>The paw starts to reach for the mug in the overhead shot. I cut to the fireside angle while it’s still in the air. Five frames later, it touches the blanket.</p>
+<div class="tea-stops" role="group" aria-label="Jump to a key pose" hidden>
+<button type="button" data-frame="188">Overhead<span>Reach</span></button>
+<button type="button" data-frame="189">Cut<span>Midair</span></button>
+<button type="button" data-frame="194">+5 frames<span>Contact</span></button>
+<button type="button" data-frame="206">+0.5 s<span>Follow</span></button>
+</div>
+<p class="tea-fine">I put this 24 fps pencil test together after the film, using the original drawings. The paw traced in blue lands first. The one in red follows half a second later.</p>
+</div>
+<figure class="tea-player" data-film="../cases/winter-tea/motion.mp4?v=288299f7533e" data-compact="../cases/winter-tea/motion-small.mp4?v=875b7c2c42eb">
+<div class="tea-level">
+<div class="tea-views" role="group" aria-label="Compare the same frame in the pencil test and the finished film" hidden>
+<button type="button" data-pass="rough" aria-pressed="true">Pencil test</button>
+<button type="button" data-pass="final" aria-pressed="false">Final</button>
+<button type="button" data-pass="both" aria-pressed="false" hidden>Split view</button>
+</div>
+<button type="button" class="tea-restart" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></svg>Restart</button>
+</div>
+<div class="tea-stage">
+<picture>
+<source media="(max-width: 520px)" data-srcset="../cases/winter-tea/poses-small.webp">
+<img fetchpriority="low" width="2880" height="3240" loading="lazy" decoding="async" data-src="../cases/winter-tea/poses.webp" alt="Last frame of the overhead shot. Rilakkuma leans in from the right, one paw suspended beside the mug.">
+</picture><noscript><picture>
+<source media="(max-width: 520px)" srcset="../cases/winter-tea/poses-small.webp">
+<img width="2880" height="3240" loading="lazy" decoding="async" src="../cases/winter-tea/poses.webp" alt="Last frame of the overhead shot. Rilakkuma leans in from the right, one paw suspended beside the mug.">
+</picture></noscript>
+<canvas class="tea-blend" aria-hidden="true" hidden></canvas>
+<button class="tea-screen" type="button" aria-label="Play pencil test" hidden></button>
+<div class="tea-seam" hidden>
+<span aria-hidden="true"><svg viewBox="0 0 32 22"><path d="M12 6l-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+<input type="range" class="tea-slice" min="6" max="94" value="50" aria-label="Drag to compare the pencil test and the finished frame">
+</div>
+</div>
+<div class="tea-transport" hidden>
+<button class="tea-toggle" type="button" aria-label="Play pencil test">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tea-play" d="M6 4l14 8-14 8Z"/><path class="tea-pause" d="M5.5 4h4.5v16H5.5zM14 4h4.5v16H14z"/></svg>
+</button>
+<input class="tea-scrub" type="range" min="0" max="354" step="1" value="188" aria-label="Scrub through the animation frame by frame">
+<button type="button" class="tea-prev" aria-label="Previous frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7Z"/></svg></button>
+<span class="tea-counter">189 / 355</span>
+<button type="button" class="tea-next" aria-label="Next frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button>
+</div>
+<div class="tea-shots" role="group" aria-label="Jump to a shot" hidden>
+<button type="button" data-start="0" data-pose="28"><img fetchpriority="low" width="544" height="306" loading="lazy" decoding="async" data-src="../cases/winter-tea/shot-1.webp" alt=""><noscript><img width="544" height="306" loading="lazy" decoding="async" src="../cases/winter-tea/shot-1.webp" alt=""></noscript><span>Snowfall</span></button>
+<button type="button" data-start="53" data-pose="72"><img fetchpriority="low" width="544" height="306" loading="lazy" decoding="async" data-src="../cases/winter-tea/shot-2.webp" alt=""><noscript><img width="544" height="306" loading="lazy" decoding="async" src="../cases/winter-tea/shot-2.webp" alt=""></noscript><span>Shiver</span></button>
+<button type="button" data-start="143" data-pose="171" aria-pressed="true"><img fetchpriority="low" width="544" height="306" loading="lazy" decoding="async" data-src="../cases/winter-tea/shot-3.webp" alt=""><noscript><img width="544" height="306" loading="lazy" decoding="async" src="../cases/winter-tea/shot-3.webp" alt=""></noscript><span>Reach</span></button>
+<button type="button" data-start="189" data-pose="226"><img fetchpriority="low" width="544" height="306" loading="lazy" decoding="async" data-src="../cases/winter-tea/shot-4.webp" alt=""><noscript><img width="544" height="306" loading="lazy" decoding="async" src="../cases/winter-tea/shot-4.webp" alt=""></noscript><span>Sniff</span></button>
+<button type="button" data-start="286" data-pose="321"><img fetchpriority="low" width="544" height="306" loading="lazy" decoding="async" data-src="../cases/winter-tea/shot-5.webp" alt=""><noscript><img width="544" height="306" loading="lazy" decoding="async" src="../cases/winter-tea/shot-5.webp" alt=""></noscript><span>Sleep</span></button>
+</div>
+<figcaption class="tea-status" role="status"></figcaption>
+</figure>
+</section>
+<section id="afterword" class="tea-afterword" aria-labelledby="afterword-title">
+<img fetchpriority="low" width="1920" height="1080" data-src="../work-winter-tea.webp" alt="Rilakkuma sleeps beside the hot tea, head resting on both paws." loading="lazy" decoding="async"><noscript><img width="1920" height="1080" src="../work-winter-tea.webp" alt="Rilakkuma sleeps beside the hot tea, head resting on both paws." loading="lazy" decoding="async"></noscript>
+<div>
+<h3 id="afterword-title">Afterword</h3>
+<p>For most of the videos I made this past year, I used AI to generate the footage. Looking back, even my favorites have a little of that telltale AI look.</p>
+<p>When GPT 6.3 came out, I started learning how to use it to animate one frame at a time. <span><i>Winter Tea</i> was my first attempt.</span></p>
+</div>
+<div class="tea-end">
+<p>I hope you made it this far before you realized I used AI for this one, too.</p>
+<a href="#film">Back to the film <span aria-hidden="true">↑</span></a>
+</div>
+</section>
+</article>
+<footer>© 2026 Tang Jian</footer>
+</main>
+<script>
+
+// A saved URL and back/forward history can reopen a full page from an earlier
+// release. Revalidate just the page fingerprints, never poll or interrupt a film.
+function watchRelease(){
+ if(!['http:','https:'].includes(location.protocol))return
+ const opened=new URL(location.href),version=document.body.dataset.revision
+ const file=opened.pathname.split('/').pop()||'index.html'
+ const valid=value=>typeof value==='string'&&/^[0-9a-f]{12}$/.test(value)
+ const attempted=opened.searchParams.get('rev')
+ if(valid(attempted)){
+  opened.searchParams.delete('rev')
+  try{history.replaceState(history.state,'',opened.href)}catch{}
+ }
+ let busy=false
+ async function check(){
+  if(busy||document.hidden||navigator.onLine===false)return
+  busy=true
+  try{
+   const response=await fetch('revisions.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+   if(!response.ok)return
+   const next=(await response.json())[file]
+   // Avoid bouncing between two releases while the CDN is switching over.
+   if(!valid(next)||next===version||next===attempted||document.hidden)return
+   if([...document.querySelectorAll('video')].some(v=>!v.paused&&!v.ended))return
+   const fresh=new URL(location.href)
+   fresh.searchParams.set('rev',next)
+   location.replace(fresh.href)
+  }catch{
+   // The cached document remains usable offline.
+  }finally{busy=false}
+ }
+ window.addEventListener('pageshow',event=>{
+  const nav=window.performance?.getEntriesByType?.('navigation')?.[0]
+  if(event.persisted||!nav||!nav.transferSize||nav.type==='back_forward')check()
+ })
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
+ window.addEventListener('online',check)
+}
+watchRelease()
 
 // Keep the first view a still. Even switching passes works before downloading the movie.
 ;(()=>{
@@ -1286,7 +1482,7 @@ bar.hidden=false
  }
  // The two source images share a single exposure sheet and, in motion,
  // a single video clock. Blit both crops together to avoid one-frame drift
- // or a second decoder. Don't read back, re-encode or preload the film.
+ // or a second decoder. Keep the sheet in view until playback or a seek.
  const divider=$('.tea-seam'),slice=$('.tea-slice'),blend=$('.tea-blend'),views=$('.tea-views')
  const ctx=blend.getContext?.('2d'),source=$('.tea-stage img')
  let rendered,previousCut,fraction=+slice.value/100,decoding=false
@@ -1364,7 +1560,7 @@ bar.hidden=false
   if(onSheet)return
   if(!media.seeking)show(Math.min(last,Math.floor(media.currentTime*fps+.001)))
   composite()
-  if(!media.paused&&!media.ended)animation=requestAnimationFrame(follow)
+  if(!media.paused&&!media.ended&&media.readyState>=3)animation=requestAnimationFrame(follow)
  }
  function failed(){
   stage.classList.remove('busy')
@@ -1399,9 +1595,8 @@ bar.hidden=false
    window.addEventListener('pagehide',()=>media.pause())
    movie.addEventListener('play',()=>media.pause())
   }
-  stage.classList.add('busy')
-  const link=navigator.connection
-  const compact=matchMedia('(max-width: 860px)').matches||link?.saveData||link?.downlink<5
+  if(!onSheet)stage.classList.add('busy')
+  const compact=matchMedia('(max-width: 860px)').matches||delivery?.rate()<7
   media.src=compact?panel.dataset.compact:panel.dataset.film
   media.load()
  }
@@ -1449,6 +1644,7 @@ bar.hidden=false
  buttons()
  for(const el of [screen,restart,$('.tea-views'),$('.tea-transport'),$('.tea-shots'),$('.tea-stops')])el.hidden=false
  $('#notes').classList.add('ready')
+ nearStudy(stage,prepare)
 })()
 
 function winterScenes({scene,detail,set,part,clamp,remember}){
@@ -2077,6 +2273,48 @@ function winterScenes({scene,detail,set,part,clamp,remember}){
  layout()
 })()
 
+// The notes retain their intrinsic dimensions. Give the film the connection
+// first, then let native lazy loading and the chapter observer take over.
+;(()=>{
+ const plates=all('#notes img[data-src]')
+ if(!plates.length)return
+ let timer
+ const deep=()=>location.hash&&location.hash!=='#film'
+ function release(){
+  clearTimeout(timer)
+  window.removeEventListener('scroll',scroll)
+  window.removeEventListener('hashchange',jump)
+  movie.removeEventListener('progress',ahead)
+  movie.removeEventListener('ended',release)
+  movie.removeEventListener('error',release)
+  for(const source of all('#notes source[data-srcset]'))source.srcset=source.dataset.srcset
+  for(const img of plates){
+   // A sound comparison may already have changed the still.
+   if(!img.hasAttribute('src'))img.src=img.dataset.src
+  }
+ }
+ function jump(){if(deep())release()}
+ function scroll(){if(scrollY>16)release()}
+ function ahead(){
+  const b=movie.buffered
+  if(!b.length||delivery?.save)return
+  const end=b.end(0)
+  if(end>=movie.duration-.1||end-movie.currentTime>6)release()
+ }
+ function check(){
+  if(delivery?.save)return
+  if(movie.paused||movie.ended)release()
+  else timer=setTimeout(check,1500)
+ }
+ if(deep()||scrollY>16||delivery?.local||$('#notes').getBoundingClientRect().top<innerHeight-240)return release()
+ window.addEventListener('scroll',scroll,{passive:true})
+ window.addEventListener('hashchange',jump)
+ movie.addEventListener('progress',ahead)
+ movie.addEventListener('ended',release)
+ movie.addEventListener('error',release)
+ timer=setTimeout(check,delivery?.rate()>3?1150:2800)
+})()
+
 // The links are real, localized documents even with JavaScript disabled.
 // Pass reading position and the visitor's choices only to the adjacent page.
 ;(()=>{
@@ -2162,10 +2400,11 @@ function winterScenes({scene,detail,set,part,clamp,remember}){
  const film=$('.screening video')
  if(film){
   film.muted=!!state.muted
-  if(state.position>0){
-   film.preload='metadata'
+  if(state.position>0)Promise.resolve(printReady).then(()=>{
+   if(!film.paused||film.currentTime||film.seeking)return
+   if(film.preload==='none')film.preload='metadata'
    film.currentTime=state.position
-  }
+  })
  }
  window.dispatchEvent(new CustomEvent('restorechapter',{detail:state}))
  if(state.read||state.end)requestAnimationFrame(()=>{

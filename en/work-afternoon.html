@@ -296,7 +296,11 @@ main>.film{display:grid;flex:1;align-content:center;grid-template-columns:minmax
 .transport svg{width:23px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .playback svg{fill:currentColor;stroke:none}
 .transport time{color:var(--muted)}
-.transport input{--progress:0%;appearance:none;cursor:pointer;height:44px;width:0;min-width:20px;flex:1;margin:0;background:linear-gradient(to right,var(--accent) var(--progress),var(--line) var(--progress)) center/100% 2px no-repeat}
+.transport input{--progress:0%;--buffer:0%;appearance:none;cursor:pointer;height:44px;width:0;min-width:20px;flex:1;margin:0;background:linear-gradient(to right,var(--accent) var(--progress),var(--muted) var(--progress) var(--buffer),var(--line) var(--buffer)) center/100% 2px no-repeat}
+@media(prefers-reduced-motion:no-preference){
+ .playback.waiting.playing svg{animation:film-wait 800ms 350ms ease-in-out infinite alternate}
+ @keyframes film-wait{to{opacity:.32}}
+}
 .transport input::-webkit-slider-thumb{appearance:none;height:11px;width:11px;border-radius:50%;background:var(--accent)}
 .transport input::-moz-range-thumb{height:11px;width:11px;border:0;border-radius:50%;background:var(--accent)}
 .transport :is(.pause,.silent,.shrink),.transport .playing .play,.transport .muted .audible,.screening:fullscreen .expand{display:none}
@@ -754,8 +758,9 @@ main>header[data-reading]>.chapter-progress{display:block;position:absolute;inse
 }
 :root:has(.af :target,.tea :target,#jasper-os :target){scroll-behavior:auto}
 </style>
+<noscript><style>#notes noscript{display:contents}#notes [data-src],#notes picture:has([data-src]){display:none!important}</style></noscript>
 </head>
-<body data-revision="2da28867c7e9" data-page="work-afternoon">
+<body data-revision="5a9cdd7fcf94" data-page="work-afternoon">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -791,7 +796,7 @@ restoreTheme()
 <div class="credits">2026　/　LINE FRIENDS fan animation</div>
 </div>
 <figure class="screening" aria-label="Half a Beat Late">
-<video controls playsinline preload="none" poster="../work-afternoon.poster.webp?v=277c2919ee93" src="../work-afternoon.mp4" aria-label="Half a Beat Late" aria-describedby="synopsis"></video>
+<video controls playsinline preload="none" poster="../work-afternoon.poster.webp?v=277c2919ee93" src="../work-afternoon-720.mp4?v=7c457824c115" aria-label="Half a Beat Late" aria-describedby="synopsis"></video>
 <div class="transport" hidden>
 <button class="playback" type="button" aria-label="Play film">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 4l14 8-14 8Z"/><path class="pause" d="M5.5 4h4.5v16H5.5zM14 4h4.5v16H14z"/></svg>
@@ -812,163 +817,7 @@ restoreTheme()
 <div class="film-note"><p>The only one getting any work done is the robot vacuum.</p><a class="study-jump" href="#notes">Production notes <span aria-hidden="true">↓</span></a></div>
 </article>
 
-<article class="af" id="notes" aria-labelledby="notes-title">
-<div class="af-key"><h2 id="notes-title">Production notes</h2><span>Half a Beat Late　/　Tang Jian</span></div>
-<div class="chapter-keys">
-<a href="#poses"><i>01</i>Sally’s half second</a><a href="#room"><i>02</i>Room</a>
-<a href="#cuts"><i>03</i>Shots</a><a href="#sound"><i>04</i>Sound</a>
-</div>
-<section class="af-acting" id="poses" aria-labelledby="af-poses">
-<div class="af-cue">
-<div class="af-easel">
-<div class="af-topline"><h3 id="af-poses">Half a second before she blinks.</h3><span>24 fps<i class="af-hold" aria-hidden="true">0.5 s</i></span></div>
-<div class="af-print">
-<img class="af-parts" hidden alt="" decoding="async" src="../cases/afternoon/ride-parts.webp">
-<div class="af-light" aria-hidden="true"><div class="af-sun"></div></div>
-<div class="af-frame" aria-hidden="true" hidden><span></span><b></b></div>
-<div class="af-cels" role="group" aria-label="Five poses for Sally">
-<figure><img width="760" height="800" alt="" loading="lazy" decoding="async" src="../cases/afternoon/ride-375.webp"><figcaption><span>Approach</span><i>376</i></figcaption></figure>
-<figure><img width="760" height="800" alt="" loading="lazy" decoding="async" src="../cases/afternoon/ride-386.webp"><figcaption><span>Wobble</span><i>387</i></figcaption></figure>
-<figure><img width="760" height="800" alt="" loading="lazy" decoding="async" src="../cases/afternoon/ride-400.webp"><figcaption><span>Glasses settle</span><i>401</i></figcaption></figure>
-<figure><img width="760" height="800" alt="" loading="lazy" decoding="async" src="../cases/afternoon/ride-412.webp"><figcaption><span>Blink</span><i>413</i></figcaption></figure>
-<figure><img width="760" height="800" alt="" loading="lazy" decoding="async" src="../cases/afternoon/ride-425.webp"><figcaption><span>Steady</span><i>426</i></figcaption></figure>
-</div>
-</div>
-<div class="af-timing" hidden>
-<div class="af-steps" role="group" aria-label="Five poses for Sally"></div>
-<div class="af-switch">
-<button type="button" class="af-onion" aria-pressed="false"><svg viewBox="0 0 25 20" aria-hidden="true"><circle cx="9" cy="10" r="7.5"/><circle cx="16" cy="10" r="7.5"/></svg>Onion skin</button>
-<button type="button" class="af-all" aria-pressed="false"><svg viewBox="0 0 25 20" aria-hidden="true"><path d="M1 4h6v12H1zM9.5 4h6v12h-6zM18 4h6v12h-6z"/></svg>All poses</button>
-</div>
-</div>
-</div>
-</div>
-<div class="af-read"><p>You only get to see Sally’s eyes once the glasses are halfway down. When the frames settle, I hold that wide-eyed look for twelve frames before she blinks. The vacuum keeps going.</p><p class="af-caption">I lifted Sally and the vacuum out of the scene and lined up the poses using the base of the vacuum.</p></div>
-</section>
-<section class="af-stack" id="room" aria-labelledby="af-assembly">
-<div class="af-copy">
-<h3 id="af-assembly">One room in 33 layers.</h3>
-<p>In the wide shot, the glass is back on its coaster and Cony’s a page further along. My favorite detail is the one you can barely see at this size. Sally’s sunglasses are still halfway down her face.</p>
-</div>
-<div class="af-explode" id="layers">
-<figure aria-label="The final shot">
-<div class="af-board">
-<div class="af-planes" role="img" aria-label="A bay beyond the window, Cony on the sofa, the fan, Brown at the coffee table and Sally crossing the rug.">
-<div style="--plane:-2"><img width="1080" height="1920" src="../cases/afternoon/room.webp" alt="" loading="lazy" decoding="async"><span>Room <i>10</i></span></div>
-<div style="--plane:-1"><img width="1080" height="1920" src="../cases/afternoon/cony.webp" alt="" loading="lazy" decoding="async"><span>Cony <i>07</i></span></div>
-<div style="--plane:0"><img width="1080" height="1920" src="../cases/afternoon/fan.webp" alt="" loading="lazy" decoding="async"><span>Fan <i>05</i></span></div>
-<div style="--plane:1"><img width="1080" height="1920" src="../cases/afternoon/brown.webp" alt="" loading="lazy" decoding="async"><span>Brown <i>05</i></span></div>
-<div style="--plane:2"><img width="1080" height="1920" src="../cases/afternoon/sally.webp" alt="" loading="lazy" decoding="async"><span>Sally <i>06</i></span></div>
-</div>
-<div class="af-range" hidden>
-<button type="button" data-stack="0">Together</button>
-<input id="af-spread" type="range" min="0" max="100" value="100" aria-label="Drag to separate the artwork into layers">
-<button type="button" data-stack="100">Apart</button>
-</div>
-</div>
-<figcaption class="af-meta"><span class="af-drag">Drag the artwork sideways</span><span>Frame 467　/　33 original layers in five groups</span></figcaption>
-</figure>
-</div>
-</section>
-<section class="af-sequence" id="cuts" aria-labelledby="af-intro">
-<h3 id="af-intro">An afternoon<br>to themselves.</h3>
-<div class="af-essay">
-<p>I saved the wide shot for last. At first, a single glass of iced coffee fills the screen. When Brown puts it down, I cut to the fan and follow the breeze to the magazine in Cony’s lap.</p><p>It’s only when Sally rides by on the robot vacuum that you see how close they’ve been all along. Brown can watch her go by without even turning his head.</p>
-</div>
-<div class="af-reel">
-<div class="af-pin">
-<div class="af-meta"><span>Eight shots</span><span hidden id="af-start">Select a frame to play from that shot</span></div>
-<ol class="af-strip" aria-label="Eight shots">
-<li><a href="#film" data-cut="0"><img src="../cases/afternoon/cut-1.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><span><i>01</i>Lift</span></a></li>
-<li><a href="#film" data-cut="24"><img src="../cases/afternoon/cut-2.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><span><i>02</i>Sip</span></a></li>
-<li><a href="#film" data-cut="136"><img src="../cases/afternoon/cut-3.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><span><i>03</i>Set down</span></a></li>
-<li><a href="#film" data-cut="166"><img src="../cases/afternoon/cut-4.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><span><i>04</i>Breeze</span></a></li>
-<li><a href="#film" data-cut="194"><img src="../cases/afternoon/cut-5.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><span><i>05</i>Page turn</span></a></li>
-<li><a href="#film" data-cut="326"><img src="../cases/afternoon/cut-6.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><span><i>06</i>Crumbs</span></a></li>
-<li><a href="#film" data-cut="358"><img src="../cases/afternoon/cut-7.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><span><i>07</i>Hitch a ride</span></a></li>
-<li><a href="#film" data-cut="430"><img src="../cases/afternoon/cut-8.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><span><i>08</i>Wide shot</span></a></li>
-</ol>
-<div class="af-position" aria-hidden="true"></div>
-</div>
-</div>
-</section>
-<section class="af-sound" id="sound" aria-labelledby="af-sound-title">
-<div class="af-picture">
-<img width="576" height="1024" alt="" src="../cases/afternoon/shiver.webp" loading="lazy" decoding="async">
-</div>
-<div class="af-editor">
-<div class="af-sub"><h3 id="af-sound-title">Sound & timing</h3><span aria-hidden="true">24 fps</span></div>
-<div class="af-performers" hidden role="group" aria-label="Choose a character to see and hear the scene">
-<button type="button" data-take="0" aria-pressed="true" data-film="../cases/afternoon/ice.mp4" data-still="../cases/afternoon/shiver.webp" data-first="72" data-hold="99" data-length="64" data-peaks="27,26,24,25,27,25,25,24,24,23,24,23,22,23,22,22,22,21,20,19,20,21,20,19,18,17,17,16,15,15,14,14,13,12,11,11,10,10,9,9,8,7,7,6,5,5,4,3,3,2,2,2,1,2,2,2,2,2,2,2,2,2,2,3,3,9,9,8,21,9,27,36,40,13,11,24,9,6,7,41,17,7,6,4,6,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,2,2,2,2,2,3,5,5,6,7,6,6,5,10,35,41,36,40,39,38,37,37,34,35,36,34,32,31,29,30,27,27,26,26,25,24,24,23,23,23,22,22,21,21,20,19,19,18,18,17,10">Brown</button>
-<button type="button" data-take="1" aria-pressed="false" data-film="../cases/afternoon/page.mp4" data-still="../cases/afternoon/cut-5.webp" data-first="252" data-hold="286" data-length="74" data-peaks="25,23,27,28,26,23,23,24,23,24,23,21,20,17,14,13,13,13,14,15,15,17,14,36,30,24,25,23,21,20,17,17,18,16,15,15,14,14,14,17,19,16,24,24,32,33,31,33,36,38,30,25,21,23,24,26,28,26,25,24,23,23,23,21,20,19,17,16,15,14,14,13,12,15,14,29,32,41,14,21,11,37,25,13,10,6,6,6,8,10,7,7,9,12,15,12,14,12,10,11,14,13,14,12,12,11,8,5,5,6,7,6,6,5,5,4,4,4,3,3,4,4,5,4,4,3,4,6,5,5,5,9,5,4,6,7,5,5,5,4,5,6,5,6,5,5,7,5,5,5,5,5,5,5,9,8,8,9,7,5,6,7,5,3">Cony</button>
-<button type="button" data-take="2" aria-pressed="false" data-film="../cases/afternoon/glasses.mp4" data-still="../cases/afternoon/cut-7.webp" data-first="358" data-hold="402" data-length="72" data-peaks="27,29,27,28,29,22,19,18,14,13,14,13,15,16,17,18,18,18,17,18,18,14,11,8,9,11,10,11,8,13,7,6,8,8,9,9,11,11,12,6,4,7,7,9,8,5,5,8,19,37,16,14,14,7,7,8,6,7,6,8,10,9,5,8,7,9,8,6,7,10,10,8,6,6,5,7,8,7,6,6,8,14,11,24,38,41,36,37,32,32,33,41,34,35,35,33,29,33,32,31,27,28,30,29,33,32,30,21,23,23,28,29,25,17,19,17,15,12,14,11,11,9,9,9,7,9,7,7,16,7,10,14,6,5,7,5,6,4,4,9,7,6,7,16,12,12,18,29,20,7,7,6,6,11,9,9,6,8,9,7,5,5,4,2">Sally</button>
-</div>
-<div class="af-text" aria-live="polite">
-<div><h4>The chill kicks in a beat late.</h4><p>Brown’s let go of the straw, but he’s still holding the glass. I let the guitar drop out here. When his shoulders twitch, you can hear the ice knock against the glass.</p></div>
-<div><h4>The breeze turns the page for her.</h4><p>The breeze catches Cony’s ears first. She closes her eyes to enjoy it. A corner of the page lifts and she opens them again. I saved the crispest rustle for the moment the page slips over the spine.</p></div>
-<div><h4>The sunglasses lag behind.</h4><p>The front wheels hit the rug. Sally wobbles, then her sunglasses slip. The two little clicks are only a moment apart. One comes from the floor, the other from her face.</p></div>
-</div>
-<div class="af-transport" hidden>
-<button type="button" class="af-listen" aria-label="Play clip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8Z"/><path d="M5.5 4h4.5v16H5.5zM14 4h4.5v16H14z"/></svg></button>
-<div class="af-track">
-<svg viewBox="0 0 492 84" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="af-progress"><stop stop-color="currentColor"/><stop offset="0" stop-color="currentColor" stop-opacity=".29"/></linearGradient></defs><path fill="none" stroke="url(#af-progress)" stroke-width="2"/></svg>
-<input type="range" min="0" max="63" value="0" aria-label="Drag the waveform to scrub">
-</div>
-<output class="af-time" aria-live="off">0:00</output>
-</div>
-<div class="af-listen-note" hidden><span>Play clip</span><span>Drag the waveform to scrub</span></div>
-<p class="af-error" role="status" hidden>The clip couldn’t load. Press play to try again.</p>
-</div>
-</section>
-<section class="af-close" aria-labelledby="af-clock">
-<img width="122" height="122" alt="" src="../cases/afternoon/clock.webp" loading="lazy" decoding="async">
-<h3 id="af-clock">The clock, at least, is right on time.</h3>
-<a href="#film">Back to the film <span aria-hidden="true">↑</span></a>
-</section>
-</article>
-<footer>© 2026 Tang Jian</footer>
-</main>
-<script>
-const english=true;
-// A saved URL and back/forward history can reopen a full page from an earlier
-// release. Revalidate just the page fingerprints, never poll or interrupt a film.
-function watchRelease(){
- if(!['http:','https:'].includes(location.protocol))return
- const opened=new URL(location.href),version=document.body.dataset.revision
- const file=opened.pathname.split('/').pop()||'index.html'
- const valid=value=>typeof value==='string'&&/^[0-9a-f]{12}$/.test(value)
- const attempted=opened.searchParams.get('rev')
- if(valid(attempted)){
-  opened.searchParams.delete('rev')
-  try{history.replaceState(history.state,'',opened.href)}catch{}
- }
- let busy=false
- async function check(){
-  if(busy||document.hidden||navigator.onLine===false)return
-  busy=true
-  try{
-   const response=await fetch('revisions.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
-   if(!response.ok)return
-   const next=(await response.json())[file]
-   // Avoid bouncing between two releases while the CDN is switching over.
-   if(!valid(next)||next===version||next===attempted||document.hidden)return
-   if([...document.querySelectorAll('video')].some(v=>!v.paused&&!v.ended))return
-   const fresh=new URL(location.href)
-   fresh.searchParams.set('rev',next)
-   location.replace(fresh.href)
-  }catch{
-   // The cached document remains usable offline.
-  }finally{busy=false}
- }
- window.addEventListener('pageshow',event=>{
-  const nav=window.performance?.getEntriesByType?.('navigation')?.[0]
-  if(event.persisted||!nav||!nav.transferSize||nav.type==='back_forward')check()
- })
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
- window.addEventListener('online',check)
-}
-watchRelease()
-
+<script>const english=true;const films={"work-afternoon":{"cover":"work-afternoon.webp","poster":"work-afternoon.poster.webp?v=277c2919ee93","files":[["work-afternoon-360.mp4?v=1ac5f84b2212",532241],["work-afternoon-540.mp4?v=6da3921e8a55",1232186],["work-afternoon-720.mp4?v=7c457824c115",2242229],["work-afternoon-1080.mp4?v=ead8af7ca03a",4146556],["work-afternoon.mp4?v=de58b727190c",10063403]]}};
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 
 // Pointer capture still lets WebKit start a text selection on a drag.
@@ -1080,12 +929,157 @@ window.addEventListener('pageshow',event=>{
  syncThemeButton()
 })
 
+// Pick a complete, seekable print before playback. The MP4 index is at the
+// front of every file. A connection hint is a ceiling, not a speed test.
+function filmTier(mbps){
+ return mbps<.68?0:mbps<1.42?1:mbps<3.3?2:mbps<8?3:4
+}
+const delivery=(()=>{
+ if(!['http:','https:','file:'].includes(location.protocol))return null
+ const local=location.protocol==='file:',root=new URL(english?'../':'./',location.href)
+ const url=path=>new URL(path,root).href
+ const connection=navigator.connection,save=!!connection?.saveData
+ function rate(){
+  if(local)return Infinity
+  const nav=performance.getEntriesByType?.('navigation')[0]
+  let speed=connection?.downlink||0
+  const cap=value=>{speed=speed?Math.min(speed,value):value}
+  if(save||/2g/.test(connection?.effectiveType))cap(.5)
+  else if(connection?.effectiveType==='3g')cap(1.3)
+  // WebKit may have no connection API. Use same-site transfers and ignore
+  // cache hits, tiny responses and the server's time to first byte.
+  if(nav?.transferSize&&nav.encodedBodySize>12000){
+   const ms=nav.responseEnd-nav.responseStart
+   if(ms>120)cap(nav.encodedBodySize*.008/ms)
+  }
+  // Fresh browsers often report a conservative default. Once a cover has
+  // actually arrived, prefer the measured rate over that default.
+  const cover=performance.getEntriesByType?.('resource').find(r=>
+   r.initiatorType==='img'&&r.transferSize>95000&&r.encodedBodySize>95000&&r.responseEnd>r.responseStart)
+  if(cover&&!save&&(!connection||connection.effectiveType==='4g')){
+   const sample=cover.encodedBodySize*.008/Math.max(90,cover.responseEnd-cover.responseStart)
+   if(sample>3.5)speed=Math.max(speed,sample*.8)
+   else if(!speed)speed=sample
+  }
+  if(!speed&&nav?.responseStart>900)cap(1.3)
+  return speed||2.2
+ }
+ const tier=files=>Math.min(files.length-1,filmTier(rate()))
+ // Only completed, versioned MP4s go here. Normal HTTP caching handles HTML
+ // and art. Nothing intercepts navigations or the site's revision check.
+ function access(action,write=false){
+  return new Promise((resolve,reject)=>{
+   const open=indexedDB.open('tj-films',1)
+   open.onupgradeneeded=()=>open.result.createObjectStore('prints')
+   open.onerror=open.onblocked=()=>reject()
+   open.onsuccess=()=>{
+    const db=open.result
+    try{
+     const tx=db.transaction('prints',write?'readwrite':'readonly')
+     const request=action(tx.objectStore('prints'))
+     tx.oncomplete=()=>resolve(request.result)
+     tx.onabort=()=>reject()
+    }catch(error){reject(error)}
+    finally{db.close()}
+   }
+  })
+ }
+ const keys=()=>access(store=>store.getAllKeys())
+ async function ready(files){
+  const saved=await keys()
+  const hit=files.slice().reverse().find(([file])=>saved.includes(file))
+  if(!hit)return
+  const [file,bytes]=hit
+  // Private WebKit contexts can persist bytes across pages but reject Blobs.
+  const data=await access(store=>store.get(file))
+  if(data?.byteLength===bytes)return new Blob([data],{type:'video/mp4'})
+  await access(store=>store.delete(file),true)
+ }
+ return {local,save,url,rate,tier,access,keys,ready}
+})()
+
 // Keep native controls when scripting is unavailable. The enhanced controls
 // live below the picture so the artwork remains visible even while paused.
 const screenBox=$('.screening'),movie=$('video'),bar=$('.transport')
 const playback=$('.playback'),audioToggle=$('.volume'),expand=$('.fullscreen')
 const seek=$('.transport input'),elapsed=$('.elapsed'),problem=$('.film-error')
 const stamp=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+// A cached film is complete, so it can seek locally. Never wait for a
+// speculative download or switch sources under an early click / chapter jump.
+function preparePrint(){
+ if(!delivery)return
+ const {local,save,url,tier,ready}=delivery
+ const {files}=films[document.body.dataset.page]
+ let level=tier(files),blob,claimed=false,stall,retried=false
+ const direct=()=>url(files[level][0])
+ if(movie.src!==direct())movie.src=direct()
+ const show=()=>{
+  if(!document.hidden&&!save&&(!location.hash||location.hash==='#film'))movie.preload='auto'
+ }
+ function claim(){claimed=true}
+ movie.addEventListener('play',claim)
+ movie.addEventListener('seeking',claim)
+ seek.addEventListener('input',claim)
+ // The HTML transfer can finish after this script. Correct a wildly
+ // optimistic estimate before the first frame, never during a user action.
+ document.addEventListener('DOMContentLoaded',()=>{
+  if(local||claimed||blob||movie.currentTime||movie.readyState>=2||!movie.paused)return
+  const measured=tier(files)
+  // Even the next size up can exceed an exceptionally narrow connection.
+  if(level>=measured+2||measured===0&&level>0){
+   level=measured
+   movie.src=direct()
+  }
+ },{once:true})
+ // Bound the cache lookup. Safari can disable storage in restricted views.
+ async function start(){
+  if(!local){
+   let timer
+   try{
+    const hit=await Promise.race([ready(files),new Promise(resolve=>{timer=setTimeout(resolve,90)})])
+    if(hit&&!claimed&&movie.paused&&!movie.currentTime&&!movie.seeking&&movie.networkState!==movie.NETWORK_LOADING){
+     blob=URL.createObjectURL(hit)
+     movie.src=blob
+    }
+   }catch{}finally{clearTimeout(timer)}
+  }
+  show()
+ }
+ function clear(){clearTimeout(stall)}
+ function replace(next,at,resume){
+  level=next
+  problem.hidden=true
+  movie.src=direct()
+  if(at)movie.currentTime=at
+  if(resume)startFilm()
+ }
+ function recover(){
+  if(movie.paused||movie.ended||movie.seeking||movie.readyState>=3||blob||level===0||document.hidden)return
+  const at=movie.currentTime
+  replace(Math.min(level-1,tier(files),at>0?1:2),at,true)
+ }
+ movie.addEventListener('waiting',()=>{
+  clear()
+  // Preserve intentional scrubs. A sustained underrun can happen even
+  // after a fast entry, e.g. moving from Wi-Fi onto a cellular connection.
+  if(!movie.seeking&&!movie.paused&&level&&!blob&&!local)
+   stall=setTimeout(recover,movie.currentTime>0?900:3000)
+ })
+ for(const type of ['playing','pause','ended','error','seeking','emptied'])movie.addEventListener(type,clear)
+ movie.addEventListener('error',()=>{
+  if(retried||local||!movie.error||!blob&&files.length<=1)return
+  retried=true
+  const next=blob?level:level?level-1:1
+  if(blob){URL.revokeObjectURL(blob);blob=null}
+  replace(next,movie.currentTime,!movie.paused)
+ })
+ window.addEventListener('pagehide',e=>{
+  clear()
+  if(blob&&!e.persisted)URL.revokeObjectURL(blob)
+ })
+ document.addEventListener('visibilitychange',show)
+ return start()
+}
 function reflect(button,key,on,label){
  button.classList.toggle(key,on)
  button.setAttribute('aria-label',label)
@@ -1109,18 +1103,28 @@ function showProgress(){
   seek.setAttribute('aria-valuetext',english?second+' of '+Math.round(seek.max)+' seconds':second+' 秒，共 '+Math.round(seek.max)+' 秒')
  }
 }
-// Keep the playhead smooth on short films. Only animate while playing.
+// Only redraw the playhead when the film is actually advancing.
 let ticker
 function followFilm(){
  showProgress()
- if(!movie.paused&&!movie.ended)ticker=requestAnimationFrame(followFilm)
+ if(!movie.paused&&!movie.ended&&movie.readyState>=3)ticker=requestAnimationFrame(followFilm)
 }
-async function toggleFilm(){
- if(!movie.paused){movie.pause();return}
+function buffered(){
+ const spans=movie.buffered
+ let end=0
+ for(let i=0;i<spans.length;i++)if(spans.start(i)<=movie.currentTime+.05&&spans.end(i)>=movie.currentTime)end=spans.end(i)
+ seek.style.setProperty('--buffer',Math.min(100,100*end/seek.max)+'%')
+}
+async function startFilm(){
+ const source=movie.src
  problem.hidden=true
  if(movie.error)movie.load()
  try{await movie.play()}
- catch(error){if(error.name!=='AbortError')problem.hidden=false}
+ catch(error){if(error.name!=='AbortError'&&source===movie.src)problem.hidden=false}
+}
+function toggleFilm(){
+ if(!movie.paused){movie.pause();return}
+ return startFilm()
 }
 playback.onclick=toggleFilm
 movie.onclick=()=>{
@@ -1138,10 +1142,20 @@ movie.onloadedmetadata=()=>{
  showProgress()
 }
 movie.ontimeupdate=showProgress
-movie.onseeked=showPlayback
+movie.onprogress=movie.onemptied=buffered
+movie.onseeked=()=>{showPlayback();buffered()}
 movie.onplay=movie.onpause=()=>{
  cancelAnimationFrame(ticker)
  showPlayback()
+ showProgress()
+}
+movie.onwaiting=()=>{
+ cancelAnimationFrame(ticker)
+ playback.classList.toggle('waiting',!movie.paused)
+}
+movie.onplaying=()=>{
+ cancelAnimationFrame(ticker)
+ playback.classList.toggle('waiting',false)
  followFilm()
 }
 movie.onended=()=>{showPlayback();showProgress()}
@@ -1177,6 +1191,185 @@ showSound()
 showProgress()
 movie.controls=false
 bar.hidden=false
+const printReady=preparePrint()
+
+// A film playing up top has priority. Prime only the demonstration the
+// reader is approaching, without changing its still, controls or playhead.
+function nearStudy(element,load){
+ if(!delivery||delivery.save||!window.IntersectionObserver)return
+ let near=false
+ function check(){
+  if(!near||!movie.paused||document.hidden||navigator.connection?.saveData)return
+  observer.disconnect()
+  movie.removeEventListener('pause',check)
+  document.removeEventListener('visibilitychange',check)
+  load()
+ }
+ const observer=new IntersectionObserver(([entry])=>{
+  near=entry.isIntersecting
+  check()
+ },{rootMargin:'520px 0px'})
+ observer.observe(element)
+ movie.addEventListener('pause',check)
+ document.addEventListener('visibilitychange',check)
+}
+</script>
+<article class="af" id="notes" aria-labelledby="notes-title">
+<div class="af-key"><h2 id="notes-title">Production notes</h2><span>Half a Beat Late　/　Tang Jian</span></div>
+<div class="chapter-keys">
+<a href="#poses"><i>01</i>Sally’s half second</a><a href="#room"><i>02</i>Room</a>
+<a href="#cuts"><i>03</i>Shots</a><a href="#sound"><i>04</i>Sound</a>
+</div>
+<section class="af-acting" id="poses" aria-labelledby="af-poses">
+<div class="af-cue">
+<div class="af-easel">
+<div class="af-topline"><h3 id="af-poses">Half a second before she blinks.</h3><span>24 fps<i class="af-hold" aria-hidden="true">0.5 s</i></span></div>
+<div class="af-print">
+<img fetchpriority="low" class="af-parts" hidden alt="" decoding="async" data-src="../cases/afternoon/ride-parts.webp"><noscript><img class="af-parts" hidden alt="" decoding="async" src="../cases/afternoon/ride-parts.webp"></noscript>
+<div class="af-light" aria-hidden="true"><div class="af-sun"></div></div>
+<div class="af-frame" aria-hidden="true" hidden><span></span><b></b></div>
+<div class="af-cels" role="group" aria-label="Five poses for Sally">
+<figure><img fetchpriority="low" width="760" height="800" alt="" loading="lazy" decoding="async" data-src="../cases/afternoon/ride-375.webp"><noscript><img width="760" height="800" alt="" loading="lazy" decoding="async" src="../cases/afternoon/ride-375.webp"></noscript><figcaption><span>Approach</span><i>376</i></figcaption></figure>
+<figure><img fetchpriority="low" width="760" height="800" alt="" loading="lazy" decoding="async" data-src="../cases/afternoon/ride-386.webp"><noscript><img width="760" height="800" alt="" loading="lazy" decoding="async" src="../cases/afternoon/ride-386.webp"></noscript><figcaption><span>Wobble</span><i>387</i></figcaption></figure>
+<figure><img fetchpriority="low" width="760" height="800" alt="" loading="lazy" decoding="async" data-src="../cases/afternoon/ride-400.webp"><noscript><img width="760" height="800" alt="" loading="lazy" decoding="async" src="../cases/afternoon/ride-400.webp"></noscript><figcaption><span>Glasses settle</span><i>401</i></figcaption></figure>
+<figure><img fetchpriority="low" width="760" height="800" alt="" loading="lazy" decoding="async" data-src="../cases/afternoon/ride-412.webp"><noscript><img width="760" height="800" alt="" loading="lazy" decoding="async" src="../cases/afternoon/ride-412.webp"></noscript><figcaption><span>Blink</span><i>413</i></figcaption></figure>
+<figure><img fetchpriority="low" width="760" height="800" alt="" loading="lazy" decoding="async" data-src="../cases/afternoon/ride-425.webp"><noscript><img width="760" height="800" alt="" loading="lazy" decoding="async" src="../cases/afternoon/ride-425.webp"></noscript><figcaption><span>Steady</span><i>426</i></figcaption></figure>
+</div>
+</div>
+<div class="af-timing" hidden>
+<div class="af-steps" role="group" aria-label="Five poses for Sally"></div>
+<div class="af-switch">
+<button type="button" class="af-onion" aria-pressed="false"><svg viewBox="0 0 25 20" aria-hidden="true"><circle cx="9" cy="10" r="7.5"/><circle cx="16" cy="10" r="7.5"/></svg>Onion skin</button>
+<button type="button" class="af-all" aria-pressed="false"><svg viewBox="0 0 25 20" aria-hidden="true"><path d="M1 4h6v12H1zM9.5 4h6v12h-6zM18 4h6v12h-6z"/></svg>All poses</button>
+</div>
+</div>
+</div>
+</div>
+<div class="af-read"><p>You only get to see Sally’s eyes once the glasses are halfway down. When the frames settle, I hold that wide-eyed look for twelve frames before she blinks. The vacuum keeps going.</p><p class="af-caption">I lifted Sally and the vacuum out of the scene and lined up the poses using the base of the vacuum.</p></div>
+</section>
+<section class="af-stack" id="room" aria-labelledby="af-assembly">
+<div class="af-copy">
+<h3 id="af-assembly">One room in 33 layers.</h3>
+<p>In the wide shot, the glass is back on its coaster and Cony’s a page further along. My favorite detail is the one you can barely see at this size. Sally’s sunglasses are still halfway down her face.</p>
+</div>
+<div class="af-explode" id="layers">
+<figure aria-label="The final shot">
+<div class="af-board">
+<div class="af-planes" role="img" aria-label="A bay beyond the window, Cony on the sofa, the fan, Brown at the coffee table and Sally crossing the rug.">
+<div style="--plane:-2"><img fetchpriority="low" width="1080" height="1920" data-src="../cases/afternoon/room.webp" alt="" loading="lazy" decoding="async"><noscript><img width="1080" height="1920" src="../cases/afternoon/room.webp" alt="" loading="lazy" decoding="async"></noscript><span>Room <i>10</i></span></div>
+<div style="--plane:-1"><img fetchpriority="low" width="1080" height="1920" data-src="../cases/afternoon/cony.webp" alt="" loading="lazy" decoding="async"><noscript><img width="1080" height="1920" src="../cases/afternoon/cony.webp" alt="" loading="lazy" decoding="async"></noscript><span>Cony <i>07</i></span></div>
+<div style="--plane:0"><img fetchpriority="low" width="1080" height="1920" data-src="../cases/afternoon/fan.webp" alt="" loading="lazy" decoding="async"><noscript><img width="1080" height="1920" src="../cases/afternoon/fan.webp" alt="" loading="lazy" decoding="async"></noscript><span>Fan <i>05</i></span></div>
+<div style="--plane:1"><img fetchpriority="low" width="1080" height="1920" data-src="../cases/afternoon/brown.webp" alt="" loading="lazy" decoding="async"><noscript><img width="1080" height="1920" src="../cases/afternoon/brown.webp" alt="" loading="lazy" decoding="async"></noscript><span>Brown <i>05</i></span></div>
+<div style="--plane:2"><img fetchpriority="low" width="1080" height="1920" data-src="../cases/afternoon/sally.webp" alt="" loading="lazy" decoding="async"><noscript><img width="1080" height="1920" src="../cases/afternoon/sally.webp" alt="" loading="lazy" decoding="async"></noscript><span>Sally <i>06</i></span></div>
+</div>
+<div class="af-range" hidden>
+<button type="button" data-stack="0">Together</button>
+<input id="af-spread" type="range" min="0" max="100" value="100" aria-label="Drag to separate the artwork into layers">
+<button type="button" data-stack="100">Apart</button>
+</div>
+</div>
+<figcaption class="af-meta"><span class="af-drag">Drag the artwork sideways</span><span>Frame 467　/　33 original layers in five groups</span></figcaption>
+</figure>
+</div>
+</section>
+<section class="af-sequence" id="cuts" aria-labelledby="af-intro">
+<h3 id="af-intro">An afternoon<br>to themselves.</h3>
+<div class="af-essay">
+<p>I saved the wide shot for last. At first, a single glass of iced coffee fills the screen. When Brown puts it down, I cut to the fan and follow the breeze to the magazine in Cony’s lap.</p><p>It’s only when Sally rides by on the robot vacuum that you see how close they’ve been all along. Brown can watch her go by without even turning his head.</p>
+</div>
+<div class="af-reel">
+<div class="af-pin">
+<div class="af-meta"><span>Eight shots</span><span hidden id="af-start">Select a frame to play from that shot</span></div>
+<ol class="af-strip" aria-label="Eight shots">
+<li><a href="#film" data-cut="0"><img fetchpriority="low" data-src="../cases/afternoon/cut-1.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><noscript><img src="../cases/afternoon/cut-1.webp" alt="" width="360" height="640" loading="lazy" decoding="async"></noscript><span><i>01</i>Lift</span></a></li>
+<li><a href="#film" data-cut="24"><img fetchpriority="low" data-src="../cases/afternoon/cut-2.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><noscript><img src="../cases/afternoon/cut-2.webp" alt="" width="360" height="640" loading="lazy" decoding="async"></noscript><span><i>02</i>Sip</span></a></li>
+<li><a href="#film" data-cut="136"><img fetchpriority="low" data-src="../cases/afternoon/cut-3.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><noscript><img src="../cases/afternoon/cut-3.webp" alt="" width="360" height="640" loading="lazy" decoding="async"></noscript><span><i>03</i>Set down</span></a></li>
+<li><a href="#film" data-cut="166"><img fetchpriority="low" data-src="../cases/afternoon/cut-4.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><noscript><img src="../cases/afternoon/cut-4.webp" alt="" width="360" height="640" loading="lazy" decoding="async"></noscript><span><i>04</i>Breeze</span></a></li>
+<li><a href="#film" data-cut="194"><img fetchpriority="low" data-src="../cases/afternoon/cut-5.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><noscript><img src="../cases/afternoon/cut-5.webp" alt="" width="360" height="640" loading="lazy" decoding="async"></noscript><span><i>05</i>Page turn</span></a></li>
+<li><a href="#film" data-cut="326"><img fetchpriority="low" data-src="../cases/afternoon/cut-6.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><noscript><img src="../cases/afternoon/cut-6.webp" alt="" width="360" height="640" loading="lazy" decoding="async"></noscript><span><i>06</i>Crumbs</span></a></li>
+<li><a href="#film" data-cut="358"><img fetchpriority="low" data-src="../cases/afternoon/cut-7.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><noscript><img src="../cases/afternoon/cut-7.webp" alt="" width="360" height="640" loading="lazy" decoding="async"></noscript><span><i>07</i>Hitch a ride</span></a></li>
+<li><a href="#film" data-cut="430"><img fetchpriority="low" data-src="../cases/afternoon/cut-8.webp" alt="" width="360" height="640" loading="lazy" decoding="async"><noscript><img src="../cases/afternoon/cut-8.webp" alt="" width="360" height="640" loading="lazy" decoding="async"></noscript><span><i>08</i>Wide shot</span></a></li>
+</ol>
+<div class="af-position" aria-hidden="true"></div>
+</div>
+</div>
+</section>
+<section class="af-sound" id="sound" aria-labelledby="af-sound-title">
+<div class="af-picture">
+<img fetchpriority="low" width="576" height="1024" alt="" data-src="../cases/afternoon/shiver.webp" loading="lazy" decoding="async"><noscript><img width="576" height="1024" alt="" src="../cases/afternoon/shiver.webp" loading="lazy" decoding="async"></noscript>
+</div>
+<div class="af-editor">
+<div class="af-sub"><h3 id="af-sound-title">Sound & timing</h3><span aria-hidden="true">24 fps</span></div>
+<div class="af-performers" hidden role="group" aria-label="Choose a character to see and hear the scene">
+<button type="button" data-take="0" aria-pressed="true" data-film="../cases/afternoon/ice.mp4?v=6d632a988b35" data-still="../cases/afternoon/shiver.webp" data-first="72" data-hold="99" data-length="64" data-peaks="27,26,24,25,27,25,25,24,24,23,24,23,22,23,22,22,22,21,20,19,20,21,20,19,18,17,17,16,15,15,14,14,13,12,11,11,10,10,9,9,8,7,7,6,5,5,4,3,3,2,2,2,1,2,2,2,2,2,2,2,2,2,2,3,3,9,9,8,21,9,27,36,40,13,11,24,9,6,7,41,17,7,6,4,6,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,2,2,2,2,2,3,5,5,6,7,6,6,5,10,35,41,36,40,39,38,37,37,34,35,36,34,32,31,29,30,27,27,26,26,25,24,24,23,23,23,22,22,21,21,20,19,19,18,18,17,10">Brown</button>
+<button type="button" data-take="1" aria-pressed="false" data-film="../cases/afternoon/page.mp4?v=db19a63e2df1" data-still="../cases/afternoon/cut-5.webp" data-first="252" data-hold="286" data-length="74" data-peaks="25,23,27,28,26,23,23,24,23,24,23,21,20,17,14,13,13,13,14,15,15,17,14,36,30,24,25,23,21,20,17,17,18,16,15,15,14,14,14,17,19,16,24,24,32,33,31,33,36,38,30,25,21,23,24,26,28,26,25,24,23,23,23,21,20,19,17,16,15,14,14,13,12,15,14,29,32,41,14,21,11,37,25,13,10,6,6,6,8,10,7,7,9,12,15,12,14,12,10,11,14,13,14,12,12,11,8,5,5,6,7,6,6,5,5,4,4,4,3,3,4,4,5,4,4,3,4,6,5,5,5,9,5,4,6,7,5,5,5,4,5,6,5,6,5,5,7,5,5,5,5,5,5,5,9,8,8,9,7,5,6,7,5,3">Cony</button>
+<button type="button" data-take="2" aria-pressed="false" data-film="../cases/afternoon/glasses.mp4?v=caeee290d4a6" data-still="../cases/afternoon/cut-7.webp" data-first="358" data-hold="402" data-length="72" data-peaks="27,29,27,28,29,22,19,18,14,13,14,13,15,16,17,18,18,18,17,18,18,14,11,8,9,11,10,11,8,13,7,6,8,8,9,9,11,11,12,6,4,7,7,9,8,5,5,8,19,37,16,14,14,7,7,8,6,7,6,8,10,9,5,8,7,9,8,6,7,10,10,8,6,6,5,7,8,7,6,6,8,14,11,24,38,41,36,37,32,32,33,41,34,35,35,33,29,33,32,31,27,28,30,29,33,32,30,21,23,23,28,29,25,17,19,17,15,12,14,11,11,9,9,9,7,9,7,7,16,7,10,14,6,5,7,5,6,4,4,9,7,6,7,16,12,12,18,29,20,7,7,6,6,11,9,9,6,8,9,7,5,5,4,2">Sally</button>
+</div>
+<div class="af-text" aria-live="polite">
+<div><h4>The chill kicks in a beat late.</h4><p>Brown’s let go of the straw, but he’s still holding the glass. I let the guitar drop out here. When his shoulders twitch, you can hear the ice knock against the glass.</p></div>
+<div><h4>The breeze turns the page for her.</h4><p>The breeze catches Cony’s ears first. She closes her eyes to enjoy it. A corner of the page lifts and she opens them again. I saved the crispest rustle for the moment the page slips over the spine.</p></div>
+<div><h4>The sunglasses lag behind.</h4><p>The front wheels hit the rug. Sally wobbles, then her sunglasses slip. The two little clicks are only a moment apart. One comes from the floor, the other from her face.</p></div>
+</div>
+<div class="af-transport" hidden>
+<button type="button" class="af-listen" aria-label="Play clip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8Z"/><path d="M5.5 4h4.5v16H5.5zM14 4h4.5v16H14z"/></svg></button>
+<div class="af-track">
+<svg viewBox="0 0 492 84" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="af-progress"><stop stop-color="currentColor"/><stop offset="0" stop-color="currentColor" stop-opacity=".29"/></linearGradient></defs><path fill="none" stroke="url(#af-progress)" stroke-width="2"/></svg>
+<input type="range" min="0" max="63" value="0" aria-label="Drag the waveform to scrub">
+</div>
+<output class="af-time" aria-live="off">0:00</output>
+</div>
+<div class="af-listen-note" hidden><span>Play clip</span><span>Drag the waveform to scrub</span></div>
+<p class="af-error" role="status" hidden>The clip couldn’t load. Press play to try again.</p>
+</div>
+</section>
+<section class="af-close" aria-labelledby="af-clock">
+<img fetchpriority="low" width="122" height="122" alt="" data-src="../cases/afternoon/clock.webp" loading="lazy" decoding="async"><noscript><img width="122" height="122" alt="" src="../cases/afternoon/clock.webp" loading="lazy" decoding="async"></noscript>
+<h3 id="af-clock">The clock, at least, is right on time.</h3>
+<a href="#film">Back to the film <span aria-hidden="true">↑</span></a>
+</section>
+</article>
+<footer>© 2026 Tang Jian</footer>
+</main>
+<script>
+
+// A saved URL and back/forward history can reopen a full page from an earlier
+// release. Revalidate just the page fingerprints, never poll or interrupt a film.
+function watchRelease(){
+ if(!['http:','https:'].includes(location.protocol))return
+ const opened=new URL(location.href),version=document.body.dataset.revision
+ const file=opened.pathname.split('/').pop()||'index.html'
+ const valid=value=>typeof value==='string'&&/^[0-9a-f]{12}$/.test(value)
+ const attempted=opened.searchParams.get('rev')
+ if(valid(attempted)){
+  opened.searchParams.delete('rev')
+  try{history.replaceState(history.state,'',opened.href)}catch{}
+ }
+ let busy=false
+ async function check(){
+  if(busy||document.hidden||navigator.onLine===false)return
+  busy=true
+  try{
+   const response=await fetch('revisions.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+   if(!response.ok)return
+   const next=(await response.json())[file]
+   // Avoid bouncing between two releases while the CDN is switching over.
+   if(!valid(next)||next===version||next===attempted||document.hidden)return
+   if([...document.querySelectorAll('video')].some(v=>!v.paused&&!v.ended))return
+   const fresh=new URL(location.href)
+   fresh.searchParams.set('rev',next)
+   location.replace(fresh.href)
+  }catch{
+   // The cached document remains usable offline.
+  }finally{busy=false}
+ }
+ window.addEventListener('pageshow',event=>{
+  const nav=window.performance?.getEntriesByType?.('navigation')?.[0]
+  if(event.persisted||!nav||!nav.transferSize||nav.type==='back_forward')check()
+ })
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
+ window.addEventListener('online',check)
+}
+watchRelease()
 
 // Exported by tools/afternoon/motion.py from the film's shot 07.
 const rideData={"regions":{"brush":[0,0,648,648,-108,-108,216,216],"base":[660,0,1014,540,-169,-118,338,180],"body":[702,555,732,396,-122,-119,244,132],"head":[0,660,690,690,-115,-115,230,230],"frames":[705,975,510,234,-85,-39,170,78],"beak":[1461,585,204,168,-34,-22,68,56],"left":[1266,975,204,204,-34,-34,68,68],"right":[1494,975,204,204,-34,-34,68,68]},"baseRoll":-0.5934,"pose":[[-2.137,-4.4748,-143.9165,-4.0852,-0.2989,0.0,-0.3966,-17.2664,-3.0,-52.1746,-6.9388,36.6854,0.1188],[-2.1,-4.3972,-143.9194,-4.0852,-0.3,0.0,-0.3272,-17.4968,-3.0,-51.3134,-5.8315,37.5466,-0.9885],[-2.85,-6.0093,-144.7105,-4.85,-0.2938,0.0,-0.2588,-17.689,-3.0,-50.5404,-4.8377,39.0092,-2.869],[-3.6,-7.6429,-145.4798,-6.175,-0.2789,0.0,-0.1915,-17.8381,-3.0,-50.4856,-4.7671,40.3448,-4.5862],[-1.6426,-3.4488,-144.2654,-4.7926,-0.2611,0.0,-0.1257,-17.9402,-3.0,-50.5754,-4.8827,40.9446,-5.3573],[1.9926,4.0926,-141.634,0.3852,-0.2462,0.0,-0.0618,-17.9928,-2.4644,-50.1959,-4.3948,40.9522,-5.3671],[3.95,8.0114,-140.0237,5.2074,-0.24,0.0475,0.0,-18.3981,-1.1872,-49.6775,-3.7282,40.6525,-4.9818],[3.525,7.1721,-140.4293,6.325,-0.2326,0.095,0.0594,-18.7526,0.3372,-49.2572,-3.1878,40.2547,-4.4703],[3.1,6.3272,-140.8288,5.975,-0.2141,0.251,0.116,-19.9796,1.6144,-49.1396,-3.0367,40.0004,-4.1433],[2.5187,5.1653,-141.4239,5.4688,-0.19,0.483,0.1696,-21.8054,2.15,-49.237,-3.1618,39.8739,-3.9808],[1.24,2.5691,-142.6922,3.5103,-0.1659,0.714,0.2199,-23.5794,1.8859,-49.3232,-3.2727,39.7183,-3.7806],[-0.0388,-0.0811,-143.9025,0.7363,-0.1474,0.89,0.2667,-24.8472,1.305,-49.3958,-3.366,39.5628,-3.5807],[-0.62,-1.3033,-144.4329,-1.3403,-0.14,0.975,0.3097,-25.3088,0.7241,-49.4775,-3.471,39.4117,-3.3864],[-0.5934,-1.2472,-144.4086,-1.9934,-0.1393,1.0,0.3488,-25.2343,0.46,-49.597,-3.6248,39.263,-3.1952],[-0.535,-1.1238,-144.3503,-1.9506,-0.1374,1,0.3837,-24.9285,0.2569,-49.7454,-3.8155,39.1146,-3.0045],[-0.4766,-1.0005,-144.2803,-1.9266,-0.135,1,0.4142,-24.6118,-0.19,-49.8825,-3.9918,38.9775,-2.8282],[-0.45,-0.9442,-144.2213,-1.9344,-0.1326,1,0.4403,-24.2922,-0.6369,-49.9695,-4.1036,38.8905,-2.7164],[-0.476,-0.9986,-144.1959,-1.976,-0.1307,1,0.4618,-23.978,-0.84,-49.9705,-4.1049,38.8895,-2.7151],[-0.538,-1.1282,-144.1429,-2.0068,-0.13,1,0.4786,-23.677,-0.8539,-49.8706,-3.9765,38.9894,-2.8435],[-0.612,-1.2823,-144.045,-2.012,-0.1087,1,0.4906,-23.3971,-0.893,-49.7194,-3.7821,39.1406,-3.0379],[-0.674,-1.4116,-143.9917,-2.0053,-0.062,1,0.4977,-23.1454,-0.9535,-49.505,-3.5064,39.355,-3.3136],[-0.7,-1.4676,-144.1207,-2.0,-0.0152,1,0.5,-22.9283,-1.0319,-49.1825,-3.0918,39.6775,-3.7282],[-0.125,-0.2626,-144.3701,-1.2531,0.006,1,0.4973,-22.7513,-1.1242,-48.7821,-2.577,40.0779,-4.243],[0.45,0.9464,-144.4963,-0.3,0.0062,1,0.4898,-22.619,-1.2269,-48.4072,-2.095,40.4528,-4.725],[0.875,1.8338,-144.0712,0.5031,0.0066,1,0.4774,-22.5348,-1.3361,-48.1943,-1.8212,40.6657,-4.9988],[1.3,2.7069,-143.2841,1.1,0.0073,1,0.4603,-22.5007,-1.4481,-48.1553,-1.7711,40.7047,-5.0489],[1.0148,2.1058,-142.8814,0.6586,0.008,1,0.4384,-22.5177,-1.5591,-48.2427,-1.8835,40.6173,-4.9365],[0.4852,1.0083,-143.0676,-0.2148,0.0087,1,0.4119,-22.5854,-1.6655,-48.4976,-2.2111,40.3624,-4.6089]],"chassis":[[255.0,0.0,1],[256.0,0.0,1],[256.9904,0.0,1],[257.9617,0.1112,1],[258.9137,0.4939,1],[259.8467,0.9982,1],[260.7604,1.4813,1],[261.655,1.8182,1],[262.5304,1.9092,1],[263.3867,1.9092,1],[264.2237,1.9092,1],[265.0417,1.9092,1],[265.8404,1.9092,1],[266.62,1.9092,1],[267.39,1.9092,1],[268.16,1.9092,1],[268.93,1.9092,1],[269.7,1.9092,1],[270.47,1.9092,1],[271.24,1.9092,1],[272.01,1.9092,1],[272.78,1.9092,1],[273.55,1.9092,1],[274.32,1.9092,1],[275.09,1.9092,1],[275.86,1.9092,1],[276.63,1.9092,1],[277.4,1.9092,1],[278.17,1.9092,1],[278.94,1.9092,1],[279.71,1.9092,1],[280.48,1.9092,1],[281.25,1.9092,1],[282.02,1.9092,1],[282.79,1.9092,1],[283.56,1.9092,1],[284.33,1.9092,1],[285.1,1.9092,0.5],[285.87,1.9092,0.0],[286.64,1.9092,0.0],[287.41,1.9092,0.2593],[288.18,1.9092,0.7407],[288.95,1.9092,1],[289.72,1.9092,1],[290.49,1.9092,1],[291.26,1.8603,1],[292.03,1.6246,1],[292.8,1.2605,1],[293.57,0.8423,1],[294.34,0.4441,1],[295.11,0.1395,1],[295.88,0.0018,1],[296.65,0.0,1],[297.42,0.0,1],[298.19,0.0,1]]}
@@ -1346,9 +1539,9 @@ function rideStudy(board,invalidate){
   ready=true
   invalidate()
  }
- if(sheet.complete)queueMicrotask(loaded)
+ if(sheet.complete&&sheet.naturalWidth)queueMicrotask(loaded)
  else sheet.addEventListener('load',loaded,{once:true})
- sheet.decode?.().then(loaded,()=>{})
+ if(sheet.hasAttribute('src'))sheet.decode?.().then(loaded,()=>{})
  return {group,draw}
 }
 
@@ -1372,7 +1565,7 @@ function rideStudy(board,invalidate){
  const play=$('.af-listen'),seekClip=$('.af-track input'),time=$('.af-time')
  const hint=$('.af-listen-note span'),stops=all('#af-progress stop')
  const path=$('.af-track path')
- let clip,take,step=0,clock=0,shown
+ let clip,take,standby,nearby=false,step=0,clock=0,shown
  const progress=n=>{
   step=Math.max(0,Math.min(+seekClip.max,Math.floor(n)))
   if(step===shown)return
@@ -1406,11 +1599,19 @@ function rideStudy(board,invalidate){
   old.load()
   old.remove()
  }
+ function primeTake(){
+  if(clip||!movie.paused||delivery?.save)return
+  standby=standby||document.createElement('video')
+  standby.playsInline=true
+  standby.preload='auto'
+  standby.src=take.dataset.film
+ }
  function choose(button){
   if(button===take)return
   remove()
   delete seekClip.dataset.started
   take=button
+  if(nearby)primeTake()
   shown=null
   choices.forEach((item,i)=>{
    item.setAttribute('aria-pressed',String(item===take))
@@ -1431,12 +1632,13 @@ function rideStudy(board,invalidate){
  }
  function video(){
   if(clip)return clip
-  const v=document.createElement('video')
+  const v=standby||document.createElement('video')
+  standby=null
   v.playsInline=true
   v.preload='auto'
   seekClip.dataset.started='true'
   v.muted=movie.muted
-  v.hidden=true
+  v.hidden=v.readyState<2
   v.setAttribute('aria-label',take.textContent)
   v.onplay=()=>{if(clip===v){movie.pause();state()}}
   v.onpause=()=>{if(clip===v)state()}
@@ -1444,7 +1646,7 @@ function rideStudy(board,invalidate){
   v.onerror=()=>{if(clip===v)failed()}
   v.onloadeddata=()=>{v.hidden=false}
   stage.append(v)
-  v.src=take.dataset.film
+  if(v.error||v.getAttribute('src')!==take.dataset.film)v.src=take.dataset.film
   clip=v
   return v
  }
@@ -1474,6 +1676,7 @@ function rideStudy(board,invalidate){
  stage.onclick=play.onclick=toggle
  $('.af-performers').hidden=$('.af-transport').hidden=$('.af-listen-note').hidden=false
  choose(choices[0])
+ nearStudy(stage,()=>{nearby=true;primeTake()})
 
  // Each transparent plate is a registered group from the same final frame.
  const spread=$('#af-spread'),planes=$('.af-planes')
@@ -2193,6 +2396,48 @@ function afternoonScenes({scene,detail,part,clamp,set,remember}){
  layout()
 })()
 
+// The notes retain their intrinsic dimensions. Give the film the connection
+// first, then let native lazy loading and the chapter observer take over.
+;(()=>{
+ const plates=all('#notes img[data-src]')
+ if(!plates.length)return
+ let timer
+ const deep=()=>location.hash&&location.hash!=='#film'
+ function release(){
+  clearTimeout(timer)
+  window.removeEventListener('scroll',scroll)
+  window.removeEventListener('hashchange',jump)
+  movie.removeEventListener('progress',ahead)
+  movie.removeEventListener('ended',release)
+  movie.removeEventListener('error',release)
+  for(const source of all('#notes source[data-srcset]'))source.srcset=source.dataset.srcset
+  for(const img of plates){
+   // A sound comparison may already have changed the still.
+   if(!img.hasAttribute('src'))img.src=img.dataset.src
+  }
+ }
+ function jump(){if(deep())release()}
+ function scroll(){if(scrollY>16)release()}
+ function ahead(){
+  const b=movie.buffered
+  if(!b.length||delivery?.save)return
+  const end=b.end(0)
+  if(end>=movie.duration-.1||end-movie.currentTime>6)release()
+ }
+ function check(){
+  if(delivery?.save)return
+  if(movie.paused||movie.ended)release()
+  else timer=setTimeout(check,1500)
+ }
+ if(deep()||scrollY>16||delivery?.local||$('#notes').getBoundingClientRect().top<innerHeight-240)return release()
+ window.addEventListener('scroll',scroll,{passive:true})
+ window.addEventListener('hashchange',jump)
+ movie.addEventListener('progress',ahead)
+ movie.addEventListener('ended',release)
+ movie.addEventListener('error',release)
+ timer=setTimeout(check,delivery?.rate()>3?1150:2800)
+})()
+
 // The links are real, localized documents even with JavaScript disabled.
 // Pass reading position and the visitor's choices only to the adjacent page.
 ;(()=>{
@@ -2278,10 +2523,11 @@ function afternoonScenes({scene,detail,part,clamp,set,remember}){
  const film=$('.screening video')
  if(film){
   film.muted=!!state.muted
-  if(state.position>0){
-   film.preload='metadata'
+  if(state.position>0)Promise.resolve(printReady).then(()=>{
+   if(!film.paused||film.currentTime||film.seeking)return
+   if(film.preload==='none')film.preload='metadata'
    film.currentTime=state.position
-  }
+  })
  }
  window.dispatchEvent(new CustomEvent('restorechapter',{detail:state}))
  if(state.read||state.end)requestAnimationFrame(()=>{

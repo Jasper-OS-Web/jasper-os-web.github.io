@@ -441,7 +441,7 @@ html:lang(en) #lab #viewrow{flex-wrap:wrap}
 }
 </style>
 </head>
-<body data-revision="608b364f092b" data-page="lab">
+<body data-revision="d5cbe8eecf8b" data-page="lab">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -1530,10 +1530,11 @@ initLab()
  const film=$('.screening video')
  if(film){
   film.muted=!!state.muted
-  if(state.position>0){
-   film.preload='metadata'
+  if(state.position>0)Promise.resolve(printReady).then(()=>{
+   if(!film.paused||film.currentTime||film.seeking)return
+   if(film.preload==='none')film.preload='metadata'
    film.currentTime=state.position
-  }
+  })
  }
  window.dispatchEvent(new CustomEvent('restorechapter',{detail:state}))
  if(state.read||state.end)requestAnimationFrame(()=>{
