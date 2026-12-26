@@ -1,0 +1,2249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="I did ask for a sea view.">
+<meta name="theme-color" content="#eff1f4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Table for One — Tang Jian">
+<meta property="og:description" content="I did ask for a sea view.">
+<title>Table for One — Tang Jian</title>
+<link rel="alternate" hreflang="zh-CN" href="https://jasper-os-web.github.io/work-table-for-one.html">
+<link rel="alternate" hreflang="en" href="https://jasper-os-web.github.io/en/work-table-for-one.html">
+
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDEwMCkgc2NhbGUoMC45MDQ0NykgdHJhbnNsYXRlKC05Ny43IC0xMDEuNikiPjxnIHRyYW5zZm9ybT0icm90YXRlKDAgMTAwIDEwMCkiPjxwYXRoIGQ9Ik0xNCw0NVE3OSw2NSAxMDAsM0MxMjUsNDUgMTU2LDIxIDE4Niw0MEMxNDUsNDIgMTI2LDg0IDEwNCw5MUMxMjUsNTggNzUsNDMgNjgsNzZaIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDEyMCAxMDAgMTAwKSI+PHBhdGggZD0iTTE0LDQ1UTc5LDY1IDEwMCwzQzEyNSw0NSAxNTYsMjEgMTg2LDQwQzE0NSw0MiAxMjYsODQgMTA0LDkxQzEyNSw1OCA3NSw0MyA2OCw3NloiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjQwIDEwMCAxMDApIj48cGF0aCBkPSJNMTQsNDVRNzksNjUgMTAwLDNDMTI1LDQ1IDE1NiwyMSAxODYsNDBDMTQ1LDQyIDEyNiw4NCAxMDQsOTFDMTI1LDU4IDc1LDQzIDY4LDc2WiIvPjwvZz48L2c+PC9zdmc+">
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{scroll-behavior:smooth}
+/* Single-finger drags belong to the control where they start. Keep pinch zoom. */
+.sculpture,#relief,.timeline,.light-stage,#light,.transport input{touch-action:none;touch-action:pinch-zoom}
+@media(pointer:coarse){
+ :root,body{overscroll-behavior-y:none}
+ body[data-fits],body[data-fits] .cover{touch-action:pan-x pinch-zoom}
+}
+body{--bg:#eff1f4;--ink:#16171a;--muted:#484d55;--line:#161b233a;--accent:#795749;--tile:#dce0e6;--pad:clamp(24px,4.45vw,96px);margin:0;font:16px/1.5 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+body[data-theme=dark]{--bg:#14161a;--ink:#fff;--muted:#c8c9cd;--line:#ffffff45;--accent:#d8b9a7;--tile:#222429;color-scheme:dark}
+body[data-accent=slate]{--accent:#495f71}
+body[data-accent=olive]{--accent:#565e41}
+body[data-accent=vermillion]{--accent:#b32b19}
+body[data-theme=dark][data-accent=slate]{--accent:#9bb7ce}
+body[data-theme=dark][data-accent=olive]{--accent:#b4bc99}
+body[data-theme=dark][data-accent=vermillion]{--accent:#ff7863}
+::selection{background:var(--accent);color:var(--bg)}
+/* WebKit can extend a drag beyond a nonselectable child into the nearest
+   selectable sibling. The entire home screen is one interactive surface. */
+.cover{-webkit-user-select:none;user-select:none}
+button,a{font:inherit;color:inherit;padding:0;background:none;text-decoration:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,.sculpture:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+a,button{transition:color .22s}a:hover,button:hover{color:var(--accent)}
+img,svg,canvas{display:block;width:100%}
+svg{fill:currentColor}
+.cover h1,.page-title,h3,p,figure{margin:0;font-weight:400}
+.cover{position:relative;overflow:hidden;display:grid;height:100vh;height:100svh;min-height:360px;grid-template-rows:auto minmax(0,1fr) auto;padding:0 var(--pad) max(4.7vh,26px)}
+/* The two arcs meet behind the sculpture. The work thumbnails share its lighting. */
+.cover,.pairshot>svg{
+ --sweep:ellipse 116% 118% at -12% -26%;
+ --reflected:ellipse 116% 101% at 112% 133%;
+ --ground:71% 84%;
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .cover{--sweep:ellipse 170% 127% at -35% -45%;--reflected:ellipse 175% 99% at 122% 138%;--ground:51% 83%}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .cover{--sweep:ellipse 116% 118% at -12% -26%;--reflected:ellipse 116% 101% at 112% 133%;--ground:71% 84%}
+}
+.pairshot>svg+svg{--sweep:ellipse 170% 127% at -35% -45%;--reflected:ellipse 175% 99% at 122% 138%;--ground:51% 83%}
+.cover:before{position:absolute;inset:0;content:'';pointer-events:none;z-index:-1}
+.cover:before,.pairshot>svg:first-child{
+ background:
+  radial-gradient(ellipse 44% 11% at var(--ground),#5d687632,transparent 94%),
+  radial-gradient(var(--reflected),#cbd1d9 37%,#dee3ea 53%,#f6f8fb 73%,#fff 77%,#fafbfd 79%,#d5dbe453 84%,transparent 95%),
+  radial-gradient(var(--sweep),#ced4dc 33%,#f7f8fa 63%,#f6f7f9 70%,#e8ebf0 83%,#d0d6de 91%,#bec6d1 94%,#e9edf2 97%,#fff 107%);
+}
+[data-theme=dark] .cover:before,.pairshot>svg+svg{
+ background:
+  radial-gradient(ellipse 44% 11% at var(--ground),#0304069c,transparent 94%),
+  radial-gradient(var(--reflected),#0f1115 44%,#1b1e23 59%,#343942 75%,#444a54 78%,#292f3875 82%,transparent 96%),
+  radial-gradient(var(--sweep),#30343a 28%,#121418 67%,#14171c 76%,#1e222a 85%,#383e47 92.5%,#424956 94%,#262b33 97%,#16181b 108%);
+}
+header,nav,.brand,.sectionhead,footer,.edge,.rotation,.title,.control,.slider,.disclose{display:flex;align-items:center;justify-content:space-between}
+header{height:clamp(76px,11.8svh,134px);z-index:2;position:relative}
+.brand{font-size:22px;font-weight:500;letter-spacing:-.05em;gap:14px}
+.brand .cn{font-size:15px;letter-spacing:.09em;margin-left:11px;vertical-align:2px}
+#mark{width:42px;color:#000}
+[data-theme=dark] #mark{color:#fff}
+nav{gap:clamp(23px,3.1vw,66px);font-size:15px}
+nav a,.sectionhead a{padding-block:12px}nav a span,.sectionhead span span{margin-right:4px}
+#night{width:44px;height:44px;display:grid;place-items:center;margin-inline:-11px}
+#night svg{width:23px;transition:transform .45s ease}
+[data-theme=dark] #night svg{transform:rotate(180deg)}
+.stage{position:relative;container-type:size;isolation:isolate}
+.cover h1{position:absolute;left:2.3%;width:min(44.4cqw,77cqh);top:49%;transform:translateY(-50%);pointer-events:none}
+.sculpture{position:absolute;left:72.7%;top:49%;width:min(49cqw,99cqh);aspect-ratio:1;transform:translate(-50%,-50%);cursor:grab;-webkit-touch-callout:none}
+.sculpture:active{cursor:grabbing}
+.sculpture>*{position:absolute;inset:0;pointer-events:none;height:100%;width:100%}
+.sculpture img{width:87%;height:87%;inset:6.5%}
+.sculpture.ready img{display:none}
+.sculpture:before{content:'';position:absolute;left:15%;bottom:-.3%;width:70%;height:8%;filter:blur(9px);background:radial-gradient(ellipse closest-side,#11172142,transparent)}
+.thread{overflow:visible;color:var(--accent);fill:none}
+.thread path{stroke:currentColor;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.thread circle{fill:currentColor}
+.edge{align-items:flex-end;position:relative;z-index:2}
+.feature{display:block;min-width:clamp(204px,17vw,302px)}
+.caption{font-size:14px;display:flex;align-items:center;gap:10px;color:var(--muted)}
+.title{margin-top:4px;font:normal clamp(30px,2.65vw,46px)/1.1 'Times New Roman',serif;letter-spacing:-.055em;justify-content:flex-start;gap:.16em}
+.cross{position:relative;display:inline-block;width:18px;height:18px;margin-left:24px;transition:transform .36s}
+.cross:before,.cross:after{content:'';background:currentColor;position:absolute;width:100%;height:1.5px;top:calc(50% - .75px);left:0}
+.cross:after{transform:rotate(90deg)}
+.feature:hover .cross,.disclose[aria-expanded=true] .cross{transform:rotate(135deg)}
+.rotation{gap:18px;font-size:14px}
+.instruction,.touch-hint{color:var(--muted)}
+.touch-hint{display:none}
+#degree{font-variant-numeric:tabular-nums;border-left:1px solid var(--line);padding-left:18px;font-family:ui-monospace,'SF Mono',monospace;min-width:56px}
+#play{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+#play svg{width:18px}
+#play[data-playing=true] .play,#play[data-playing=false] .pause{display:none}
+.section,footer{margin:0 var(--pad);border-top:1px solid var(--line)}
+.section{padding:0 0 clamp(72px,9vw,155px)}
+.sectionhead{min-height:89px;margin-bottom:clamp(20px,3.4vw,65px);font-size:15px}
+.sectionhead>a,footer{font-size:14px;color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:0 2.4%;max-width:1640px;margin:auto}
+.story{max-width:580px}
+.page-title{font:normal clamp(64px,7.6vw,136px)/.98 'Times New Roman',serif;letter-spacing:-.073em;margin-bottom:18px}
+h3{font-size:20px;margin-bottom:28px}
+p{font-size:16px;color:var(--muted);line-height:1.95}
+p+p{margin-top:1em}
+.case{position:relative;aspect-ratio:1.17;overflow:hidden;display:grid;place-items:center;background:var(--tile)}
+.case img{position:absolute;width:72%;height:81%;object-fit:contain}
+.labart{aspect-ratio:1}
+.labart img{width:100%;height:100%}
+.switch{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.switch button{font-size:15px;min-height:44px;color:var(--muted);border-bottom:1px solid transparent}
+.switch button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+.switch button:hover{color:var(--accent)}
+.disclose{border-bottom:1px solid var(--ink);padding:14px 0;margin-top:26px}
+.marks{display:grid;grid-template-columns:1fr 1fr;margin:5vw 0 18px}
+.marks figure{background:#fff;color:#000;text-align:center;padding:4vw 0 24px;font-size:14px}
+.marks figure:last-child{background:#0a0a0a;color:white}
+.marks svg{width:40%;max-width:270px;margin:0 auto 2.3vw}
+.control{justify-content:flex-start;gap:32px;border-bottom:1px solid var(--line);padding:6px 0}
+.control>span{font-size:14px;flex:none;color:var(--muted)}
+#labcontrols{margin:28px 0 15px}
+.letters svg{width:60%;max-height:85%;fill:var(--ink)}
+.slider{margin-top:12px;gap:20px}
+.slider button{font:italic 32px 'Times New Roman',serif;width:44px;height:48px}
+#turn{width:100%;cursor:ew-resize;accent-color:var(--accent);min-height:36px}
+footer{min-height:clamp(64px,8svh,86px);font-size:13px;padding-bottom:env(safe-area-inset-bottom)}
+.page-tools{display:flex;align-items:center;justify-content:flex-end;gap:clamp(18px,2vw,34px);min-height:clamp(44px,5.8svh,68px);margin:0 var(--pad);font-size:14px}
+.page-tools a{display:inline-flex;align-items:center;gap:7px;min-height:44px;white-space:nowrap}
+.page-tools .back-to-work{margin-right:auto}
+.home-link svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:420px){
+ .page-tools{font-size:13px;gap:15px}
+ .page-tools a{gap:5px}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ body{--pad:5.35vw}
+ .cover{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+ header{height:clamp(64px,9svh,98px)}
+ .brand{font-size:18px;gap:8px}
+ #mark{width:33px}
+ .brand .cn{font-size:14px;margin-left:8px}
+ nav{gap:clamp(14px,4.2vw,35px);font-size:14px}
+ nav a span{display:none}
+ #night{margin-right:-12px}
+ #night svg{width:21px}
+ .cover h1{width:min(81cqw,46cqh);left:0;top:18.5%}
+ .sculpture{width:min(95cqw,66cqh);top:66.5%;left:52%}
+ .thread path{stroke-width:.9}
+ .feature{min-width:0}.caption{font-size:13px;gap:6px}
+ .title{font-size:29px;margin-top:1px}
+ .cross{margin-left:15px;width:15px;height:15px}
+ .rotation{gap:10px}
+ #degree{font-size:13px}
+ #play{width:44px;height:44px}
+ .sectionhead{min-height:68px;margin-bottom:26px}
+ .pair{display:flex;flex-direction:column;gap:30px;padding:0;align-items:stretch}
+ .reverse{flex-direction:column-reverse}
+ .page-title{font-size:clamp(54px,14vw,92px);margin-bottom:12px}
+ h3{margin-bottom:18px;font-size:18px}
+ .section{padding-bottom:54px}
+ .disclose{margin-top:15px}
+ .control{gap:20px}
+ .switch{column-gap:15px}
+ .marks figure{padding:32px 0 18px;font-size:13px}
+ .marks svg{width:59%;margin-bottom:20px}
+ #labcontrols{margin:12px 0}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5),(pointer:coarse){
+ .instruction,.rotation:not([data-explored]) #degree{display:none}
+ .rotation:not([data-explored]) .touch-hint{display:inline;white-space:nowrap}
+ #degree{border:0;padding:0;min-width:0}
+}
+@media(max-width:370px){.brand .cn{display:none}nav{gap:13px}.caption{font-size:12px}}
+@media(max-height:550px) and (orientation:landscape){
+ .cover{min-height:250px;padding-bottom:max(clamp(10px,4svh,16px),env(safe-area-inset-bottom))}
+ header{height:clamp(48px,15svh,56px)}
+ .cover h1{width:min(42cqw,84cqh);top:50%;left:1%}
+ .sculpture{width:min(47cqw,100cqh);left:73%;top:50%}
+ .title{font-size:24px}
+ .brand{font-size:16px}#mark{width:30px}
+ .caption{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+/* One document per destination. Only longer articles need vertical scrolling. */
+#mark svg:last-child,[data-theme=dark] #mark svg:first-child{display:none}
+[data-theme=dark] #mark svg:last-child{display:block}
+nav [aria-current]{color:var(--accent);position:relative}
+nav [aria-current]:after{content:"";position:absolute;bottom:5px;left:0;right:0;height:1px;background:currentColor}
+/* Keep the sticky header and its backdrop on the same viewport coordinates. */
+body:not([data-page=home]){
+ --sweep:ellipse 105% 100% at -3% -53%;
+ --reflected:ellipse 135% 148% at 133% 133%;
+ --surface:
+  radial-gradient(var(--reflected),#e4e8ee 28%,#f2f4f7 66%,#ffffff8f 78%,transparent 92%),
+  radial-gradient(var(--sweep),#dce1e8 21%,#f9fafb 63%,#eff2f5 79%,#d6dce4 90%,#e8ecf0 94%,#f5f7f9 108%);
+}
+body:not([data-page=home])[data-theme=dark]{
+ --surface:
+  radial-gradient(var(--reflected),#101216 30%,#17191e 62%,#35394252 79%,transparent 87%),
+  radial-gradient(var(--sweep),#262a32 18%,#111317 65%,#181b20 80%,#292e38 90%,#1f2228 94%,#14161a 108%);
+}
+body[data-page=about]{--sweep:ellipse 122% 106% at -13% -52%}
+body[data-page=lab]{--sweep:ellipse 108% 112% at -3% -39%}
+body[data-page^=work-],body[data-page=jasper-os]{--sweep:ellipse 128% 128% at -15% -74%}
+@media(orientation:portrait){
+ body:not([data-page=home]){--sweep:ellipse 164% 109% at -28% -62%;--reflected:ellipse 205% 110% at 133% 127%}
+}
+body:not([data-page=home]) main:before{content:'';position:fixed;pointer-events:none;inset:0;z-index:-1}
+/* Keep the fixed gradient the same size while mobile browser bars slide away. */
+@media(pointer:coarse){
+ body:not([data-page=home]) main:before{bottom:auto;height:100vh;height:100lvh}
+}
+body:not([data-page=home]) main:before,main>header{
+ background-color:var(--bg);background-image:var(--surface);
+ background-size:100% 100vh;background-size:100% 100lvh;
+}
+main>header{position:sticky;top:0;z-index:5;margin:0;padding:0 var(--pad);height:clamp(72px,10svh,105px)}
+main>header:after{content:"";position:absolute;inset:auto var(--pad) 0;height:1px;background:var(--line)}
+main>.section{border-top:0;padding-top:clamp(9px,1.6svh,28px);padding-bottom:clamp(50px,8svh,96px)}
+body:not([data-page=home]) main{min-height:100svh;display:flex;flex-direction:column}
+body:not([data-page=home]) footer{margin-top:auto}
+main>.section :is(a,button,input,[id]){scroll-margin-block-start:116px}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ main>header{height:clamp(64px,9svh,88px)}
+ main>.section{padding-top:8px}
+ .page-tools{min-height:44px}
+ main>.section :is(a,button,input,[id]){scroll-margin-block-start:95px}
+}
+/* Only animate the arriving artwork. A navigation snapshot can still be
+   pending when the browser restores a case study from history. */
+@media(prefers-reduced-motion:no-preference) and (scripting:enabled){
+ .work-frame .shot,.screening,.page-title,.cover h1{animation:arrive .24s ease-out}
+ @keyframes arrive{from{opacity:.8}to{opacity:1}}
+}
+@media(max-height:550px) and (orientation:landscape){
+ main>.section{padding-top:4px}
+}
+
+/* The language link shares the header with the existing mode control. */
+nav,.brand{white-space:nowrap}
+nav .language{display:inline-grid;place-items:center;min-width:38px;min-height:44px;margin-inline:-6px;font-size:.91em;letter-spacing:.025em;font-weight:500;color:var(--accent)}
+nav .language:hover{text-decoration:underline;text-underline-offset:5px}
+html:lang(en) .brand .cn{letter-spacing:-.02em}
+html:lang(en) p{letter-spacing:0}
+@media(max-width:540px){
+ .brand .cn{display:none}
+ nav{gap:clamp(10px,3.45vw,17px)}
+ nav .language{margin-inline:-6px}
+}
+@media(max-width:369px){
+ .brand{gap:5px;font-size:16px}
+ #mark{width:27px}
+ nav{font-size:13px;gap:10px}
+ #night{margin-left:-12px}
+}
+@media(max-width:335px){
+ .brand>span:last-child{display:none}
+ nav{gap:13px}
+}
+@media(max-width:300px){
+ nav{gap:8px;font-size:12px}
+}
+@media(max-width:314px){
+ .cover{grid-template-columns:minmax(0,1fr)}
+ .rotation{gap:5px}
+ .rotation .touch-hint{font-size:12px}
+ .edge .title{font-size:24px}
+}
+
+main>.film{display:grid;flex:1;align-content:center;grid-template-columns:minmax(0,1fr) minmax(0,2.35fr);column-gap:5vw;row-gap:clamp(20px,2.2vw,42px);padding-bottom:clamp(32px,6svh,80px);overflow-wrap:anywhere}
+.film-title{align-self:end}
+.film-title .page-title{font:400 clamp(42px,5.4vw,108px)/1.2 "Songti SC",STSong,"Noto Serif CJK SC",serif;letter-spacing:-.025em;margin:0 0 14px -.045em}
+.film .credits{font-size:14px;color:var(--accent);letter-spacing:.04em}
+.film-note{max-width:21em;align-self:start}
+.film-note p{text-wrap:balance;word-break:keep-all}
+.film-note a{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid var(--line);margin-top:12px}
+.screening{grid-column:2;grid-row:1/3;align-self:center;justify-self:end;width:min(100%,max(320px,(100svh - clamp(215px,25svh,275px))*16/9));min-width:0}
+.screening video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#111}
+.screening video:not([controls]){cursor:pointer;touch-action:manipulation}
+.transport{display:flex;gap:clamp(8px,1.1vw,21px);align-items:center;margin:8px -10px 0;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.transport button{display:grid;place-items:center;width:44px;height:44px;flex:none}
+.transport button+button{margin-left:-8px}
+.transport svg{width:23px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.playback svg{fill:currentColor;stroke:none}
+.transport time{color:var(--muted)}
+.transport input{--progress:0%;--buffer:0%;appearance:none;cursor:pointer;height:44px;width:0;min-width:20px;flex:1;margin:0;background:linear-gradient(to right,var(--accent) var(--progress),var(--muted) var(--progress) var(--buffer),var(--line) var(--buffer)) center/100% 2px no-repeat}
+@media(prefers-reduced-motion:no-preference){
+ .playback.waiting.playing svg{animation:film-wait 800ms 350ms ease-in-out infinite alternate}
+ @keyframes film-wait{to{opacity:.32}}
+}
+.transport input::-webkit-slider-thumb{appearance:none;height:11px;width:11px;border-radius:50%;background:var(--accent)}
+.transport input::-moz-range-thumb{height:11px;width:11px;border:0;border-radius:50%;background:var(--accent)}
+.transport :is(.pause,.silent,.shrink),.transport .playing .play,.transport .muted .audible,.screening:fullscreen .expand{display:none}
+.transport .playing .pause,.transport .muted .silent,.screening:fullscreen .shrink{display:block}
+.screening:fullscreen{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#0b0c0d;--ink:white;--accent:#e5c6b5;--line:#ffffff65;--muted:#eee;color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+.screening:fullscreen video{min-height:0;flex:1;background:#0b0c0d}
+.screening:fullscreen .transport{width:calc(100% - 2 * var(--pad));flex:none;margin:0 0 4px}
+.film-error{padding-top:10px}
+@media(max-width:640px),(max-aspect-ratio:1/1){
+ main>.film{grid-template-columns:minmax(0,1fr);align-content:start;row-gap:clamp(20px,4vw,34px);padding-top:clamp(20px,4.5svh,55px)}
+ .film-title .page-title{font-size:clamp(44px,13vw,84px);margin-bottom:12px}
+ .screening{grid-column:1;grid-row:2;width:100%}
+ .film-note{max-width:32em}
+ .transport{margin-top:4px;gap:10px}
+}
+@media(max-width:370px){
+ .transport{gap:6px}
+}
+@media(max-aspect-ratio:1/1) and (max-height:720px){
+ main>.film{padding-top:14px;row-gap:16px}
+ .film-title .page-title{font-size:clamp(40px,10vw,60px);margin-bottom:8px}
+}
+@media(max-height:640px) and (orientation:landscape){
+ main>header{height:48px}
+ main>.film{grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:3vw;row-gap:14px;padding-block:10px 24px}
+ .film-title .page-title{font-size:5.5vw;margin-bottom:6px}
+ .film .credits{font-size:13px;letter-spacing:0}
+ .film-note p{line-height:1.65}
+ .screening{grid-column:2;grid-row:1/3;align-self:start;width:min(100%,max(224px,(100svh - 154px)*16/9))}
+ .transport{gap:6px;margin-top:0}
+}
+@media(max-width:519px) and (max-height:450px){
+ main>header{height:48px}
+ main>.film{grid-template-columns:minmax(0,1fr);padding-top:6px;align-content:start}
+ .screening{grid-column:1;grid-row:1;justify-self:center;width:min(100%,max(224px,(100svh - 154px)*16/9))}
+ .film-title .page-title{font-size:32px}
+}
+@media(max-height:296px){
+ .transport .elapsed{display:none}
+}
+
+html:lang(en) .film .credits{letter-spacing:0}
+html:lang(en) .film-title .page-title{font-family:'Times New Roman',serif;letter-spacing:-.065em;line-height:1.02}
+html:lang(en) .film-note p{line-height:1.55}
+html:lang(en) .film[data-format=landscape] .page-title{font-size:clamp(37px,5vw,100px)}
+@media(max-width:640px),(max-aspect-ratio:1/1){
+ html:lang(en) .film[data-format=landscape] .page-title{font-size:clamp(42px,12.7vw,84px)}
+}
+
+/* Portrait screening with the original 4:5 aperture. */
+#film,#notes,.table-notes section{scroll-margin-top:clamp(78px,11svh,112px)}
+main>#film{flex:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3vw;padding-bottom:clamp(22px,4svh,76px);min-height:calc(95svh - clamp(72px,10svh,105px) - clamp(44px,5.8svh,68px));--width:min(100%,max(222px,(100svh - clamp(212px,27svh,332px))*.8))}
+main #film[data-format=portrait]:before{background:radial-gradient(ellipse 49% 55% at 75% 48%,#32b1c17d,transparent),radial-gradient(ellipse 34% 32% at 54% 66%,#eac65738,transparent)}
+#film .screening:not(:fullscreen){display:grid;justify-items:center;width:100%;grid-column:2;grid-row:1/3;align-self:center;justify-self:center}
+#film video{aspect-ratio:4/5}
+#film .screening:not(:fullscreen) video{width:var(--width)}
+#film .transport{width:min(calc(100% + 10px),max(304px,var(--width) + 16px));margin:4px 0 0;gap:clamp(6px,.72vw,17px)}
+#film .film-title,#film .film-note{padding-left:3.25vw;max-width:none}
+#film .page-title{font-size:min(7.45vw,155px);letter-spacing:-.055em}
+html:lang(en) #film .page-title{font:italic 400 min(7.35vw,165px)/1.08 'Times New Roman',serif;letter-spacing:-.063em}
+#film .film-note p{font-size:clamp(16px,1.45vw,24px);max-width:25em;word-break:normal}
+#film .study-jump{font-size:14px;gap:20px}
+#film .study-jump span{font-size:18px}
+.table-notes{--song:'Times New Roman','Songti SC',STSong,'Noto Serif CJK SC',serif;--deep:#092b37;--lemon:#ffda54;--small:clamp(13px,1vw,17px);--gap:clamp(88px,11vw,215px);width:calc(100% - 2 * var(--pad));max-width:1690px;margin:auto}
+.table-notes *{min-width:0}
+.table-notes :is(input,a,button){scroll-margin-block:110px 26px}
+.table-notes img{height:auto}
+.tf-head,.tf-wipe figcaption,.tf-listen-row,.tf-label,.tf-key,.tf-readout{display:flex;justify-content:space-between;align-items:center;font-size:var(--small)}
+.tf-head{border-top:1px solid var(--line);min-height:clamp(58px,5.6vw,98px);color:var(--muted)}
+.tf-head h2,.tf-label b,.tf-readout b{font:inherit;margin:0}
+.tf-head h2{color:var(--ink)}
+.table-notes section{margin-block:var(--gap)}
+.table-notes #camera{margin-top:calc(var(--gap)*.55)}
+.tf-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5vw;margin:0 auto clamp(34px,4.8vw,95px);width:94%}
+.tf-intro h3{margin:0;font:400 clamp(42px,5vw,97px)/1.18 var(--song);letter-spacing:-.055em;text-wrap:balance}
+html:lang(en) .tf-intro h3{font-size:clamp(48px,6vw,120px);font-style:italic;line-height:.98}
+.tf-intro h3 span{display:block;margin-bottom:clamp(14px,1.48vw,26px);color:var(--accent);font:400 var(--small)/1.4 'Helvetica Neue',Arial,'PingFang SC',sans-serif;letter-spacing:0}
+.tf-intro p,.tf-listen>p{font-size:clamp(16px,1.39vw,24px);max-width:32em;line-height:1.88;text-wrap:pretty}
+html:lang(en) .tf-intro p,html:lang(en) .tf-listen>p{line-height:1.64}
+.tf-viewer{--accent:var(--lemon);background:var(--deep);color:#f8f6e8;padding:clamp(18px,3.25svh,50px) 4% 1%;font-variant-numeric:tabular-nums;isolation:isolate}
+.tf-map{display:none;position:relative;color:#badade}
+.tf-label,.tf-key{color:#dcf0ef}
+.tf-label .tf-time{font-variant-numeric:tabular-nums;color:var(--lemon)}
+.tf-key{justify-content:flex-start;gap:2em}
+.tf-key span{display:inline-flex;align-items:center;gap:.65em}
+.tf-key span:before{content:'';width:.72em;height:.92em;border:1.35px solid var(--lemon)}
+.tf-key span+span:before{width:.52em;height:.52em;border-radius:50%;background:var(--lemon)}
+.tf-readout{display:none}
+.tf-strip img{aspect-ratio:4/5}
+.tf-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw}
+.tf-viewer.ready{padding-bottom:clamp(9px,1svh,20px)}
+.ready .tf-twins{--height:min(43vw,54svh,850px);display:grid;grid-template:1fr auto / 1fr 1fr;gap:0 4%;width:min(100%,147svh);margin:auto;align-items:center}
+.ready .tf-map{display:grid;height:var(--height);grid-template-rows:auto minmax(0,1fr) auto;justify-items:stretch}
+.tf-map>svg{height:100%;min-height:0}
+.ready .tf-aperture{height:var(--height);aspect-ratio:4/5;overflow:hidden;justify-self:center;grid-area:1/2/3/3}
+.ready .tf-strip{display:block;height:100%;transform:translate3d(0,var(--tf-feed),0)}
+.ready .tf-strip img{height:100%;object-fit:cover}
+.ready .tf-readout{display:flex;grid-column:1;height:0;transform:translateY(-2.9em);align-self:end}
+.tf-readout .tf-width{font-size:1.18em;color:var(--lemon)}
+.tf-readout b{font:italic 1.68em/1 'Times New Roman',serif}
+.tf-map .tf-key{padding-top:4.2em}
+@media(prefers-reduced-motion:no-preference){
+ .tf-viewer.ready .tf-strip.shift{transition:transform 285ms cubic-bezier(.2,.69,.25,1)}
+}
+.tf-controls{max-width:147svh;margin:clamp(12px,1.6svh,26px) auto 0}
+.tf-controls input,.tf-player input{--track:var(--accent);appearance:none;display:block;width:100%;height:37px;margin:0;cursor:ew-resize;background:linear-gradient(to right,var(--track) var(--fill),#a9c5cb69 var(--fill)) center / 100% 2px no-repeat;touch-action:pinch-zoom}
+.table-notes input::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border:0;border-radius:50%;background:var(--track)}
+.table-notes input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--track)}
+.tf-stops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;margin-top:-5px}
+.tf-stops button{font-size:var(--small);color:#c3dbde;min-height:44px;padding:0 .55em}
+.tf-controls input{width:calc(83.33333% + 16px);margin-inline:auto}
+.tf-stops button:is(:hover,[aria-pressed=true]){color:var(--lemon)}
+.tf-hint,.tf-wipe figcaption span,.tf-player p,.tf-error{font-size:var(--small);line-height:1.6;color:var(--muted)}
+.tf-hint{display:flex;justify-content:space-between;align-items:center;gap:14px;max-width:147svh;margin:8px auto 0;border-top:1px solid #bedbdf3a;color:#c7dce1;padding-top:5px}
+.tf-start{display:inline-flex;align-items:center;gap:.52em;min-height:44px;white-space:nowrap;color:var(--lemon);flex:none}
+.tf-start svg{width:14px;flex:none}
+.table-notes .chapter-keys a:last-child:after{content:'↑'}
+/* A full-width drag surface with a real range underneath for the keyboard. */
+.tf-wipe{width:min(100%,129svh);margin:auto}
+.tf-glaze{position:relative;isolation:isolate}
+.tf-glaze:not(.direct)+figcaption{display:none}
+.tf-glaze span,.tf-native{display:inline-block;margin:1em 0 .4em;font-size:var(--small)}
+.tf-native{min-height:44px;color:var(--accent)}
+.tf-glaze img{pointer-events:none;aspect-ratio:1440/808}
+.tf-glaze.direct{touch-action:pan-y pinch-zoom;aspect-ratio:1440/808;cursor:ew-resize;-webkit-user-select:none;user-select:none}
+.direct .tf-fired{position:absolute;inset:0;clip-path:inset(0 0 0 var(--edge))}
+.tf-rail{position:absolute;inset:0 auto 0 var(--edge);width:2px;background:white;transform:translateX(-1px);box-shadow:0 0 7px #092b3733;pointer-events:none}
+.tf-rail b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(38px,4vw,66px);aspect-ratio:1;border-radius:50%;background:#fffdf2;display:grid;place-items:center;box-shadow:0 2px 17px #092b3740}
+.tf-rail svg{width:73%;stroke:var(--deep);stroke-width:1.6;fill:none}
+.tf-glaze input{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;width:100%;height:100%}
+.tf-glaze:has(:focus-visible){outline:2px solid var(--accent);outline-offset:6px}
+.tf-wipe figcaption{min-height:50px;padding-top:7px}
+.tf-wipe button{min-height:44px}
+.tf-wipe button[aria-pressed=true]{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.tf-compare{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(30px,6.5vw,130px);align-items:center}
+.tf-duet figcaption{display:grid;grid-template-columns:1fr 1fr;margin-bottom:.9em;font-size:var(--small);text-align:center}
+.tf-pair{position:relative;aspect-ratio:8/7;isolation:isolate;background:var(--tile)}
+.tf-pair:after{content:'';position:absolute;inset:0 auto 0 50%;width:2px;transform:translateX(-1px);background:var(--bg);pointer-events:none}
+.tf-pair video{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;opacity:0}
+.tf-pair video.ready{opacity:1}
+.tf-pair[data-ready]{cursor:pointer}
+.tf-listen{padding-right:6%}
+.tf-listen>p{color:var(--ink);font:400 clamp(24px,2.38vw,45px)/1.5 var(--song);letter-spacing:-.02em}
+html:lang(en) .tf-listen>p{line-height:1.17;letter-spacing:-.04em}
+.tf-player{margin-top:clamp(20px,3vw,56px);font-size:var(--small);font-variant-numeric:tabular-nums}
+.tf-player input{height:44px;background-image:linear-gradient(to right,var(--track) var(--fill),var(--line) var(--fill))}
+.tf-play{display:inline-flex;align-items:center;gap:1em;min-height:44px}
+.tf-play svg{width:18px}
+.tf-play path+path,.tf-play.on path:first-child{display:none}
+.tf-play.on path+path{display:block}
+.tf-beats{display:flex;justify-content:space-between;gap:6px}
+.tf-beats i{font:italic 1.45em/1.35 'Times New Roman',serif;display:block;color:var(--accent)}
+.tf-beats button{text-align:left;padding:5px 0 11px}
+.tf-beats button[aria-pressed=true]{box-shadow:inset 0 -1px var(--accent)}
+.tf-player p{margin-top:1.8em}
+.tf-end{border-top:1px solid var(--line);display:grid;grid-template-columns:auto auto 1fr auto;gap:24px 4vw;align-items:center;font-size:var(--small);padding:clamp(30px,5vw,80px) 0}
+.tf-end p,.tf-end span{font-size:inherit;display:block;color:var(--muted);line-height:1.65}
+.tf-end span{margin-bottom:4px}
+.tf-end a{min-height:44px;display:inline-flex;gap:1em;align-items:center;justify-self:start;border-bottom:1px solid var(--line)}
+.tf-end i{font-style:normal;font-size:1.38em}
+@media(max-width:900px){
+ .tf-end{grid-template-columns:1fr 1.4fr}
+ .tf-end a{justify-self:end}
+ .tf-listen{padding:0}
+ .tf-compare{gap:4vw}
+}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ main>#film{--width:min(100%,max(182px,(100svh - clamp(238px,28svh,306px) - min(14vw,100px))*.8));display:flex;align-items:stretch;flex-direction:column;min-height:0;gap:16px;padding:14px 0 clamp(36px,7vw,68px)}
+ main #film[data-format=portrait]:before{background:radial-gradient(ellipse 80% 51% at 50% 53%,#47bdca6e,transparent)}
+ #film .film-title,#film .film-note{padding:0;width:100%}
+ #film .page-title{font-size:min(12.3vw,85px);margin-bottom:9px}
+ html:lang(en) #film .page-title{font-size:min(14vw,96px)}
+ #film .transport{gap:8px;margin-top:1px;max-width:560px}
+ #film .film-note{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px}
+ #film .study-jump{margin-top:0;gap:8px}
+ .tf-intro{width:100%;grid-template-columns:1fr;gap:18px;margin-bottom:26px}
+ .tf-intro h3{font-size:min(9.9vw,66px)}
+ html:lang(en) .tf-intro h3{font-size:min(11vw,73px)}
+ .tf-intro p{max-width:38em}
+ .tf-compare{display:block}
+ .tf-duet{max-width:600px;margin:auto}
+ .tf-listen{margin:24px auto 0;max-width:600px}
+ .tf-player p{margin-top:1.15em}
+ .tf-end{grid-template-columns:1fr auto;gap:22px 4vw}
+ .tf-end p{grid-area:2/1/3/3}
+ .tf-end a{grid-area:3/1;justify-self:start}
+}
+@media(max-width:660px){
+ .table-notes{--small:13px}
+ .tf-viewer{margin-inline:calc(-1 * var(--pad));padding:20px var(--pad) 7px}
+ .ready .tf-twins{--height:55vw;grid-template:1fr auto/1fr auto;gap:17px 3%}
+ .ready .tf-aperture{grid-area:1/2}
+ .ready .tf-readout{height:auto;grid-column:1/-1;transform:none;align-items:baseline;border-top:1px solid #c9dad743;padding-top:12px}
+ .tf-readout b{font-size:1.42em}
+ .tf-key,.tf-label{gap:3vw;font-size:12px}
+ .tf-key span{gap:4px}
+ .tf-label b{display:none}
+ .tf-hint{font-size:12px;line-height:1.35}
+ .tf-hint span{max-width:60%}
+ .tf-map .tf-key{padding-top:0;flex-wrap:wrap;gap:0 8px}
+ .tf-controls{margin-top:0}
+ .tf-stops button{font-size:12px;padding:0 .25em}
+ .tf-wipe{width:100%}
+ .tf-wipe figcaption{flex-wrap:wrap;padding-top:0}
+ .tf-wipe figcaption span{order:1;width:100%;text-align:center}
+ .tf-glaze{margin-inline:calc(-1 * var(--pad));overflow:hidden}
+ .tf-glaze.direct,.tf-glaze img{aspect-ratio:1.17;object-fit:cover}
+ .tf-rail b{transform:translate(-50%,-50%) translateX(var(--tf-nudge,0px))}
+ .tf-strip{grid-template-columns:repeat(2,1fr)}
+ .tf-beats{font-size:13px}
+ .tf-beats button{min-width:44px}
+ .tf-compare{margin:auto}
+}
+@media(max-width:450px){
+ #film .credits{font-size:13px;letter-spacing:0}
+ #film .film-note p{font-size:15px}
+ .tf-end{grid-template-columns:1fr;gap:14px}
+ .tf-end p,.tf-end a{grid-area:auto}
+ html:lang(en) .tf-stops button{min-height:44px;padding:0;font-size:clamp(11px,2.95vw,12px);letter-spacing:-.02em}
+ .tf-intro p{font-size:15px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ main>#film{display:grid;--width:min(100%,max(160px,(100svh - 168px)*.8));grid-template-columns:1fr 1fr;padding-block:12px 24px}
+ #film .film-title,#film .film-note{padding:0}
+ #film .film-note{display:block}
+ #film .film-title .page-title{font-size:6.5vw}
+ #film .transport{gap:4px;font-size:12px}
+ .tf-wipe{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.table-notes *{transition:none!important}}
+:root{scroll-behavior:auto}
+
+/* A chapter owns its extra distance. Removing the attribute restores normal
+   flow, including after a live change to Reduce Motion. */
+[data-pin]::after{content:"";display:block;height:var(--travel)}
+[data-pin]>[data-still]{position:sticky;top:var(--lock)}
+.chapter-progress{display:none}
+main>header[data-reading]>.chapter-progress{display:block;position:absolute;inset:auto var(--pad) 0;height:1px;z-index:1;background:var(--accent);transform-origin:left;transform:scaleX(0);will-change:transform;pointer-events:none}
+/* Let the colour of each film fall off into the site's silver surface.
+   The transport and the poster itself stay at their native positions. */
+#film{position:relative;isolation:isolate;--fade:0;--tint:.78}
+[data-theme=dark] #film{--tint:.43}
+#film:before{content:"";position:absolute;inset:0 calc(-1 * var(--pad));pointer-events:none;z-index:-1;opacity:calc(var(--tint) * (1 - var(--fade)));transform:translateY(calc(12% * var(--fade)))}
+#film[data-format=portrait]:before{background:radial-gradient(ellipse 48% 50% at 76% 49%,#ffc57898,transparent 96%),radial-gradient(ellipse 54% 38% at 52% 58%,#edaa5f44,transparent)}
+#film[data-format=landscape]:before{background:radial-gradient(ellipse 68% 49% at 65% 50%,#909ce584,transparent 94%),radial-gradient(ellipse 50% 40% at 37% 59%,#ecb6b362,transparent)}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #film[data-format=portrait]:before{background:radial-gradient(ellipse 76% 47% at 50% 54%,#f8ac5b98,transparent)}
+ #film[data-format=landscape]:before{background:radial-gradient(ellipse 85% 44% at 50% 53%,#969ff1a0,transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}
+}
+@media print{
+ [data-pin]::after,main>header[data-reading]>.chapter-progress{display:none}
+ [data-pin]>[data-still],main>header{position:relative;top:auto}
+}
+
+/* A short printed table of contents doubles as a set of deep links. */
+.chapter-keys{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 clamp(30px,4vw,86px);gap:1.8vw}
+.chapter-keys a{position:relative;display:flex;align-items:center;gap:.8em;min-height:52px;font-size:clamp(14px,1.13vw,18px);border-top:1px solid var(--line);scroll-margin:116px}
+.chapter-keys a:after{content:'↘';margin-left:auto;font-size:1.14em;line-height:1}
+.chapter-keys i{color:var(--accent);font:italic 1.3em/1 'Times New Roman',serif}
+@media(hover:hover){
+ .chapter-keys a:hover{border-color:var(--accent)}
+}
+@media(max-width:740px){
+ .chapter-keys{grid-template-columns:repeat(2,1fr);gap:0 5vw}
+ .chapter-keys a{font-size:13px;gap:6px;min-height:46px}
+}
+@media(max-width:359px){
+ .chapter-keys a{font-size:12px;gap:4px}
+ .chapter-keys a:after{display:none}
+}
+:root:has(.af :target,.tea :target,#jasper-os :target){scroll-behavior:auto}
+</style>
+<noscript><style>#notes noscript{display:contents}#notes [data-src],#notes picture:has([data-src]){display:none!important}</style></noscript>
+</head>
+<body data-revision="e1c0bb83ce5b" data-page="work-table-for-one">
+<script>// Apply the saved light or dark mode before the first visible element.
+const previewTone=new URLSearchParams(location.search).get('accent')
+if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
+let dark=false
+function applyTheme(){
+ document.body.dataset.theme=dark?'dark':'light'
+ document.querySelector('meta[name="theme-color"]').content=dark?'#14161a':'#eff1f4'
+}
+function restoreTheme(){
+ try{dark=localStorage.getItem('tj.dark')==='true'}catch{}
+ applyTheme()
+}
+restoreTheme()
+</script>
+<main>
+<header>
+<a class="brand" href="./" aria-label="Tang Jian’s portfolio home"><span id="mark"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.90447) translate(-97.7 -101.6)"><g transform="rotate(0 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(120 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g><g transform="rotate(240 100 100)"><path d="M14,45Q79,65 100,3C125,45 156,21 186,40C145,42 126,84 104,91C125,58 75,43 68,76Z"/></g></g></svg><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 200"><g transform="translate(100 100) scale(0.92324) translate(-94.2 -103.6)"><g transform="rotate(0 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(120 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g><g transform="rotate(240 100 100)"><path d="M26,49Q79,62 99,7C132,54 160,1 185,45C132,30 127,84 104,91C122,57 72,34 64,73Z"/></g></g></svg></span><span>Jasper<span class="cn">Tang Jian</span></span></a>
+<nav aria-label="Main navigation">
+<a aria-current="location" href="work.html">Work</a>
+<a href="lab.html">Lab</a>
+<a href="about.html">About</a>
+<a class="language" href="../work-table-for-one.html" lang="zh-CN" hreflang="zh-CN" aria-label="切换至中文" title="切换至中文">中文</a>
+<button id="night" aria-label="Toggle dark mode" title="Toggle dark mode" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.5a9.5 9.5 0 0 1 0 19Z"/></svg></button>
+</nav>
+</header>
+<div class="page-tools" role="group" aria-label="Page navigation">
+<a class="back-to-work" href="work.html">← All work</a>
+<a class="home-link" href="./"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h10a4 4 0 0 1 0 8h-2M7 4 3 8l4 4"/></svg>Home</a>
+</div>
+<article id="film" class="section film" data-format="portrait">
+<div class="film-title">
+<h1 class="page-title">Table for One</h1>
+<div class="credits">2026　/　JACQUEMUS spec film</div>
+</div>
+<figure class="screening" aria-label="Table for One">
+<video controls playsinline preload="none" poster="data:image/webp;base64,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" data-poster="../work-table-for-one.poster.webp?v=a84c9c00c98c" src="../work-table-for-one-720.mp4?v=5b997ff0de02" aria-label="Table for One" aria-describedby="synopsis"></video>
+<div class="transport" hidden>
+<button class="playback" type="button" aria-label="Play film">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 4l14 8-14 8Z"/><path class="pause" d="M5.5 4h4.5v16H5.5zM14 4h4.5v16H14z"/></svg>
+</button>
+<span class="elapsed">0:00</span>
+<input type="range" min="0" max="15" step="any" value="0" aria-label="Seek through the film" aria-valuetext="0 seconds">
+<time datetime="PT15S">0:15</time>
+<button class="volume" type="button" aria-label="Mute">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="audible" d="M15.6 8.6a5 5 0 0 1 0 6.8m2.9-9.6a9 9 0 0 1 0 12.4"/><path class="silent" d="m16.5 10 4 4m0-4-4 4"/></svg>
+</button>
+<button class="fullscreen" type="button" aria-label="Full screen">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="expand" d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/><path class="shrink" d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg>
+</button>
+</div>
+<figcaption id="synopsis" hidden>No dialogue. A swimmer cuts through blue water. A shadow falls across her and splits into four prongs. As the camera pulls back, the sea turns out to be sitting in a porcelain plate. A fork settles softly on a striped napkin. The music and the sounds of the sea carry on.</figcaption>
+<p class="film-error" role="status" hidden>The film couldn’t load. Please refresh the page to try again.</p>
+</figure>
+<div class="film-note"><p>I did ask for a sea view.</p><a class="study-jump" href="#notes">Production notes <span aria-hidden="true">↓</span></a></div>
+</article>
+
+<script>const english=true;const films={"work-table-for-one":{"cover":"work-table-for-one.webp","fineDetail":true,"poster":"work-table-for-one.poster.webp?v=a84c9c00c98c","smallCover":"work-table-for-one-compact.webp","smallPoster":"work-table-for-one-compact.poster.webp","files":[["work-table-for-one-360.mp4?v=ed799551053b",377147],["work-table-for-one-540.mp4?v=41d5eb53df11",897974],["work-table-for-one-720.mp4?v=5b997ff0de02",2167873],["work-table-for-one-1080.mp4?v=a6bc6c12601f",5232581],["work-table-for-one.mp4?v=2816fea05468",13590079]],"hevc":[["work-table-for-one-hevc-light.mp4?v=b154b822ae28",915906],["work-table-for-one-hevc-hd.mp4?v=e60507d8eccd",1819028],["work-table-for-one-hevc-full.mp4?v=f4a4b5eb455f",3607781],["work-table-for-one-hevc-fine.mp4?v=35355982a652",8661560]],"mobile":[["work-table-for-one-avc-mobile.mp4?v=b96916b61fb5",1034912],["work-table-for-one-hevc-mobile.mp4?v=e7876b965a55",1049366]]}};
+const playerBytes=46080;
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+
+// Pointer capture still lets WebKit start a text selection on a drag.
+// Stop only selections that begin on controls. Keep focus, links, native
+// scrolling and selection in the surrounding article intact.
+for(const surface of all('header,.page-tools,.light-stage,.os-compare,#relief')){
+ surface.addEventListener('selectstart',event=>event.preventDefault())
+}
+
+function setupTouchScroll(){
+ const main=$('main'),root=document.scrollingElement||document.documentElement
+ const viewport=window.visualViewport
+ const zoomed=()=>viewport?.scale>1
+ const limit=()=>root.scrollHeight-root.clientHeight
+ let pending=false
+ function checkHeight(){
+  pending=false
+  document.body.toggleAttribute('data-fits',!zoomed()&&limit()<=0)
+ }
+ function queueCheck(){
+  if(pending)return
+  pending=true
+  requestAnimationFrame(checkHeight)
+ }
+ if('ResizeObserver' in window)new ResizeObserver(queueCheck).observe(main)
+ window.addEventListener('resize',queueCheck)
+ window.addEventListener('pageshow',queueCheck)
+ viewport?.addEventListener('resize',queueCheck)
+ checkHeight()
+
+ // Leave the whole swipe to the browser when the viewport has a native stop.
+ // Adding a blocking touchmove even briefly invalidates the scroll hit region.
+ if(window.getComputedStyle(root).overscrollBehaviorY==='none')return
+
+ // Older web views need a fallback only for an outward pull at the boundary.
+ let lastX,lastY
+ function releaseEdge(){
+  main.removeEventListener('touchmove',checkPull)
+ }
+ function checkPull(e){
+  if(e.touches.length!==1||zoomed()||!e.cancelable)return releaseEdge()
+  const {clientX,clientY}=e.touches[0],dx=clientX-lastX,dy=clientY-lastY
+  if(Math.abs(dy)<=Math.abs(dx))return
+  if(dy>0?root.scrollTop>0:root.scrollTop<limit()-0.5)return releaseEdge()
+  // Reverse from here without having to retrace the blocked part of the swipe.
+  lastX=clientX
+  lastY=clientY
+  e.preventDefault()
+ }
+ main.addEventListener('touchstart',e=>{
+  releaseEdge()
+  if(e.touches.length!==1||zoomed()||e.target.closest('.sculpture,#relief,.timeline,.light-stage,input,video[controls]'))return
+  if(root.scrollTop>0&&root.scrollTop<limit()-0.5)return
+  lastX=e.touches[0].clientX
+  lastY=e.touches[0].clientY
+  main.addEventListener('touchmove',checkPull,{passive:false})
+ },{passive:true})
+ main.addEventListener('touchend',releaseEdge,{passive:true})
+ main.addEventListener('touchcancel',releaseEdge,{passive:true})
+}
+if(window.navigator?.maxTouchPoints)setupTouchScroll()
+
+// Collapsing the phone's browser toolbar should not re-render stationary artwork.
+function watchArtSize(element,redraw){
+ if(window.navigator?.maxTouchPoints&&'ResizeObserver' in window)new ResizeObserver(redraw).observe(element)
+ else window.addEventListener('resize',redraw)
+}
+
+// Absorb finger jitter on each axis without locking a rotation to either one.
+function touchTravel(distance){
+ return Math.sign(distance)*Math.max(0,Math.abs(distance)-6)
+}
+
+// A vertical start on a horizontal control is neither a tap nor a lost drag.
+function startsSlide(start,e,threshold){
+ const dx=Math.abs(e.clientX-start.x),dy=Math.abs(e.clientY-start.y)
+ if(!start.touch)return Math.max(dx,dy)>=threshold
+ if(Math.max(dx,dy)>6)start.moved=true
+ return dx>6&&dy<=dx*1.5
+}
+
+function syncThemeButton(){
+ $('#night').setAttribute('aria-pressed',String(dark))
+}
+$('#night').onclick=()=>{
+ dark=!dark
+ applyTheme()
+ syncThemeButton()
+ try{localStorage.setItem('tj.dark',dark)}catch{}
+}
+syncThemeButton()
+
+// Offline home links must open the document, not a folder listing.
+for(const link of all('a[href]')){
+ if(location.protocol==='file:'){
+  const raw=link.getAttribute('href')
+  if(['./','../','en/'].includes(raw))link.href+='index.html'
+  else if(/^[a-z0-9-]+\.html\?rev=[0-9a-f]{12}$/.test(raw))link.href=raw.split('?')[0]
+ }
+ if(!document.body.dataset.accent)continue
+ const url=new URL(link.href)
+ if(url.origin!==location.origin||url.protocol!==location.protocol)continue
+ url.searchParams.set('accent',document.body.dataset.accent)
+ link.href=url.href
+}
+window.addEventListener('pageshow',event=>{
+ if(!event.persisted)return
+ restoreTheme()
+ syncThemeButton()
+})
+
+// Each normal rendition has at least 720 lines on its short side. Only a
+// visitor who enables data saving opts into the smaller H.264 encodes.
+function filmTier(mbps,efficient=false,save=false,fineDetail=false){
+ if(save)return mbps<.65?0:1
+ // Moving water needs a higher bitrate than flat colour. Leave headroom for
+ // the first few fragments while the browser finishes reading the page.
+ if(fineDetail){
+  if(efficient)return mbps<1.45?2:mbps<2.9?3:mbps<6.6?4:5
+  return mbps<4.1?2:mbps<10.5?3:4
+ }
+ if(efficient)return mbps<.78?2:mbps<1.26?3:mbps<3.1?4:5
+ return mbps<2.4?2:mbps<8?3:4
+}
+const delivery=(()=>{
+ if(!['http:','https:','file:'].includes(location.protocol))return null
+ const local=location.protocol==='file:',root=new URL(english?'../':'./',location.href)
+ const url=path=>new URL(path,root).href
+ const connection=navigator.connection,save=!!connection?.saveData
+ const narrow=()=>matchMedia('(max-width: 760px), (max-height: 540px)').matches
+ // Sample the preceding page as the visitor leaves. Some browsers have no
+ // Network Information API, and the current navigation may still be streaming.
+ function sample(){
+  const nav=performance.getEntriesByType?.('navigation')[0]
+  if(!nav?.transferSize||nav.encodedBodySize<12000||nav.responseEnd<=nav.responseStart)return 0
+  return nav.encodedBodySize*.008/Math.max(35,nav.responseEnd-nav.responseStart)
+ }
+ let recent=0
+ if(!local){
+  try{
+   const [time,rate]=JSON.parse(sessionStorage.getItem('tj.transfer')||'[]')
+   if(Date.now()-time<90000&&Number.isFinite(rate)&&rate>0)recent=rate
+  }catch{}
+  window.addEventListener('pagehide',()=>{
+   const rate=sample()
+   if(rate)try{sessionStorage.setItem('tj.transfer',JSON.stringify([Date.now(),rate]))}catch{}
+  })
+ }
+ function entering(){
+  if(typeof playerBytes!=='number'||document.readyState!=='loading')return 0
+  const nav=performance.getEntriesByType?.('navigation')[0]
+  if(!nav?.responseStart||nav.responseEnd)return 0
+  const ms=performance.now()-nav.responseStart
+  return ms>85?playerBytes*.008/ms:0
+ }
+ function rate(){
+  if(local)return Infinity
+  const measured=sample()||entering()||recent
+  const hint=connection?.downlink||0
+  if(save||/2g/.test(connection?.effectiveType))return Math.min(hint||.5,measured||.5)
+  if(connection?.effectiveType==='3g')return Math.min(hint||1.3,measured||1.3)
+  return measured||hint||2.2
+ }
+ // Gate on a video codec, not MP4 or AAC support. A browser can otherwise
+ // report successful playback of a movie with only the sound track decoded.
+ const codec=file=>'video/mp4; codecs="hvc1.1.6.'+(/-hevc-(?:light|mobile)\./.test(file)?'L93':'L120')+'.90, mp4a.40.2"'
+ function menu(film,compatible=false){
+  const Media=window.ManagedMediaSource||window.MediaSource
+  const speed=rate()
+  const hevc=!compatible&&!local&&!save&&film.hevc.length>0&&
+   document.createElement('video').canPlayType(codec(film.hevc[1][0]))==='probably'
+  const efficient=hevc&&!!window.AbortController&&!!window.ReadableStream&&!!window.fetch&&
+   !!Media?.isTypeSupported?.(codec(film.hevc[1][0]))
+  const files=efficient?[...film.files.slice(0,2),...film.hevc]:film.files.slice()
+  // Native in-app players may support HEVC but not script-managed buffers.
+  // Use a fast-start HD MP4 in that case, with AVC as the universal fallback.
+  if(!efficient&&!save&&speed<(film.fineDetail?1.65:1.15)&&film.mobile.length)files[2]=film.mobile[hevc?1:0]
+  const level=Math.min(files.length-1,filmTier(speed,efficient,save,film.fineDetail))
+  return {files,level,efficient}
+ }
+ // Only completed, versioned MP4s go here. Normal HTTP caching handles HTML
+ // and art. Nothing intercepts navigations or the site's revision check.
+ function access(action,write=false){
+  return new Promise((resolve,reject)=>{
+   const open=indexedDB.open('tj-films',1)
+   open.onupgradeneeded=()=>open.result.createObjectStore('prints')
+   open.onerror=open.onblocked=()=>reject()
+   open.onsuccess=()=>{
+    const db=open.result
+    try{
+     const tx=db.transaction('prints',write?'readwrite':'readonly')
+     const request=action(tx.objectStore('prints'))
+     tx.oncomplete=()=>resolve(request.result)
+     tx.onabort=()=>reject()
+    }catch(error){reject(error)}
+    finally{db.close()}
+   }
+  })
+ }
+ const keys=()=>access(store=>store.getAllKeys())
+ function store(film,[file,bytes],data){
+  if(data?.byteLength!==bytes||save)return Promise.resolve()
+  return access(table=>{
+   for(const [old] of [...film.files,...film.hevc,...film.mobile])if(old!==file)table.delete(old)
+   return table.put(data,file)
+  },true)
+ }
+ async function ready(files,level){
+  const saved=await keys()
+  // Both top prints are 1080p. Reuse either when a subsequent page has
+  // a higher speed estimate, but never substitute a cached smaller image.
+  const minimum=Math.min(level,Math.max(0,files.length-2))
+  const hit=files.slice(minimum).reverse().find(([file])=>saved.includes(file))
+  if(!hit)return
+  const [file,bytes]=hit
+  // Private WebKit contexts can persist bytes across pages but reject Blobs.
+  const data=await access(store=>store.get(file))
+  if(data?.byteLength===bytes)return {print:hit,data}
+  await access(store=>store.delete(file),true)
+ }
+ return {local,save,url,narrow,rate,menu,codec,access,keys,store,ready}
+})()
+
+// One request, many independently appendable media fragments. The browser
+// can start decoding before a slow origin has delivered the complete film.
+// Keep a conventional MP4 source available for remote playback.
+function streamFilm(print,film,alternate,fail,cached){
+ const [file,size]=print
+ const Media=window.ManagedMediaSource||window.MediaSource
+ const type=delivery.codec(file)
+ const controller=new AbortController(),{signal}=controller
+ const source=new Media(),target=URL.createObjectURL(source)
+ const add=(src,type)=>{
+  const child=document.createElement('source')
+  child.type=type
+  child.src=src
+  movie.appendChild(child)
+ }
+ let complete=false
+ function dispose(){
+  controller.abort()
+  URL.revokeObjectURL(target)
+ }
+ async function pump(){
+  const stream=source.addSourceBuffer(type)
+  source.duration=Number(seek.max)
+  // A cached print uses the same timeline as a first visit. Native MP4
+  // readers can otherwise shift the beginning by two reordered frames.
+  function append(data){
+   return new Promise((resolve,reject)=>{
+    stream.onupdateend=resolve
+    stream.onerror=stream.onabort=reject
+    stream.appendBuffer(data)
+   })
+  }
+  let data=cached
+  if(cached)await append(cached)
+  else{
+   const response=await fetch(delivery.url(file),{signal,priority:'high'})
+   if(response.status!==200||!response.body||!response.headers.get('content-type')?.startsWith('video/mp4'))throw Error()
+   const reader=response.body.getReader()
+   const copy=new Uint8Array(size)
+   let offset=0
+   while(!signal.aborted){
+    const {value,done}=await reader.read()
+    if(done)break
+    copy.set(value,offset)
+    offset+=value.byteLength
+    await append(value)
+   }
+   if(signal.aborted)return
+   if(offset!==size)throw Error()
+   data=copy.buffer
+  }
+  if(signal.aborted)return
+  source.endOfStream()
+  complete=true
+  buffered()
+  if(!cached)delivery.store(film,print,data).catch(()=>{})
+ }
+ const watchdog=setTimeout(()=>{if(!signal.aborted&&!movie.readyState&&!document.hidden)fail()},5000)
+ source.addEventListener('sourceopen',()=>{
+  pump().catch(()=>{if(!signal.aborted)fail()})
+ },{once:true})
+ source.addEventListener('sourceclose',()=>{if(!complete)dispose()},{once:true})
+ signal.addEventListener('abort',()=>clearTimeout(watchdog),{once:true})
+ movie.removeAttribute('src')
+ movie.replaceChildren()
+ add(target,type)
+ add(alternate,'video/mp4')
+ movie.preload='auto'
+ movie.load()
+ return {dispose,get complete(){return complete}}
+}
+
+// Keep native controls when scripting is unavailable. The enhanced controls
+// live below the picture so the artwork remains visible even while paused.
+const screenBox=$('.screening'),movie=$('video'),bar=$('.transport')
+const playback=$('.playback'),audioToggle=$('.volume'),expand=$('.fullscreen')
+const seek=$('.transport input'),elapsed=$('.elapsed'),problem=$('.film-error')
+const stamp=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+// A cached film is complete, so it can seek locally. Never wait for a
+// speculative download or switch sources under an early click / chapter jump.
+function preparePrint(){
+ if(!delivery)return
+ const {local,save,url,menu,ready,narrow,rate}=delivery
+ const film=films[document.body.dataset.page]
+ // A tap during the short cache lookup must already have a playable URL.
+ const native=menu(film,true)
+ const onscreen=()=>!document.hidden&&(!location.hash||location.hash==='#film')
+ let {files,level,efficient}=onscreen()?menu(film):native
+ let blob,channel,claimed=false,stall,retried=false,away=false
+ const fallback=url(native.files[native.level][0])
+ const initial=efficient?fallback:url(files[level][0])
+ if(movie.src!==initial)movie.src=initial
+ const show=()=>{
+  if(onscreen()&&!save&&!away)movie.preload='auto'
+ }
+ function claim(){claimed=true}
+ movie.addEventListener('play',claim)
+ movie.addEventListener('seeking',claim)
+ seek.addEventListener('input',claim)
+ // A still is already in the document. Sharpen it if a visitor stays to
+ // read, never replace a frame after playback has started.
+ function sharpen(){
+  if(claimed||!onscreen()||!movie.paused||away)return
+  const image=new Image()
+  image.fetchPriority='low'
+  image.onload=()=>{
+   if(!claimed&&movie.paused&&!movie.currentTime&&!away)movie.poster=image.src
+  }
+  image.src=url(narrow()&&film.smallPoster||film.poster)
+ }
+ function clear(){clearTimeout(stall)}
+ function release(){
+  clear()
+  channel?.dispose()
+  channel=null
+  if(blob){URL.revokeObjectURL(blob);blob=null}
+ }
+ function replace(next,at,resume){
+  release()
+  movie.replaceChildren()
+  level=next
+  problem.hidden=true
+  movie.src=url(files[level][0])
+  if(at)movie.currentTime=at
+  if(resume)startFilm()
+ }
+ function retry(){
+  if(retried||away||local||!blob&&files.length<=1)return
+  retried=true
+  const at=movie.currentTime,resume=!movie.paused
+  if(efficient){
+   // Some embedded players accept the codec string but expose only audio.
+   files=native.files
+   efficient=false
+   replace(Math.min(3,native.level),at,resume)
+  }else{
+   const next=save?1-level:level===2?3:2
+   if(!blob&&film.mobile.includes(files[level])){
+    files=film.files
+    replace(2,at,resume)
+   }else replace(blob?level:next,at,resume)
+  }
+ }
+ // Bound the storage lookup. Never interrupt a tap or a chapter jump to
+ // correct an estimate when a long article finishes loading.
+ async function start(){
+  if(!local&&!save&&onscreen()){
+   let hit,timer
+   try{
+    hit=await Promise.race([ready(files,level),new Promise(resolve=>{timer=setTimeout(resolve,80)})])
+   }catch{}finally{clearTimeout(timer)}
+   if(!claimed&&movie.paused&&!movie.currentTime&&!movie.seeking&&!away&&onscreen()&&movie.networkState!==movie.NETWORK_LOADING){
+    if(efficient){
+     try{channel=streamFilm(hit?.print||files[level],film,fallback,retry,hit?.data)}catch{retry()}
+    }else if(hit){
+     blob=URL.createObjectURL(new Blob([hit.data],{type:'video/mp4'}))
+     movie.src=blob
+    }
+   }else if(efficient){
+    efficient=false
+    files=native.files
+    level=native.level
+   }
+  }
+  show()
+  if(!save)setTimeout(sharpen,rate()>3?80:750)
+ }
+ function recover(){
+  if(movie.paused||movie.ended||movie.seeking||movie.readyState>=3||blob||level<=2||document.hidden||away)return
+  const at=movie.currentTime
+  if(efficient&&channel){
+   release()
+   level=2
+   try{
+    channel=streamFilm(files[level],film,url(film.files[2][0]),retry)
+    if(at)movie.currentTime=at
+    startFilm()
+   }catch{retry()}
+  }else replace(2,at,true)
+ }
+ movie.addEventListener('waiting',()=>{
+  clear()
+  // A brief wait for range negotiation or a manual seek is not evidence
+  // that the visitor needs a different file.
+  if(!movie.seeking&&!movie.paused&&level>2&&!blob&&!local)
+   stall=setTimeout(recover,movie.currentTime>0?1200:3500)
+ })
+ for(const type of ['playing','pause','ended','error','seeking','emptied'])movie.addEventListener(type,clear)
+ movie.addEventListener('error',()=>{if(movie.error)retry()})
+ movie.addEventListener('loadeddata',()=>{if(efficient&&!movie.videoWidth)retry()})
+ window.addEventListener('pagehide',e=>{
+  away=true
+  clear()
+  if(!e.persisted)return release()
+  if(channel&&!channel.complete){
+   const at=movie.currentTime
+   release()
+   movie.replaceChildren()
+   movie.preload='none'
+   movie.src=fallback
+   efficient=false
+   files=native.files
+   level=native.level
+   if(at)window.addEventListener('pageshow',()=>{movie.currentTime=at},{once:true})
+  }
+ })
+ window.addEventListener('pageshow',()=>{away=false})
+ document.addEventListener('visibilitychange',show)
+ return start()
+}
+function reflect(button,key,on,label){
+ button.classList.toggle(key,on)
+ button.setAttribute('aria-label',label)
+ button.title=label
+}
+function showPlayback(){
+ const playing=!movie.paused&&!movie.ended
+ reflect(playback,'playing',playing,movie.ended?'Replay':playing?'Pause':'Play film')
+}
+function showSound(){
+ reflect(audioToggle,'muted',movie.muted,movie.muted?'Unmute':'Mute')
+}
+function showProgress(){
+ const seconds=movie.ended?Number(seek.max):movie.currentTime
+ seek.value=seconds
+ seek.style.setProperty('--progress',100*seconds/seek.max+'%')
+ const second=movie.ended?Math.round(seconds):Math.floor(seconds)
+ const time=stamp(second)
+ if(elapsed.textContent!==time){
+  elapsed.textContent=time
+  seek.setAttribute('aria-valuetext',english?second+' of '+Math.round(seek.max)+' seconds':second+' 秒，共 '+Math.round(seek.max)+' 秒')
+ }
+}
+// Only redraw the playhead when the film is actually advancing.
+let ticker
+function followFilm(){
+ showProgress()
+ if(!movie.paused&&!movie.ended&&movie.readyState>=3)ticker=requestAnimationFrame(followFilm)
+}
+function buffered(){
+ const spans=movie.buffered
+ let end=0
+ for(let i=0;i<spans.length;i++)if(spans.start(i)<=movie.currentTime+.05&&spans.end(i)>=movie.currentTime)end=spans.end(i)
+ seek.style.setProperty('--buffer',Math.min(100,100*end/seek.max)+'%')
+}
+async function startFilm(){
+ const source=movie.src
+ problem.hidden=true
+ if(movie.error)movie.load()
+ try{await movie.play()}
+ catch(error){if(error.name!=='AbortError'&&source===movie.src)problem.hidden=false}
+}
+function toggleFilm(){
+ if(!movie.paused){movie.pause();return}
+ return startFilm()
+}
+playback.onclick=toggleFilm
+movie.onclick=()=>{
+ playback.focus({preventScroll:true})
+ toggleFilm()
+}
+audioToggle.onclick=()=>{movie.muted=!movie.muted}
+seek.oninput=()=>{
+ if(!movie.readyState&&movie.networkState!==movie.NETWORK_LOADING&&!movie.querySelector('source'))movie.load()
+ movie.currentTime=Number(seek.value)
+ showProgress()
+}
+movie.onloadedmetadata=()=>{
+ if(Number.isFinite(movie.duration))seek.max=movie.duration
+ showProgress()
+}
+movie.ontimeupdate=showProgress
+movie.onprogress=movie.onemptied=buffered
+movie.onseeked=()=>{showPlayback();buffered()}
+movie.onplay=movie.onpause=()=>{
+ cancelAnimationFrame(ticker)
+ showPlayback()
+ showProgress()
+}
+movie.onwaiting=()=>{
+ cancelAnimationFrame(ticker)
+ playback.classList.toggle('waiting',!movie.paused)
+}
+movie.onplaying=()=>{
+ cancelAnimationFrame(ticker)
+ playback.classList.toggle('waiting',false)
+ followFilm()
+}
+movie.onended=()=>{showPlayback();showProgress()}
+movie.onvolumechange=showSound
+movie.onerror=()=>{problem.hidden=false;showPlayback()}
+window.addEventListener('pagehide',()=>movie.pause())
+
+if(document.fullscreenEnabled&&screenBox.requestFullscreen){
+ expand.onclick=async()=>{
+  try{
+   if(document.fullscreenElement===screenBox)await document.exitFullscreen()
+   else await screenBox.requestFullscreen()
+  }catch{useSystemPlayer()}
+ }
+ document.addEventListener('fullscreenchange',()=>{
+  const full=document.fullscreenElement===screenBox
+  reflect(expand,'active',full,full?'Exit full screen':'Full screen')
+ })
+}else if(movie.webkitEnterFullscreen){
+ expand.onclick=useSystemPlayer
+}else expand.hidden=true
+function useSystemPlayer(){
+ if(movie.webkitEnterFullscreen){
+  try{movie.webkitEnterFullscreen();return}catch{}
+ }
+ // A browser may reserve full screen for its own controls.
+ movie.onclick=null
+ movie.controls=true
+ bar.hidden=true
+}
+showPlayback()
+showSound()
+showProgress()
+movie.controls=false
+bar.hidden=false
+const printReady=preparePrint()
+
+// A film playing up top has priority. Prime only the demonstration the
+// reader is approaching, without changing its still, controls or playhead.
+function nearStudy(element,load){
+ if(!delivery||delivery.save||!window.IntersectionObserver)return
+ let near=false
+ function check(){
+  if(!near||!movie.paused||document.hidden||navigator.connection?.saveData)return
+  observer.disconnect()
+  movie.removeEventListener('pause',check)
+  document.removeEventListener('visibilitychange',check)
+  load()
+ }
+ const observer=new IntersectionObserver(([entry])=>{
+  near=entry.isIntersecting
+  check()
+ },{rootMargin:'520px 0px'})
+ observer.observe(element)
+ movie.addEventListener('pause',check)
+ document.addEventListener('visibilitychange',check)
+}
+</script>
+<article class="table-notes" id="notes" aria-labelledby="notes-title">
+<div class="tf-head"><h2 id="notes-title">Production notes</h2><span>4∶5　/　24 fps　/　00:15</span></div>
+<nav class="chapter-keys" aria-label="Production notes">
+<a href="#camera"><i>01</i>Camera</a><a href="#waterline"><i>02</i>Waterline</a>
+<a href="#fork"><i>03</i>The fork</a><a href="#film"><i>04</i>Back to the film</a>
+</nav>
+<section id="camera" aria-labelledby="tf-camera">
+<div class="tf-intro">
+<h3 id="tf-camera"><span>01　/　Camera</span>From sea to table</h3>
+<p>A cut would have put the sea and the plate in two different places. I wanted you to keep watching her swim. The shadow of a fork slips across her back just before the first sliver of white china comes into view.</p>
+</div>
+<div id="camera-move">
+<div class="tf-viewer">
+<div class="tf-twins">
+<div class="tf-map">
+<div class="tf-label"><b>Overhead plan</b><span class="tf-time">00:00:00</span></div>
+<svg viewBox="-240 -280 480 560" role="img" aria-label="An overhead plan of the table. The yellow frame straightens and widens until the entire place setting comes into view.">
+<defs>
+<pattern id="tf-weave" width="21" height="260" patternUnits="userSpaceOnUse"><rect width="10" height="260" opacity=".23" fill="currentColor"/></pattern>
+<pattern id="tf-tide" width="33" height="12" patternUnits="userSpaceOnUse"><path d="M0 6Q8 1 16.5 6T33 6" stroke="currentColor" stroke-width=".9" opacity=".36" fill="none"/></pattern>
+</defs>
+<g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">
+<g transform="translate(-120 -201) rotate(34)">
+<path d="M-47 0 Q-46 -6 -38 -8 C-14 -58 31 -31 39 -9 L45 -6 Q52 1 43 7 C18 48 -33 37 -41 6Z"/>
+<path d="M-47 0 Q-69 -21 -83 -35 M-54 -8 Q-92 -4 -94 16 Q-61 16 -54 -8 M-62 -17 Q-59 -45 -22 -53 Q-33 -22 -62 -17"/>
+</g>
+<circle cx="127" cy="-205" r="41"/><circle cx="127" cy="-205" r="36"/><circle cx="127" cy="-205" r="25"/>
+<g transform="rotate(2 -155 0)">
+<rect x="-201" y="-129" width="86" height="256" fill="url(#tf-weave)"/>
+</g>
+<circle r="140" fill="var(--deep)"/><circle r="136"/><circle r="99.5" fill="url(#tf-tide)"/>
+<path d="M-148 -110 Q-145 -87 -145 -64 Q-145 -55 -154 -48 Q-158 -42 -157 -23 L-153 106 Q-153 115 -160 115 Q-167 115 -167 106 L-163 -23 Q-162 -42 -166 -48 Q-175 -55 -175 -64 Q-175 -87 -172 -110 L-171 -67 Q-169 -63 -168 -67 L-165 -110 L-163 -67 Q-160 -63 -159 -67 L-156 -110 L-153 -67 Q-151 -63 -150 -67Z" fill="var(--deep)"/>
+<path d="M168 -125 Q148 -128 152 -10 L158 -8 L158 113 Q158 120 168 118 L172 115 L172 -85 Q172 -111 168 -125Z"/>
+<path d="M-231 0h19m415 0h19M0 -266v100m0 330v102" stroke-dasharray="4 4" opacity=".48"/>
+</g>
+<g class="tf-gate" transform="translate(7.14 44.14) rotate(-19.66) scale(67.4)">
+<rect x="-.5" y="-.625" width="1" height="1.25" fill="var(--lemon)" fill-opacity=".10" stroke="var(--lemon)" stroke-width="1.65" vector-effect="non-scaling-stroke"/>
+</g>
+<circle class="tf-swimmer" cx="6.67" cy="47.14" r="6.5" fill="var(--lemon)" stroke="var(--deep)" stroke-width="2"/>
+</svg>
+<div class="tf-key"><span>Field of view</span><span>Swimmer</span></div>
+</div>
+<div class="tf-aperture" role="group" aria-label="Six frames from the shot">
+<div class="tf-strip">
+<img fetchpriority="low" decoding="async" width="688" height="860" data-src="../cases/table-for-one/view-0.webp" alt="A swimmer reaches forward in the sunlit shallows."><noscript><img decoding="async" width="688" height="860" src="../cases/table-for-one/view-0.webp" alt="A swimmer reaches forward in the sunlit shallows."></noscript>
+<img fetchpriority="low" decoding="async" width="688" height="860" data-src="../cases/table-for-one/view-110.webp" alt="A shadow falls across her back from the right."><noscript><img decoding="async" width="688" height="860" src="../cases/table-for-one/view-110.webp" alt="A shadow falls across her back from the right."></noscript>
+<img fetchpriority="low" decoding="async" width="688" height="860" data-src="../cases/table-for-one/view-150.webp" alt="Four long, slender shadows appear to her left."><noscript><img decoding="async" width="688" height="860" src="../cases/table-for-one/view-150.webp" alt="Four long, slender shadows appear to her left."></noscript>
+<img fetchpriority="low" decoding="async" width="688" height="860" data-src="../cases/table-for-one/view-174.webp" alt="The camera rises to reveal the white lip of a plate."><noscript><img decoding="async" width="688" height="860" src="../cases/table-for-one/view-174.webp" alt="The camera rises to reveal the white lip of a plate."></noscript>
+<img fetchpriority="low" decoding="async" width="688" height="860" data-src="../cases/table-for-one/view-204.webp" alt="A fork descends towards a striped napkin on the left."><noscript><img decoding="async" width="688" height="860" src="../cases/table-for-one/view-204.webp" alt="A fork descends towards a striped napkin on the left."></noscript>
+<img fetchpriority="low" decoding="async" width="688" height="860" data-src="../cases/table-for-one/view-312.webp" alt="A place set for one on yellow linen, with a lemon on one side and a glass on the other."><noscript><img decoding="async" width="688" height="860" src="../cases/table-for-one/view-312.webp" alt="A place set for one on yellow linen, with a lemon on one side and a glass on the other."></noscript>
+</div>
+</div>
+<div class="tf-readout"><span>Frame width at water level</span><span class="tf-width"><b class="tf-cm">6.7</b> cm</span></div>
+</div>
+<div class="tf-controls" hidden>
+<input type="range" aria-label="Position in the shot" min="0" max="500" value="0" step="1">
+<div class="tf-stops">
+<button type="button" data-lens="0">Swim</button><button type="button" data-lens="110">Shadow</button><button type="button" data-lens="150">Tines</button><button type="button" data-lens="174">Rim</button><button type="button" data-lens="204">Fork</button><button type="button" data-lens="312">Table</button>
+</div>
+</div>
+<div class="tf-hint" hidden><span>Slide or select a frame.</span><button type="button" class="tf-start"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2v14l12-7Z"/></svg>Play from here</button></div>
+</div>
+</div>
+</section>
+<section id="waterline" aria-labelledby="tf-water">
+<div class="tf-intro">
+<h3 id="tf-water"><span>02　/　Waterline</span>How deep is the water?</h3>
+<p>At first the pool looked like a blue print on a plate. I reshaped the dish so the water sat about 1.4 cm below the rim. On the left, the lip now casts a thin shadow. On the right, sunlight ripples up the glaze.</p>
+</div>
+<div id="rim-move">
+<figure class="tf-wipe">
+<div class="tf-glaze">
+<noscript><span>First pass</span></noscript>
+<img fetchpriority="low" width="1440" height="808" loading="lazy" decoding="async" data-src="../cases/table-for-one/early.webp" alt="In the first pass the water ends in a hard line."><noscript><img width="1440" height="808" loading="lazy" decoding="async" src="../cases/table-for-one/early.webp" alt="In the first pass the water ends in a hard line."></noscript>
+<noscript><span>Final</span></noscript>
+<img fetchpriority="low" class="tf-fired" width="1440" height="808" loading="lazy" decoding="async" data-src="../cases/table-for-one/shore.webp" alt="In the final, the rim casts a shadow and light dances on the glaze."><noscript><img class="tf-fired" width="1440" height="808" loading="lazy" decoding="async" src="../cases/table-for-one/shore.webp" alt="In the final, the rim casts a shadow and light dances on the glaze."></noscript>
+<div class="tf-rail" aria-hidden="true" hidden><b><svg viewBox="0 0 36 22"><path d="M12 5 6 11l6 6m12-12 6 6-6 6"/></svg></b></div>
+<input type="range" min="0" max="100" step="1" value="50" aria-label="Waterline comparison. Move left to reveal more of the final shot." hidden>
+</div>
+<figcaption><button type="button" data-wipe="100">First pass</button><span hidden>Drag the divider to inspect the edge of the water.</span><button type="button" data-wipe="0">Final</button></figcaption>
+</figure>
+</div>
+</section>
+<section id="fork" aria-labelledby="tf-fork">
+<div class="tf-intro">
+<h3 id="tf-fork"><span>03　/　The fork</span>Silver on linen</h3>
+<p>In the earlier take, the tips crossed the rim and drew back, as if whoever was setting the table had second thoughts. I shifted the landing to the left and let the fork line up with the stripes on the napkin.</p>
+</div>
+<div class="tf-compare">
+<figure class="tf-duet">
+<figcaption><span>First pass</span><span>Final</span></figcaption>
+<div class="tf-pair" data-film="../cases/table-for-one/service.mp4?v=ee6fb46bd76d">
+<img fetchpriority="low" width="1088" height="952" loading="lazy" decoding="async" data-src="../cases/table-for-one/pair.webp" alt="At the same instant, the fork on the left reaches over the plate while the one on the right turns towards the napkin."><noscript><img width="1088" height="952" loading="lazy" decoding="async" src="../cases/table-for-one/pair.webp" alt="At the same instant, the fork on the left reaches over the plate while the one on the right turns towards the napkin."></noscript>
+</div>
+</figure>
+<div class="tf-listen">
+<p>The back of the fork touches down first. Two frames later the handle settles.</p>
+<noscript><a class="tf-native" href="../cases/table-for-one/service.mp4?v=ee6fb46bd76d">Play both　↗</a><p>For these three seconds I’ve isolated the sound of the fork landing.</p></noscript>
+<div class="tf-player" hidden>
+<div class="tf-listen-row"><button type="button" class="tf-play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7Z"/><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg><span>Play both</span></button><span class="tf-counter">00:08:12</span></div>
+<input type="range" min="0" max="71" value="24" step="1" aria-label="Scrub both takes, frame by frame">
+<div class="tf-beats">
+<button type="button" data-beat="24"><i>08:12</i>Turn</button>
+<button type="button" data-beat="50"><i>09:14</i>First contact</button>
+<button type="button" data-beat="52"><i>09:16</i>Handle settles</button>
+</div>
+<p>For these three seconds I’ve isolated the sound of the fork landing.</p>
+<div role="status" class="tf-error" hidden>The clip didn’t load. Press play to retry.</div>
+</div>
+</div>
+</div>
+</section>
+<div class="tf-end">
+<div><span>Concept & production</span>Tang Jian</div><div><span>Swimming footage</span>Ahmet Kurt · Pexels 12664535</div>
+<p>An independent spec film. Not commissioned by JACQUEMUS.</p>
+<a href="#film">Back to the film <i aria-hidden="true">↑</i></a>
+</div>
+</article>
+<footer>© 2026 Tang Jian</footer>
+</main>
+<script>
+
+// A saved URL and back/forward history can reopen a full page from an earlier
+// release. Revalidate just the page fingerprints, never poll or interrupt a film.
+function watchRelease(){
+ if(!['http:','https:'].includes(location.protocol))return
+ const opened=new URL(location.href),version=document.body.dataset.revision
+ const file=opened.pathname.split('/').pop()||'index.html'
+ const valid=value=>typeof value==='string'&&/^[0-9a-f]{12}$/.test(value)
+ const attempted=opened.searchParams.get('rev')
+ if(valid(attempted)){
+  opened.searchParams.delete('rev')
+  try{history.replaceState(history.state,'',opened.href)}catch{}
+ }
+ let busy=false
+ async function check(){
+  if(busy||document.hidden||navigator.onLine===false)return
+  busy=true
+  try{
+   const response=await fetch('revisions.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+   if(!response.ok)return
+   const next=(await response.json())[file]
+   // Avoid bouncing between two releases while the CDN is switching over.
+   if(!valid(next)||next===version||next===attempted||document.hidden)return
+   if([...document.querySelectorAll('video')].some(v=>!v.paused&&!v.ended))return
+   const fresh=new URL(location.href)
+   fresh.searchParams.set('rev',next)
+   location.replace(fresh.href)
+  }catch{
+   // The cached document remains usable offline.
+  }finally{busy=false}
+ }
+ window.addEventListener('pageshow',event=>{
+  const nav=window.performance?.getEntriesByType?.('navigation')?.[0]
+  if(event.persisted||!nav||!nav.transferSize||nav.type==='back_forward')check()
+ })
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
+ window.addEventListener('online',check)
+}
+watchRelease()
+
+// One pre-aligned comparison print. A single media clock keeps both takes
+// together even when scrubbing the two frames between contact and rest.
+;(()=>{
+ if(!document.documentElement)return
+ const stage=$('.tf-pair'),button=$('.tf-play'),word=$('.tf-play span'),timeline=$('.tf-player input')
+ const ticks=all('[data-beat]'),counter=$('.tf-counter'),warning=$('.tf-error')
+ const fps=24,start=180,last=+timeline.max
+ let clip,active,position=-1,pending,animation=0
+ function display(n){
+  const pos=Math.max(0,Math.min(n,last))
+  if(position===pos)return
+  position=pos
+  const f=pos+start
+  const label=[0,Math.floor(f/fps),f%fps].map(v=>String(v).padStart(2,'0')).join(':')
+  counter.textContent=label
+  timeline.value=pos
+  timeline.setAttribute('aria-valuetext',label)
+  timeline.style.setProperty('--fill',100*pos/last+'%')
+  ticks.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.beat===pos)))
+ }
+ function follow(){
+  if(!clip.paused&&!clip.ended){
+   display(Math.floor(clip.currentTime*fps))
+   animation=requestAnimationFrame(follow)
+  }
+ }
+ function reflect(){
+  cancelAnimationFrame(animation)
+  const playing=!clip.paused&&!clip.ended
+  word.textContent=playing?'Pause':clip.ended?'Replay':'Play both'
+  button.classList.toggle('on',playing)
+  if(playing)follow()
+  else if(clip.ended)display(last)
+ }
+ function fail(){
+  warning.hidden=false
+  clip.classList.remove('ready')
+  reflect()
+ }
+ function load(){
+  if(clip){
+   if(clip.error)clip.load()
+   return
+  }
+  clip=document.createElement('video')
+  clip.setAttribute('aria-hidden','true')
+  clip.playsInline=true
+  clip.preload='auto'
+  clip.onplay=()=>{movie.pause();reflect()}
+  clip.onended=clip.onpause=reflect
+  clip.onloadeddata=clip.onseeked=()=>{
+   if(active&&!clip.seeking)clip.classList.add('ready')
+  }
+  clip.onplaying=()=>clip.classList.add('ready')
+  clip.onloadedmetadata=()=>{if(pending!=null)seekTo(pending)}
+  clip.onerror=()=>{if(active)fail()}
+  stage.append(clip)
+  clip.src=stage.dataset.film
+ }
+ function seekTo(pos){
+  active=true
+  warning.hidden=true
+  display(pos)
+  load()
+  clip.pause()
+  if(!clip.readyState){pending=pos;return}
+  pending=null
+  clip.currentTime=(pos+.1)/fps
+  if(!clip.seeking&&clip.readyState>=2)clip.classList.add('ready')
+  reflect()
+ }
+ function toggle(){
+  warning.hidden=true
+  load()
+  if(!clip.paused&&!clip.ended){clip.pause();return}
+  active=true
+  if(clip.ended||position>=last)seekTo(0)
+  clip.play().catch(e=>{if(e.name!=='AbortError')fail()})
+ }
+ movie.addEventListener('play',()=>clip?.pause())
+ button.onclick=stage.onclick=toggle
+ stage.dataset.ready=''
+ timeline.oninput=()=>seekTo(+timeline.value)
+ ticks.forEach(b=>b.onclick=()=>seekTo(+b.dataset.beat))
+ $('.tf-player').hidden=false
+ display(24)
+ nearStudy(stage,load)
+ if(window.IntersectionObserver)new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting)clip?.pause()
+ },{rootMargin:'80px'}).observe(stage)
+ window.addEventListener('pagehide',()=>clip?.pause())
+ window.addEventListener('savechapter',e=>{if(active)e.detail.forkFrame=position})
+ window.addEventListener('restorechapter',e=>{
+  const pos=e.detail.forkFrame
+  if(Number.isInteger(pos)&&pos>=0&&pos<=last)seekTo(pos)
+ })
+})()
+
+// Samples every four film frames from the final camera move, in millimetres.
+// Gate centre, gate width at the water plane, roll and swimmer position.
+function tableScenes({scene,part,set,remember,clamp}){
+ const samples=[[7.14,44.14,67.4,-19.66,6.67,47.14],
+  [7.42,42.83,68.05,-19.52,6.71,46.36],
+  [7.9,41.58,68.75,-19.36,6.75,45.69],
+  [8.54,40.44,69.49,-19.18,6.8,45.1],
+  [9.18,39.43,70.26,-18.99,6.85,44.56],
+  [9.65,38.6,71.0,-18.77,6.91,44.04],
+  [9.76,37.95,71.72,-18.54,6.98,43.51],
+  [9.47,37.49,72.42,-18.29,7.06,42.94],
+  [8.88,37.15,73.09,-18.03,7.16,42.29],
+  [8.16,36.9,73.74,-17.74,7.26,41.56],
+  [7.53,36.7,74.37,-17.44,7.39,40.79],
+  [7.1,36.44,74.98,-17.12,7.54,39.94],
+  [6.9,36.01,75.6,-16.79,7.7,38.97],
+  [6.92,35.32,76.23,-16.43,7.88,37.86],
+  [7.07,34.39,76.88,-16.07,8.08,36.66],
+  [7.29,33.25,77.56,-15.68,8.26,35.45],
+  [7.55,31.98,78.26,-15.28,8.42,34.3],
+  [7.79,30.65,79.01,-14.87,8.54,33.28],
+  [7.99,29.37,79.81,-14.44,8.6,32.47],
+  [8.12,28.27,80.67,-14.0,8.6,31.94],
+  [8.15,27.43,81.59,-13.55,8.51,31.73],
+  [8.08,26.82,82.58,-13.09,8.37,31.76],
+  [7.94,26.28,83.66,-12.62,8.17,31.95],
+  [7.73,25.77,84.85,-12.13,7.94,32.2],
+  [7.49,25.26,86.16,-11.65,7.7,32.41],
+  [7.21,24.64,87.61,-11.15,7.46,32.51],
+  [6.93,23.81,89.21,-10.65,7.23,32.39],
+  [6.65,22.69,91.0,-10.15,7.05,31.97],
+  [6.38,21.22,92.99,-9.64,6.91,31.16],
+  [6.12,19.42,95.19,-9.13,6.82,29.99],
+  [5.86,17.37,97.67,-8.63,6.76,28.54],
+  [5.57,15.13,100.46,-8.13,6.72,26.9],
+  [5.26,12.74,103.59,-7.63,6.68,25.15],
+  [4.92,10.28,107.07,-7.13,6.63,23.39],
+  [4.54,7.8,110.92,-6.64,6.56,21.7],
+  [4.13,5.44,115.1,-6.16,6.44,20.25],
+  [3.69,3.26,119.63,-5.69,6.27,19.14],
+  [3.24,1.24,125.16,-5.23,6.05,18.35],
+  [2.78,-0.84,132.29,-4.79,5.79,17.77],
+  [2.24,-3.0,140.91,-4.36,5.5,17.31],
+  [1.24,-5.22,150.81,-3.94,5.19,16.88],
+  [-0.16,-7.45,161.78,-3.55,4.88,16.38],
+  [-1.85,-9.64,173.62,-3.17,4.58,15.72],
+  [-3.72,-11.76,186.12,-2.82,4.29,14.79],
+  [-5.69,-13.75,199.08,-2.49,4.02,13.59],
+  [-7.65,-15.55,212.48,-2.18,3.76,12.16],
+  [-9.53,-17.2,227.4,-1.89,3.51,10.58],
+  [-11.48,-18.71,242.98,-1.62,3.25,8.92],
+  [-13.63,-20.19,256.86,-1.37,2.98,7.24],
+  [-15.73,-21.96,269.2,-1.15,2.69,5.62],
+  [-17.66,-24.28,280.87,-0.94,2.36,4.13],
+  [-19.41,-27.05,291.16,-0.76,2.0,2.82],
+  [-20.64,-29.71,299.62,-0.6,1.6,1.71],
+  [-21.37,-32.27,306.63,-0.46,1.16,0.74],
+  [-21.76,-34.96,312.94,-0.33,0.72,-0.15],
+  [-21.85,-37.7,319.11,-0.23,0.26,-1.01],
+  [-21.5,-39.7,325.2,-0.14,-0.2,-1.89],
+  [-20.63,-40.09,331.37,-0.07,-0.64,-2.86],
+  [-19.52,-38.08,338.25,-0.02,-1.07,-3.96],
+  [-18.2,-34.1,346.0,0.01,-1.46,-5.21],
+  [-16.51,-29.37,354.3,0.02,-1.83,-6.57],
+  [-14.56,-24.38,362.73,0.02,-2.17,-8.01],
+  [-12.51,-19.45,370.85,-0.0,-2.49,-9.47],
+  [-10.51,-14.88,378.26,-0.03,-2.78,-10.91],
+  [-8.6,-10.83,384.77,-0.04,-3.04,-12.3],
+  [-6.76,-7.4,390.31,-0.06,-3.28,-13.6],
+  [-4.99,-4.67,394.83,-0.06,-3.49,-14.75],
+  [-3.36,-2.59,398.44,-0.07,-3.68,-15.72],
+  [-1.96,-1.06,401.3,-0.06,-3.85,-16.53],
+  [-0.86,0.02,403.56,-0.06,-4.0,-17.22],
+  [-0.15,0.72,405.19,-0.05,-4.12,-17.87],
+  [0.09,1.12,406.54,-0.05,-4.24,-18.55],
+  [0.07,1.33,407.84,-0.04,-4.34,-19.32],
+  [0.01,1.45,409.08,-0.03,-4.43,-20.24],
+  [0.0,1.58,410.15,-0.02,-4.51,-21.38],
+  [0.0,1.72,410.9,-0.01,-4.59,-22.77],
+  [0.0,1.85,411.53,-0.0,-4.66,-24.37],
+  [0.0,1.98,412.13,-0.0,-4.72,-26.1],
+  [0.0,2.09,412.69,-0.0,-4.78,-27.9]]
+ const viewer=$('.tf-viewer'),gate=$('.tf-gate'),dot=$('.tf-swimmer')
+ const scale=$('.tf-cm'),time=$('.tf-time'),strip=$('.tf-strip')
+ const lens=$('.tf-controls input'),steps=all('[data-lens]'),marks=steps.map(b=>+b.dataset.lens)
+ const glide=(a,b,t)=>a+(b-a)*t
+ const pretty=f=>[0,Math.floor(f/24),f%24].map(n=>String(n).padStart(2,'0')).join(':')
+ // Keep a chosen view until actual scroll movement. Both widgets use the
+ // same native-scroll handoff as the loupe and the separated cel layers.
+ function axis(box,run,curve,draw,defaultView,key){
+  let manual=null
+  const action=scene(box,run,p=>{if(manual==null)draw(action.track(p))})
+  action.curve=curve
+  action.resume=()=>{
+   if(manual==null)return
+   const x=manual
+   manual=null
+   return {x}
+  }
+  action.reset=()=>draw(manual??defaultView)
+  function select(x){
+   if(!Number.isFinite(x))return
+   action.bridge=null
+   manual=clamp(x)
+   draw(manual)
+  }
+  remember(key,()=>manual,select)
+  return select
+ }
+ viewer.classList.add('ready')
+ $('.tf-controls').hidden=$('.tf-hint').hidden=false
+ const frames=all('.tf-strip img')
+ let chosen,at
+ $('.tf-start').onclick=()=>{
+  if(movie.error)movie.load()
+  movie.currentTime=at/24
+  problem.hidden=true
+  if(movie.paused)toggleFilm()
+  playback.focus({preventScroll:true})
+  $('#film').scrollIntoView({behavior:'instant',block:'start'})
+ }
+ function print(x){
+  const pos=x*(marks.length-1),i=Math.min(marks.length-2,Math.floor(pos))
+  const f=glide(marks[i],marks[i+1],pos-i),idx=Math.min(samples.length-2,Math.floor(f/4))
+  const [cx,cy,w,roll,u,v]=samples[idx].map((n,j)=>glide(n,samples[idx+1][j],f/4-idx))
+  gate.setAttribute('transform','translate('+cx+' '+cy+') rotate('+roll+') scale('+w+')')
+  dot.setAttribute('cx',u)
+  dot.setAttribute('cy',v)
+  at=Math.round(f)
+  const code=pretty(at)
+  lens.value=Math.round(500*x)
+  if(lens.getAttribute('aria-valuetext')!==code){
+   time.textContent=code
+   lens.setAttribute('aria-valuetext',code)
+  }
+  const cm=(w/10).toFixed(1)
+  if(scale.textContent!==cm)scale.textContent=cm
+  set(lens,'fill',100*x,'%')
+  const pick=Math.round(pos)
+  if(chosen!==pick){
+   // Roll to a whole exposure even when the reader stops between marks.
+   // Jump directly on a long seek rather than flashing through every frame.
+   strip.classList.toggle('shift',Math.abs(chosen-pick)===1)
+   set(strip,'tf-feed',-100*pick,'%')
+   chosen=pick
+   frames.forEach((img,n)=>img.setAttribute('aria-hidden',String(n!==pick)))
+   steps.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===chosen)))
+  }
+ }
+ const camera=axis($('#camera-move'),1.9,p=>p,print,.4,'tableFrame')
+ lens.oninput=()=>camera(lens.value/lens.max)
+ lens.onkeydown=e=>{
+  const dir=['ArrowRight','ArrowUp'].includes(e.key)?1:['ArrowLeft','ArrowDown'].includes(e.key)?-1:0
+  if(!dir||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+  e.preventDefault()
+  const i=lens.value/100
+  camera((dir>0?Math.floor(i)+1:Math.ceil(i)-1)/(marks.length-1))
+ }
+ steps.forEach((step,j)=>step.onclick=()=>camera(j/(steps.length-1)))
+ const glaze=$('.tf-glaze'),handle=$('.tf-rail'),range=$('.tf-glaze input'),labels=all('[data-wipe]')
+ glaze.classList.add('direct')
+ handle.hidden=range.hidden=$('.tf-wipe figcaption span').hidden=false
+ function wipe(x){
+  const pos=100*(1-x)
+  set(glaze,'edge',pos,'%')
+  set(glaze,'tf-nudge',19*(part(x,.88,1)-part(1-x,.88,1)),'px')
+  range.value=Math.round(pos)
+  range.setAttribute('aria-valuetext',english?Math.round(100*x)+'% final':('定稿 '+Math.round(100*x)+'%'))
+  labels.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.wipe===+range.value)))
+ }
+ const porcelain=axis($('#rim-move'),.9,p=>.045+.91*p,wipe,.5,'tableEdge')
+ range.oninput=()=>porcelain(1-range.value/100)
+ labels.forEach(b=>b.onclick=()=>porcelain(1-b.dataset.wipe/100))
+ let down
+ function drag(e){
+  const r=glaze.getBoundingClientRect()
+  porcelain(1-(e.clientX-r.left)/r.width)
+ }
+ glaze.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  down={id:e.pointerId,x:e.clientX,y:e.clientY,grab:e.pointerType==='mouse'}
+  glaze.setPointerCapture(e.pointerId)
+  if(down.grab)drag(e)
+ }
+ glaze.onpointermove=e=>{
+  if(down?.id!==e.pointerId)return
+  if(!down.grab&&Math.abs(e.clientX-down.x)>Math.max(5,Math.abs(e.clientY-down.y)))down.grab=true
+  if(down.grab)drag(e)
+ }
+ glaze.onpointerup=e=>{
+  if(down?.id===e.pointerId&&(down.grab||Math.abs(e.clientY-down.y)<6))drag(e)
+  down=null
+ }
+ glaze.onpointercancel=glaze.onlostpointercapture=()=>{down=null}
+}
+
+// The document remains the only vertical scroller. Measure the stationary
+// wrappers after layout, then update only changed frames on native scroll.
+;(()=>{
+ const root=document.documentElement
+ if(!root||!window.requestAnimationFrame)return
+ const collection=$('#work'),header=$('main>header'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+ const clamp=x=>Math.max(0,Math.min(1,x))
+ const ease=x=>{x=clamp(x);return x*x*(3-2*x)}
+ const part=(x,start,end)=>ease((x-start)/(end-start))
+ const set=(node,name,n,unit='')=>{
+  const prop='--'+name,value=Math.round(n*10000)/10000+unit
+  if(node.style.getPropertyValue(prop)!==value)node.style.setProperty(prop,value)
+ }
+ const scenes=[],details=[],film=$('#film')
+ const reading=!collection&&document.createElement('i')
+ if(reading){
+  reading.className='chapter-progress'
+  reading.setAttribute('aria-hidden','true')
+  header.append(reading)
+ }
+ // Decode the next plate before it crosses into view. Only the two screens
+ // around the reader may reserve extra compositing layers.
+ const nearby=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   target.toggleAttribute('data-near',isIntersecting)
+   if(!isIntersecting)continue
+   for(const img of target.querySelectorAll('img[loading=lazy][src]')){
+    img.loading='eager'
+    img.decode?.().catch(()=>{})
+   }
+  }
+ },{rootMargin:'720px 0px'}):null
+ let enabled=false,w,h,depth,frame=0,resize=0,viewportChanged=false
+ let pressed
+ window.addEventListener('pointerdown',e=>{
+  if(e.isPrimary&&e.button===0)pressed=e.target.closest?.('[data-still]')
+ },true)
+ for(const name of ['pointerup','pointercancel'])window.addEventListener(name,e=>{
+  if(e.isPrimary)pressed=null
+ },true)
+ window.addEventListener('blur',()=>{pressed=null})
+ function scene(box,run,paint){
+  const pin=box.firstElementChild
+  pin.setAttribute('data-still','')
+  box.dataset.scene=box.id||box.dataset.work||box.classList[0]
+  const s={box,pin,run,paint,steps:[]}
+  s.blend=(key,value)=>{
+   const b=s.bridge
+   return b&&Number.isFinite(b.values[key])?value+(b.values[key]-value)*b.weight:value
+  }
+  // For a single continuous axis, make the hand-picked point part of the
+  // path. Rolling down keeps moving forward even if the visitor is ahead
+  // of the normal sequence. A terminal selection needs the short blend
+  // instead, since there is no distance left on that side of the control.
+  s.track=p=>{
+   const b=s.bridge
+   const value=s.curve(p)
+   if(!b?.through)return s.blend('x',value)
+   const {start,values:{x}}=b
+   if(p===start)return x
+   // The phone preview reverses direction at its compact breakpoint.
+   const edge=p>start?1:0,end=s.curve(edge),anchor=s.curve(start)
+   // Keep the first small swipe readable even inside a deliberate hold.
+   const distance=(p-start)/(edge-start)
+   const path=Math.abs(end-anchor)<.1?distance:(value-anchor)/(end-anchor)
+   return x+(end-x)*(.55*distance+.45*path)
+  }
+  // If the visitor switches an effect off, its spacer has no purpose.
+  // Change the height once and keep the visible plate in the same place,
+  // accounting for any compensation the browser already made.
+  s.bypass=off=>{
+   if(!!s.off===off)return
+   s.off=off
+   s.bridge=null
+   if(!s.active||!s.travel)return
+   const y=scrollY,offset=y-s.start
+   if(off)s.parked=clamp(offset/s.travel)
+   const distance=off?-s.parked:offset>1?1:offset<-1?0:s.parked??0
+   set(box,'travel',off?0:s.travel,'px')
+   const top=y+distance*s.travel
+   if(Math.abs(top-scrollY)>.5)window.scrollTo({top,behavior:'instant'})
+   reflow()
+  }
+  nearby?.observe(box)
+  scenes.push(s)
+  return s
+ }
+ function detail(el,render){if(el)details.push({el,render})}
+ // The viewport's small height stays constant as mobile toolbars recede.
+ const measure=document.createElement('div')
+ measure.style.cssText='position:fixed;inset:0 auto auto 0;visibility:hidden;pointer-events:none;height:100vh;height:100svh;width:0'
+ measure.setAttribute('aria-hidden','true')
+ document.body.appendChild(measure)
+ function layout(){
+  resize=0
+  if(frame)cancelAnimationFrame(frame)
+  const top=header.offsetHeight,height=measure.offsetHeight||root.clientHeight
+  // A breakpoint can move every preceding section. Preserve the chapter
+  // under the reader on a real resize, never on a receding browser toolbar.
+  const keep=(w!==root.clientWidth||h!==height)&&scenes.find(s=>s.active&&s.start<previousY&&previousY<s.end)
+  w=root.clientWidth
+  h=height
+  enabled=!motion.matches&&h>=500&&collection?.dataset.view!=='grid'
+  const first=collection?.querySelector('.piece')
+  for(const s of scenes)s.box.toggleAttribute('data-pin',enabled)
+  for(const s of scenes){
+   s.height=s.pin.offsetHeight
+   s.active=enabled&&s.height+top+12<=h
+   s.lock=s.box===opening?top:s.atTop?top+7:Math.max(top+4,Math.round((h+top-s.height)/2))
+   s.travel=Math.round(h*(typeof s.run==='function'?s.run():s.run))
+  }
+  for(const s of scenes){
+   const {box,active}=s
+   if(!active)box.removeAttribute('data-pin')
+   if(active){
+    // A centered plate shouldn't shift down on a tall phone at scroll zero.
+    if(box===first)s.lock=Math.min(s.lock,Math.floor(box.getBoundingClientRect().top+scrollY))
+    set(box,'travel',s.off?0:s.travel,'px')
+    set(box,'lock',s.lock,'px')
+   }
+   s.prev=null
+   s.steps.length=0
+  }
+  viewportChanged=true
+  const y=scrollY
+  for(const s of scenes)s.start=s.box.getBoundingClientRect().top+y-s.lock
+  for(const d of details){
+   const r=d.el.getBoundingClientRect()
+   d.top=r.top+y;d.height=r.height;d.last=null
+  }
+  for(const s of scenes){
+   s.measure?.()
+   if(!s.active||s.off){
+    s.bridge=null
+    s.reset?.()
+   }
+  }
+  depth=root.scrollHeight-root.clientHeight
+  if(keep){
+   const length=keep.active&&!keep.off?Math.max(0,Math.min(keep.travel,depth-keep.start)):0
+   const y=keep.start+length*keep.target
+   if(Math.abs(scrollY-y)>.5)window.scrollTo({top:y,behavior:'instant'})
+  }
+  header.toggleAttribute('data-reading',!collection&&!motion.matches&&depth>0)
+  draw(performance.now())
+ }
+ // A detented wheel can deliver 100+ px in one event. Spread just that
+ // change to the artwork over a short, finite window. Keep sticky geometry,
+ // the document and pointer controls on the browser's actual scroll position.
+ function progress(s,p,time){
+  const delta=p-s.target,steps=s.steps
+  s.target=p
+  if(s.prev===null||Math.abs(delta)>.34||document.hidden){
+   steps.length=0
+   return p
+  }
+  if(delta){
+   const pixels=Math.abs(delta)*s.travel
+   const duration=Math.min(98,32+pixels*.75)
+   if(steps.length&&steps.at(-1).delta*delta<0){
+    // Reverse immediately, without finishing the previous wheel movement.
+    steps.length=0
+    if((p-s.position)*delta<=0){
+     steps.push({delta:p-s.position,start:time,duration:42})
+     update()
+     return s.position
+    }
+   }
+   if(steps.length||pixels>2)steps.push({delta:steps.length?delta:p-s.position,start:time-10,duration})
+  }
+  let value=p
+  for(let i=steps.length-1;i>=0;i--){
+   const a=steps[i],t=(time-a.start)/a.duration
+   if(t>=1)steps.splice(i,1)
+   else value-=a.delta*(1-ease(t))
+  }
+  if(steps.length)update()
+  return clamp(value)
+ }
+ // A manual edit holds until the document actually moves. Pending wheel
+ // easing, a resize or restoring a translation must never take it back.
+ // Each chapter reports its displayed values once, at the handoff. Blend
+ // them into the normal track by distance so stopping also stops the mix.
+ let previousY
+ function join(s,values,start){
+  s.steps.length=0
+  s.bridge={values,start,weight:1}
+  if(s.curve){
+   const a=s.curve(start)
+   // Don't stretch the last few pixels over an entire screen of travel.
+   s.bridge.through=values.x>.15*a&&1-values.x>.15*(1-a)
+  }
+ }
+ // The same scroll offset can now mean a different framing after a drag.
+ // Preserve that path too when translating a partially resumed chapter.
+ const currentScene=state=>scenes.find(s=>s.box.dataset.scene===state.scene?.[0])
+ window.addEventListener('savechapter',({detail})=>{
+  const s=currentScene(detail),b=s?.bridge
+  if(s?.off)detail.parked=s.parked
+  if(b)detail.handoff={values:b.values,start:b.start}
+ })
+ window.addEventListener('chapterrestored',({detail})=>{
+  previousY=scrollY
+  const s=currentScene(detail),b=detail.handoff
+  if(s?.off&&Number.isFinite(detail.parked))s.parked=clamp(detail.parked)
+  if(!s?.active||!b?.values||!Number.isFinite(b.start))return
+  join(s,b.values,clamp(b.start))
+  s.prev=null
+  update()
+ })
+ function draw(time){
+  frame=0
+  // Mobile browser chrome can change the last reachable scroll position
+  // without resizing any of the artwork. Keep the last composition complete.
+  if(viewportChanged){
+   viewportChanged=false
+   // A shorter document may clamp scrollY before ResizeObserver fires.
+   // Don't interpret this as a gesture against the old scene positions.
+   if(w!==root.clientWidth||h!==(measure.offsetHeight||root.clientHeight))return reflow()
+   depth=root.scrollHeight-root.clientHeight
+   for(const s of scenes)s.end=Math.min(depth,s.start+(s.off?0:s.travel))
+  }
+  const y=scrollY
+  const moved=previousY!==y
+  previousY=y
+  if(reading&&!motion.matches)reading.style.transform='scaleX('+clamp(y/Math.max(depth,1))+')'
+  if(film)set(film,'fade',enabled?part(y/h,.015,.78):0)
+  for(const s of scenes){
+   if(!s.active||s.off)continue
+   const {start,end,lock,travel}=s
+   const target=clamp((y-start)/Math.max(1,end-start))
+   const enter=clamp(1-(start-y)/(h-lock))
+   const leave=clamp((y-start-travel)/(lock+s.height))
+   const remeasure=s.prev===null
+   if(s.resume&&moved&&!remeasure&&s.pin!==pressed&&target!==s.target){
+    const values=s.resume()
+    if(values)join(s,values,s.position)
+   }
+   const p=s.position=progress(s,target,time)
+   const pos=p+enter+leave
+   if(s.prev===pos)continue
+   s.prev=pos
+   if(s.bridge){
+    const origin=s.bridge.start
+    const room=p>origin?1-origin:origin
+    const span=Math.min(room,.25*h/travel)
+    s.bridge.weight=span?1-ease(Math.abs(p-origin)/span):1
+    if(!s.bridge.weight&&(!s.bridge.through||p===0||p===1))s.bridge=null
+   }
+   s.paint(p,enter,leave,remeasure)
+  }
+  for(const d of details){
+   const span=Math.min(.65*h,.34*h+d.height*.52)
+   const p=enabled?clamp(1-(Math.min(depth,d.top-h+span)-y)/span):1
+   if(d.last!==p){d.last=p;d.render(p,enabled)}
+  }
+ }
+ function update(){
+  if(!frame&&!resize)frame=requestAnimationFrame(draw)
+ }
+ function reflow(){
+  if(!resize)resize=requestAnimationFrame(layout)
+ }
+ if(collection){
+  const picker=$('.view-choice'),modes=all('[data-mode]'),key='tj.workView'
+  function choose(next){
+   collection.dataset.view=next==='grid'?'grid':'gallery'
+   for(const button of modes)button.setAttribute('aria-pressed',String(button.dataset.mode===collection.dataset.view))
+  }
+  let saved
+  try{saved=sessionStorage.getItem(key)}catch{}
+  choose(saved)
+  picker.hidden=false
+  for(const button of modes)button.onclick=()=>{
+   if(button.dataset.mode===collection.dataset.view)return
+   choose(button.dataset.mode)
+   try{sessionStorage.setItem(key,button.dataset.mode)}catch{}
+   layout()
+   if(!motion.matches)for(const [i,shot] of all('.shot').entries()){
+    if(shot.getBoundingClientRect().top<h)shot.animate?.([{opacity:.64,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:360,delay:Math.min(i,3)*45,easing:'ease-out'})
+   }
+  }
+  for(const box of all('.piece')){
+   const art=box.querySelector('.shot'),panes=[...art.querySelectorAll('.panels>div')]
+   const snow=art.querySelector('.window-view'),os=art.querySelector('.pairshot')
+   const sea=art.querySelector('.sea-print')
+   scene(box,sea ? .95 : panes.length ? 1.14 : snow ? 1.18 : os ? .94 : .18,(p,entry,exit)=>{
+    const t=part(entry,.15,1)
+    set(box,'enter',t)
+    set(box,'progress',.15*t+.85*p)
+    set(box,'leave',ease(exit))
+    set(box,'light',t*(1-part(exit,0,.78)))
+    if(sea){
+     // Keep the swimmer on the same axis as the shadow gives way to the wide shot.
+     const lift=part(p,0,.92)
+     // Match the base of the neck in the two originals. Roll out of the
+     // close frame only after its shadow is clear of the wide exposure.
+     const width=Math.pow(4.66,1-lift),align=1-part(lift,.23,.89)
+     set(sea,'pull',width)
+     set(sea,'near',Math.max(1,width/3.28))
+     set(sea,'align',align)
+     set(sea,'shadow',1-part(lift,.105,.225))
+    }else if(panes.length){
+     // Three independent film gates. Hold the faces before the first cut
+     // and end on the shared room, flanked by two details from the edit.
+     const join=part(p,0,.285)
+     set(art,'join',join)
+     set(art,'gap-x',1-join)
+     panes.forEach((pane,i)=>{
+      const side=i-1,start=[.28,.47,.365][i]
+      const gate=part(p,start,start+.38),flat=part(p,.59,.94)
+      set(pane,'offset',1-part(p,[0,.04,.102][i],.285))
+      set(pane,'feed',(i===1?-1:1)*gate*100,'%')
+      set(pane,'lift',1-(i===1?-.065:.14)*flat)
+      set(pane,'turn',-side*flat*15,'deg')
+      set(pane,'rise',Math.sin(Math.PI*gate))
+     })
+    }else if(snow){
+     // Track the window frame on the exterior still, not the full canvas.
+     const limit=5.96,z=Math.pow(limit,part(p,.05,.91)),aim=(1-1/z)/(1-1/limit)
+     const x=39.4+10.6*aim,y=55.6-5.6*aim,inside=part(z,1.69,2.66)
+     set(snow,'approach',z)
+     set(snow,'dx',x-39.4,'%')
+     set(snow,'dy',y-55.6,'%')
+     set(snow,'left',x-11.48*z,'%')
+     set(snow,'right',x+11.53*z,'%')
+     set(snow,'lintel',y-8.15*z,'%')
+     set(snow,'top',y-10.8*z,'%')
+     set(snow,'sill',y+9.4*z,'%')
+     set(snow,'base',y+10*z,'%')
+     set(snow,'inside',inside)
+     set(snow,'glow',.78*(1-part(z,2.05,2.98)))
+     set(snow,'room',Math.min(1+.055*(1-part(z,4.4,limit)),.237*z))
+    }else if(os){
+     set(os,'zoom',1-part(p,.027,.675))
+     set(os,'screen',part(p,.38,.704))
+     set(os,'metal',1-part(p,.661,.742))
+     set(os,'handset',part(p,.58,.92))
+    }
+   })
+  }
+ }
+ // Restore the visitor's own selection along with the reading position.
+ function remember(key,read,restore){
+  window.addEventListener('savechapter',e=>{e.detail[key]=read()})
+  window.addEventListener('restorechapter',e=>{
+   const value=e.detail[key]
+   if(value!=null)restore(value)
+  })
+ }
+ const tools={scene,detail,clamp,ease,part,set,remember}
+ const reel=$('.af-reel')
+ if(reel){
+  const strip=$('.af-strip'),meter=$('.af-position')
+  let max=0,expected=0,manual,span=1,x=0
+  function mark(){set(meter,'reel-x',100*x/span,'%')}
+  function read(){
+   x=strip.scrollLeft
+   if(max&&(manual!=null||Math.abs(expected-x)>1))manual=clamp(x/max)
+   mark()
+  }
+  strip.addEventListener('scroll',read,{passive:true})
+  strip.addEventListener('focusin',event=>{
+   const link=event.target.closest('a')
+   if(!reel.hasAttribute('data-pin')||!link?.matches(':focus-visible'))return
+   const item=link.getBoundingClientRect(),view=strip.getBoundingClientRect()
+   if(item.left>=view.left+5&&item.right<=view.right-5)return
+   strip.scrollLeft+=item.left-view.left+(item.width-view.width)/2
+   read()
+  })
+  const roll=scene(reel,()=>{
+   // On an ultrawide display all eight shots can already fit in one row.
+   const distance=strip.scrollWidth-strip.clientWidth
+   return Math.min(root.clientWidth<=720?1.42:1.1,Math.max(0,distance)/h*1.6)
+  },p=>{
+   expected=max*(manual??roll.track(p))
+   if(Math.abs(x-expected)>.51)strip.scrollLeft=x=expected
+   mark()
+  })
+  roll.curve=p=>.76*p+.24*ease(p)
+  roll.resume=()=>{
+   if(manual==null)return
+   const x=manual
+   manual=null
+   return {x}
+  }
+  strip.addEventListener('restorereel',event=>{
+   manual=clamp(event.detail)
+   roll.prev=null
+   update()
+  })
+  roll.measure=()=>{
+   x=strip.scrollLeft
+   span=Math.max(1,strip.scrollWidth)
+   max=Math.max(0,span-strip.clientWidth)
+   set(meter,'length',strip.clientWidth/span)
+  }
+  afternoonScenes(tools)
+ }
+ if($('.table-notes'))tableScenes(tools)
+ const winter=$('.tea-journey')
+ if(winter){
+  scene(winter,1.02,p=>{
+   const push=part(p,.035,.91)
+   set(winter,'push',push)
+   set(winter,'lens',Math.pow(3.86,push))
+  })
+  winterScenes(tools)
+ }
+ const opening=$('.os-overture')
+ if(opening)identityScenes(tools,reflow)
+ if('ResizeObserver' in window){
+  const watcher=new ResizeObserver(reflow)
+  for(const el of [measure,$('main'),header,...scenes.map(s=>s.pin)])watcher.observe(el)
+  window.addEventListener('resize',()=>{viewportChanged=true;update()})
+ }else window.addEventListener('resize',reflow)
+ window.addEventListener('pageshow',reflow)
+ window.addEventListener('scroll',update,{passive:true})
+ motion.addEventListener?.('change',reflow)
+ layout()
+})()
+
+// The notes retain their intrinsic dimensions. Give the film the connection
+// first, then let native lazy loading and the chapter observer take over.
+;(()=>{
+ const plates=all('#notes img[data-src]')
+ if(!plates.length)return
+ let timer
+ const deep=()=>location.hash&&location.hash!=='#film'
+ function release(){
+  clearTimeout(timer)
+  window.removeEventListener('scroll',scroll)
+  window.removeEventListener('hashchange',jump)
+  movie.removeEventListener('progress',ahead)
+  movie.removeEventListener('ended',release)
+  movie.removeEventListener('error',release)
+  for(const source of all('#notes source[data-srcset]'))source.srcset=source.dataset.srcset
+  for(const img of plates){
+   // A sound comparison may already have changed the still.
+   if(!img.hasAttribute('src'))img.src=img.dataset.src
+  }
+ }
+ function jump(){if(deep())release()}
+ function scroll(){if(scrollY>16)release()}
+ function ahead(){
+  const b=movie.buffered
+  if(!b.length||delivery?.save)return
+  const end=b.end(0)
+  if(end>=movie.duration-.1)release()
+ }
+ function check(){
+  if(delivery?.save)return
+  if(movie.ended||movie.paused&&(movie.readyState>=2||delivery?.rate()>3))release()
+  else timer=setTimeout(check,1500)
+ }
+ if(deep()||scrollY>16||delivery?.local)return release()
+ window.addEventListener('scroll',scroll,{passive:true})
+ window.addEventListener('hashchange',jump)
+ movie.addEventListener('progress',ahead)
+ movie.addEventListener('ended',release)
+ movie.addEventListener('error',release)
+ timer=setTimeout(check,delivery?.rate()>3?1150:2800)
+})()
+
+// The links are real, localized documents even with JavaScript disabled.
+// Pass reading position and the visitor's choices only to the adjacent page.
+;(()=>{
+ const link=$('.language'),key='tj.languageSwitch'
+ const blocks=()=>all('#work .piece, #film, #notes>section:not(.af-stack), .af-stack>.af-copy, #layers, #jasper-os>section, #lab, #about')
+ // A pinned scene is measured by the distance travelled while the artwork
+ // stays put. This survives a change in the surrounding paragraph lengths.
+ function span(el){
+  const start=scrollY+el.getBoundingClientRect().top-parseFloat(el.style.getPropertyValue('--lock'))
+  const last=document.documentElement.scrollHeight-document.documentElement.clientHeight
+  return [start,Math.min(last-start,parseFloat(el.style.getPropertyValue('--travel')))]
+ }
+ const sliders=['#versions','#light','#balance','#os-spread','#os-width','.tea-wipe','.tea-slice','.tea-scrub','.af-track input','#af-spread']
+ const buttons=['button[data-view]','[data-letter]','[data-tone]','#os-guides','#views button','[data-pass]','[data-take]']
+ link.addEventListener('click',e=>{
+  if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  const url=new URL(link.href)
+  const finish=new URLSearchParams(location.search).get('finish')
+  if(finish)url.searchParams.set('finish',finish)
+  else url.searchParams.delete('finish')
+  url.hash=location.hash
+  link.href=url.href
+  try{localStorage.setItem('tj.language',english?'zh':'en')}catch{}
+  const anchor=innerHeight*.36
+  const state={to:url.pathname,time:Date.now(),buttons:{},sliders:{}}
+  if(scrollY>4){
+   for(const el of all('[data-pin]')){
+    const [y,travel]=span(el)
+    if(travel===0&&Math.abs(scrollY-y)<1){
+     state.scene=[el.dataset.scene,0]
+     break
+    }
+    if(travel>0&&scrollY>=y&&scrollY<=y+travel){
+     state.scene=[el.dataset.scene,(scrollY-y)/travel]
+     const reel=el.querySelector('.af-strip')
+     if(reel)state.filmstrip=reel.scrollLeft/Math.max(1,reel.scrollWidth-reel.clientWidth)
+     break
+    }
+   }
+   const i=blocks().findIndex(el=>el.getBoundingClientRect().bottom>anchor)
+   if(i!==-1){
+    const r=blocks()[i].getBoundingClientRect()
+    state.read=[i,(anchor-r.top)/Math.max(1,r.height)]
+   }else state.end=true
+  }
+  for(const sel of sliders){
+   const input=$(sel)
+   if(!input||input.hidden||input.dataset.auto||sel==='#balance'&&$('#reset-light').disabled)continue
+   if(sel==='.af-track input'&&!input.dataset.started)continue
+   state.sliders[sel]=input.value
+  }
+  for(const sel of buttons){
+   if(sel==='[data-pass]'&&$('.tea-views')?.dataset.auto)continue
+   state.buttons[sel]=all(sel).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+  }
+  const compare=$('.os-compare')
+  if(compare?.dataset.adjusted)state.seam=compare.getAttribute('aria-valuenow')
+  const film=$('.screening video')
+  if(film){state.position=film.currentTime;state.muted=film.muted}
+  window.dispatchEvent(new CustomEvent('savechapter',{detail:state}))
+  try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
+ })
+ let state
+ try{
+  state=JSON.parse(sessionStorage.getItem(key))
+  if(!state||state.to!==location.pathname||Date.now()-state.time>60000)return
+  sessionStorage.removeItem(key)
+ }catch{return}
+ // A fragment jump can run after the translated layout is already in place,
+ // overriding a precise scroll position and resuming a parked scrubber.
+ // Let this navigation use the saved position, then put the shareable
+ // fragment back without navigating. Direct links keep native anchoring.
+ if(location.hash&&(state.read||state.end)){
+  const plain=new URL(location.href),hash=plain.hash
+  plain.hash=''
+  try{
+   history.replaceState(history.state,'',plain)
+   window.addEventListener('pageshow',()=>{
+    if(location.href===plain.href)history.replaceState(history.state,'',plain.href+hash)
+   },{once:true})
+  }catch{}
+ }
+ for(const sel of buttons){
+  const b=all(sel)[state.buttons[sel]]
+  if(b&&!b.hidden&&b.getAttribute('aria-pressed')!=='true')b.click()
+ }
+ for(const sel of sliders){
+  const input=$(sel),v=state.sliders[sel]
+  if(!input||v==null||!Number.isFinite(+v))continue
+  // A manual stop can match the initial value. Still hand control back to
+  // the visitor before the restored scroll position drives the next frame.
+  if(v===input.value&&!input.dataset.auto&&!['#balance','.af-track input'].includes(sel))continue
+  input.value=v
+  input.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ if(state.seam)$('.os-compare')?.dispatchEvent(new CustomEvent('restoreseam',{detail:state.seam}))
+ const film=$('.screening video')
+ if(film){
+  film.muted=!!state.muted
+  if(state.position>0)Promise.resolve(printReady).then(()=>{
+   if(!film.paused||film.currentTime||film.seeking)return
+   if(film.preload==='none')film.preload='metadata'
+   film.currentTime=state.position
+  })
+ }
+ window.dispatchEvent(new CustomEvent('restorechapter',{detail:state}))
+ if(state.read||state.end)requestAnimationFrame(()=>{
+  const r=state.read&&blocks()[state.read[0]]?.getBoundingClientRect()
+  let top=r?scrollY+r.top+r.height*state.read[1]-innerHeight*.36:document.documentElement.scrollHeight
+  const pin=state.scene&&all('[data-pin]').find(el=>el.dataset.scene===state.scene[0])
+  if(pin){
+   const [y,travel]=span(pin)
+   top=y+travel*state.scene[1]
+  }
+  window.scrollTo({top,behavior:'instant'})
+  window.dispatchEvent(new CustomEvent('chapterrestored',{detail:state}))
+  const strip=pin?.querySelector('.af-strip')
+  if(strip&&Number.isFinite(state.filmstrip))strip.dispatchEvent(new CustomEvent('restorereel',{detail:state.filmstrip}))
+ })
+})()
+
+</script>
+</body>
+</html>

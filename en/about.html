@@ -359,7 +359,7 @@ html:lang(en) .installation [data-lamp] i{font-size:inherit}
 }
 </style>
 </head>
-<body data-revision="4aef081f6296" data-page="about">
+<body data-revision="5e5c474aa794" data-page="about">
 <script>// Apply the saved light or dark mode before the first visible element.
 const previewTone=new URLSearchParams(location.search).get('accent')
 if(['slate','olive','vermillion'].includes(previewTone))document.body.dataset.accent=previewTone
@@ -1013,6 +1013,20 @@ redraw()
   if(!state||state.to!==location.pathname||Date.now()-state.time>60000)return
   sessionStorage.removeItem(key)
  }catch{return}
+ // A fragment jump can run after the translated layout is already in place,
+ // overriding a precise scroll position and resuming a parked scrubber.
+ // Let this navigation use the saved position, then put the shareable
+ // fragment back without navigating. Direct links keep native anchoring.
+ if(location.hash&&(state.read||state.end)){
+  const plain=new URL(location.href),hash=plain.hash
+  plain.hash=''
+  try{
+   history.replaceState(history.state,'',plain)
+   window.addEventListener('pageshow',()=>{
+    if(location.href===plain.href)history.replaceState(history.state,'',plain.href+hash)
+   },{once:true})
+  }catch{}
+ }
  for(const sel of buttons){
   const b=all(sel)[state.buttons[sel]]
   if(b&&!b.hidden&&b.getAttribute('aria-pressed')!=='true')b.click()
